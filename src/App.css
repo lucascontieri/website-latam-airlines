@@ -1509,3 +1509,29 @@
   .timeline-item { grid-template-columns: 1fr; gap: 12px; }
   .fleet-image { aspect-ratio: 4 / 4.5; }
 }
+
+/* ============ HERO 3D / WEBGL ============ */
+.hero-3d { background: #0a0716; }
+.hero-media-3d { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #0a0716; }
+.hero-webgl {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  outline: none;
+}
+.hero-vignette-3d {
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 50%, rgba(0,0,0,0) 0%, rgba(5,4,12,0.18) 55%, rgba(5,4,12,0.78) 100%),
+    linear-gradient(115deg, rgba(26, 16, 58, 0.38) 0%, rgba(26, 16, 58, 0.10) 45%, rgba(10, 7, 22, 0.25) 100%);
+}
+.hero-overlay-bottom-3d {
+  background: linear-gradient(to top, rgba(10, 7, 22, 0.96) 0%, rgba(10, 7, 22, 0.50) 18%, rgba(10, 7, 22, 0.0) 45%);
+}
+/* make sure hero content sits above canvas */
+.hero-3d .hero-inner { z-index: 6; }
+.hero-3d .hero-scenes { z-index: 6; }
+.hero-3d .hero-progress { z-index: 7; }
+.hero-3d .hero-scroll-hint { z-index: 7; }
+.hero-3d .hero-side { z-index: 7; }

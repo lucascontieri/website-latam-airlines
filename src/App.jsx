@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import FadeContent from './components/FadeContent';
 import SpotlightCard from './components/SpotlightCard';
+import HeroWebGL from './components/HeroWebGL';
 import './App.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -60,12 +61,6 @@ const TIMELINE = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const heroRef = useRef(null);
-  const planeRef = useRef(null);
-  const heroContentRef = useRef(null);
-  const heroOverlayRef = useRef(null);
-  const cabinRef = useRef(null);
-  const vignetteRef = useRef(null);
   const scenesRef = useRef([]);
   const progressRef = useRef(null);
   const navRef = useRef(null);
@@ -118,65 +113,6 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // HERO: entrada realista na aeronave (principal scroll da página)
-  useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
-
-    const ctx = gsap.context(() => {
-      const dots = progressRef.current ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot')) : [];
-      const setActiveDot = (idx) => { dots.forEach((d, i) => d.classList.toggle('active', i === idx)); };
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: '+=420%',
-          scrub: 1.2,
-          pin: true,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            const p = self.progress;
-            if (p < 0.28) setActiveDot(-1);
-            else if (p < 0.48) setActiveDot(0);
-            else if (p < 0.72) setActiveDot(1);
-            else setActiveDot(2);
-          },
-        },
-      });
-
-      // Fase 1: aproximação do 777 (exterior) - câmera avança em direção à fuselagem/porta
-      tl.to(heroContentRef.current, { opacity: 0, y: -120, scale: 0.96, duration: 0.7, ease: 'power1.inOut' }, 0);
-      tl.to('.hero-scroll-hint', { opacity: 0, duration: 0.25, ease: 'none' }, 0);
-      tl.to('.hero-side', { opacity: 0, duration: 0.25, ease: 'none' }, 0);
-      tl.to(planeRef.current, { scale: 3.6, xPercent: -12, yPercent: 6, transformOrigin: '64% 56%', duration: 1.8, ease: 'power2.in' }, 0);
-      tl.to(heroOverlayRef.current, { opacity: 0.12, duration: 1.0, ease: 'none' }, 0.2);
-      tl.to(vignetteRef.current, { opacity: 0.25, duration: 1.0, ease: 'none' }, 0);
-
-      // Fase 2: "porta" / entrada - exterior apaga e cabine surge
-      tl.to(planeRef.current, { opacity: 0, scale: 4.2, duration: 0.9, ease: 'power2.in' }, 1.35);
-      tl.to(cabinRef.current, { opacity: 1, scale: 1.02, duration: 1.0, ease: 'power1.out' }, 1.25);
-      tl.to('.hero-overlay-bottom', { opacity: 0.88, duration: 0.8, ease: 'none' }, 1.2);
-      tl.to(vignetteRef.current, { opacity: 0.75, duration: 0.8, ease: 'none' }, 1.2);
-      tl.to(progressRef.current, { opacity: 1, duration: 0.35, ease: 'none' }, 1.7);
-
-      // Fase 3: dentro da cabine (cenas)
-      tl.to(scenesRef.current[0], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 1.8);
-      tl.to(scenesRef.current[0], { opacity: 0, y: -28, duration: 0.4, ease: 'power2.in' }, 2.7);
-
-      tl.to(cabinRef.current, { scale: 1.12, xPercent: -2, yPercent: -1, duration: 1.5, ease: 'none' }, 2.6);
-      tl.to(scenesRef.current[1], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 3.1);
-      tl.to(scenesRef.current[1], { opacity: 0, y: -28, duration: 0.4, ease: 'power2.in' }, 4.0);
-
-      tl.to(cabinRef.current, { scale: 1.2, xPercent: 1.2, yPercent: -2, duration: 1.5, ease: 'none' }, 3.9);
-      tl.to(scenesRef.current[2], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 4.4);
-      tl.to(scenesRef.current[2], { opacity: 1, y: 0, duration: 0.6, ease: 'none' }, 4.9);
-      tl.to(cabinRef.current, { scale: 1.24, duration: 0.8, ease: 'none' }, 4.8);
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -219,113 +155,9 @@ function App() {
           </div>
         </nav>
       </header>
-      {/* HERO - SCROLL PRINCIPAL: ENTRADA NA AERONAVE */}
-      <section className="hero" id="inicio" ref={heroRef}>
-        <div className="hero-media" aria-hidden="true">
-          <img
-            ref={planeRef}
-            src="/images/hero-exterior.jpg"
-            alt=""
-            className="hero-bg"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <img
-            ref={cabinRef}
-            src="/images/hero-cabin.jpg"
-            alt=""
-            className="hero-cabin"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="hero-overlay" ref={heroOverlayRef} />
-          <div className="hero-overlay-bottom" />
-          <div className="hero-overlay-left" />
-          <div className="hero-vignette" ref={vignetteRef} />
-        </div>
+      {/* HERO 3D/WebGL - SCROLL PRINCIPAL: ENTRADA NA AERONAVE */}
+      <HeroWebGL progressRef={progressRef} scenesRef={scenesRef} />
 
-        <div className="hero-inner container" ref={heroContentRef}>
-          <p className="hero-eyebrow">
-            <span className="hero-eyebrow-line" aria-hidden="true" />
-            <span>Bem-vindo a bordo da LATAM</span>
-          </p>
-
-          <h1 className="hero-title">
-            <span className="hero-title-line">Sinta o mundo</span>
-            <span className="hero-title-line hero-title-italic">mais perto de você.</span>
-          </h1>
-
-          <p className="hero-lead">
-            Do primeiro passo a bordo à chegada no seu destino, cada detalhe da experiência LATAM
-            foi pensado para fazer você ir mais longe com conforto, cuidado e confiança.
-          </p>
-
-          <div className="hero-actions">
-            <a className="btn-primary" href="#reservar">
-              <span>Reservar agora</span>
-              <span className="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a className="btn-outline" href="#experiencia">
-              <span>Viver a experiência</span>
-            </a>
-          </div>
-
-          <div className="hero-meta">
-            <div className="hero-meta-item">
-              <span className="hero-meta-label">Aeronave destaque</span>
-              <span className="hero-meta-value">Boeing 777-300ER</span>
-            </div>
-            <div className="hero-meta-divider" aria-hidden="true" />
-            <div className="hero-meta-item">
-              <span className="hero-meta-label">Malha</span>
-              <span className="hero-meta-value">150+ destinos</span>
-            </div>
-            <div className="hero-meta-divider" aria-hidden="true" />
-            <div className="hero-meta-item">
-              <span className="hero-meta-label">Embarque</span>
-              <span className="hero-meta-value hero-meta-available">
-                <span className="available-dot" aria-hidden="true" />
-                Pronto para decolar
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-scenes" aria-hidden="true">
-          <div className="hero-scene" ref={(el) => (scenesRef.current[0] = el)}>
-            <p className="hero-scene-kicker">02 — A bordo</p>
-            <h2 className="hero-scene-title">Bem-vindo<br /><em>à LATAM.</em></h2>
-            <p className="hero-scene-desc">Aproxime-se, embarque e descubra um novo jeito de voar pela América do Sul e pelo mundo.</p>
-          </div>
-          <div className="hero-scene" ref={(el) => (scenesRef.current[1] = el)}>
-            <p className="hero-scene-kicker">03 — Cabine</p>
-            <h2 className="hero-scene-title">Seu espaço.<br /><em>Seu conforto.</em></h2>
-            <p className="hero-scene-desc">Poltronas ergonômicas, ambiente acolhedor e a sensação de estar exatamente onde deveria estar.</p>
-          </div>
-          <div className="hero-scene" ref={(el) => (scenesRef.current[2] = el)}>
-            <p className="hero-scene-kicker">04 — Destino</p>
-            <h2 className="hero-scene-title">Viajar é<br /><em>ser bem cuidado.</em></h2>
-            <p className="hero-scene-desc">Cada voo é uma promessa: levar você mais longe com a experiência que só a LATAM oferece.</p>
-          </div>
-        </div>
-
-        <div className="hero-progress" ref={progressRef} aria-hidden="true">
-          <span className="hero-progress-dot" />
-          <span className="hero-progress-dot" />
-          <span className="hero-progress-dot" />
-        </div>
-
-        <div className="hero-scroll-hint" aria-hidden="true">
-          <span className="hero-scroll-text">Role para embarcar</span>
-          <span className="hero-scroll-line">
-            <span className="hero-scroll-line-fill" />
-          </span>
-        </div>
-
-        <div className="hero-side" aria-hidden="true">
-          <span className="hero-side-text">BEM-VINDO A BORDO</span>
-        </div>
-      </section>
       {/* MARQUEE */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
@@ -639,3 +471,4 @@ function App() {
 }
 
 export default App;
+
