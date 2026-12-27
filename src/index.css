@@ -1,4 +1,27 @@
-﻿:root {
+﻿
+/* Self-host official LATAM font if files are provided in /public/fonts/ */
+@font-face {
+  font-family: 'Latam Sans';
+  src: url('/fonts/LatamSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latam Sans';
+  src: url('/fonts/LatamSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Latam Sans';
+  src: url('/fonts/LatamSans-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
   --bg: #0f0b1e;
   --bg-deep: #0a0716;
   --bg-surface: #17122a;
@@ -17,8 +40,9 @@
   --radius: 16px;
   --radius-sm: 10px;
   --transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+  /* Fonte oficial LATAM: "Latam Sans" (quando disponível) + fallback próximo */
+  --font-body: 'Latam Sans', 'Source Sans 3', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+  --font-display: 'Latam Sans', 'Source Sans 3', 'Trebuchet MS', system-ui, sans-serif;
   --max-w: 1280px;
 }
 
@@ -188,4 +212,6 @@ ul {
     width: min(100% - 40px, var(--max-w));
   }
 }
+
+
 

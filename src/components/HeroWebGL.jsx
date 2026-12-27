@@ -197,18 +197,24 @@ export default function HeroWebGL({ progressRef, scenesRef }) {
         mouse.x += (mouse.tx - mouse.x) * 0.03;
         mouse.y += (mouse.ty - mouse.y) * 0.03;
 
-        // Camera journey: outside (z=7.5) -> door (z=1.2) -> inside cabin (z=-6.5)
-        const camZ = 7.5 - p * 14.0;
-        const camX = (p < 0.55 ? (p * 0.18) : (0.1 - (p - 0.55) * 0.12)) + mouse.x * 0.12;
-        const camY = 0.1 - p * 0.08 - mouse.y * 0.08;
+        // Camera journey (scroll = frames): outside (z=7.5) -> door -> inside cabin
+        const camZ = 7.5 - p * 14.2;
+        const approach = Math.min(1, p / 0.45); // 0..1 approaching the plane
+        const inside = Math.max(0, (p - 0.45) / 0.55); // 0..1 inside cabin
+        const camX = (approach * 0.28 - inside * 0.18) + mouse.x * 0.10;
+        const camY = 0.12 - approach * 0.06 - inside * 0.06 - mouse.y * 0.06;
         camera.position.set(camX, camY, camZ);
-        camera.lookAt(0.15 + mouse.x * 0.05, 0.0 - mouse.y * 0.04, camZ - 2.5);
+        // subtle FOV dolly feel (more immersive as we enter)
+        camera.fov = 55 - approach * 6 + inside * 4;
+        camera.updateProjectionMatrix();
+        camera.lookAt(0.25 + mouse.x * 0.05, 0.02 - mouse.y * 0.04, camZ - 2.8);
 
-        // Exterior: scales up as we approach, then fades as we pass through
-        const extScale = 1 + p * 2.2;
+        // Exterior: scales up as we approach, then fades as we pass through the fuselage
+        const extScale = 1 + p * 2.6;
         exterior.scale.set(extScale, extScale, 1);
-        exterior.position.x = 0.3 - p * 0.35;
-        exterior.material.opacity = p < 0.38 ? 1 : Math.max(0, 1 - (p - 0.38) / 0.22);
+        exterior.position.x = 0.35 - p * 0.55;
+        exterior.position.y = 0.1 - p * 0.05;
+        exterior.material.opacity = p < 0.36 ? 1 : Math.max(0, 1 - (p - 0.36) / 0.20);
 
         // Door ring appears at the "entry" moment
         ring.material.opacity = p > 0.28 && p < 0.55 ? Math.sin(((p - 0.28) / 0.27) * Math.PI) * 0.35 : 0;
@@ -336,6 +342,12 @@ export default function HeroWebGL({ progressRef, scenesRef }) {
       <div className="hero-scroll-hint" ref={hintRef} aria-hidden="true">
         <span className="hero-scroll-text">Role para embarcar</span>
         <span className="hero-scroll-line"><span className="hero-scroll-line-fill" /></span>
+      </div>
+
+      <div className="hero-hud" aria-hidden="true">
+        <span className="hero-hud-pill">Boeing 777-300ER</span>
+        <span className="hero-hud-dot" />
+        <span className="hero-hud-pill">Experiência LATAM</span>
       </div>
 
       <div className="hero-side" ref={sideRef} aria-hidden="true">

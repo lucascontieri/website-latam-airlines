@@ -52,18 +52,34 @@ const CABINES = [
 ];
 
 const TIMELINE = [
-  { year: '1929', text: 'Nasce a LAN no Chile, dando início a uma história que atravessaria o continente.' },
-  { year: '1961', text: 'Surge a TAM no Brasil, com o espírito pioneiro que mudaria a aviação brasileira.' },
-  { year: '2012', text: 'LAN e TAM se unem para criar o maior grupo de aviação da América Latina: a LATAM.' },
-  { year: 'Hoje', text: 'A LATAM conecta a América do Sul ao mundo com uma frota moderna e foco total na experiência do cliente.' },
+  { year: '1929', title: 'A origem no Chile (LAN)', text: 'Em Santiago, nasce a Línea Aeropostal Santiago–Arica — a semente da LAN. O objetivo era simples e ambicioso: conectar o Chile por via aérea.' },
+  { year: '1932', title: 'Nasce a LAN', text: 'A companhia passa a se chamar Línea Aérea Nacional (LAN), consolidando operações e criando a base de uma malha que cresceria pela América do Sul.' },
+  { year: '1946', title: 'Conectando o continente', text: 'A LAN expande rotas internacionais na região, aproximando países sul-americanos e fortalecendo o transporte aéreo latino.' },
+  { year: '1961', title: 'Nasce a TAM no Brasil', text: 'Em São Paulo, a TAM começa como Táxi Aéreo Marília, com um DNA empreendedor e a promessa de servir bem cada passageiro.' },
+  { year: '1976', title: 'A virada da TAM', text: 'Sob nova liderança, a TAM acelera seu crescimento no Brasil com foco em pontualidade, serviço e proximidade com o cliente.' },
+  { year: '1990', title: 'Expansão e modernização', text: 'As operações crescem com novas rotas e frota mais moderna, levando mais pessoas a voar com conforto e confiança.' },
+  { year: '2004', title: 'Rumo ao mundo', text: 'A marca ganha força internacional: mais conexões, mais destinos e a América do Sul cada vez mais perto do mundo.' },
+  { year: '2010', title: 'Acordo LAN + TAM', text: 'LAN e TAM anunciam a união — um marco histórico para criar a principal companhia aérea da América Latina.' },
+  { year: '2012', title: 'Nasce o Grupo LATAM', text: 'A fusão se concretiza e surge o Grupo LATAM Airlines Group, combinando redes complementares e uma visão continental.' },
+  { year: '2016', title: 'Uma marca única: LATAM', text: 'Passageiros e carga passam a voar sob uma só identidade: LATAM, símbolo de uma América do Sul sem fronteiras.' },
+  { year: '2021', title: 'Renovação e futuro', text: 'Com renovação da frota e foco na experiência do cliente, a LATAM se reposiciona para um futuro mais eficiente e sustentável.' },
+  { year: 'Hoje', title: 'Conectando o que importa', text: 'A LATAM voa para 150+ destinos em 27 países, com frota moderna (Boeing 777-300ER, Embraer E195-E2) e o compromisso de cuidar de cada viagem.' },
 ];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [loading, setLoading] = useState(true);
   const scenesRef = useRef([]);
   const progressRef = useRef(null);
   const navRef = useRef(null);
+
+  useEffect(() => {
+    const done = () => setLoading(false);
+    const t = setTimeout(done, 1400);
+    window.addEventListener('load', done);
+    return () => { clearTimeout(t); window.removeEventListener('load', done); };
+  }, []);
 
   // Smooth scroll (Lenis)
   useEffect(() => {
@@ -113,6 +129,22 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Scrollspy (navbar ativa)
+  useEffect(() => {
+    const links = Array.from(document.querySelectorAll('.nav-link[data-spy]'));
+    const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if (!sections.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -120,8 +152,16 @@ function App() {
 
   return (
     <div className="app">
+      <div className={`loader ${loading ? 'show' : 'hide'}`} aria-hidden={!loading}>
+        <div className="loader-inner">
+          <img src="/images/latam-isotipo.png" alt="" className="loader-logo" />
+          <p className="loader-text">Carregando experiência…</p>
+          <div className="loader-bar"><span className="loader-bar-fill" /></div>
+        </div>
+      </div>
+
       {/* NAVBAR */}
-      <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`} ref={navRef}>
+      <header className={`nav-wrap ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`} ref={navRef}>
         <nav className="nav container" aria-label="Principal">
           <a className="brand" href="#inicio" aria-label="LATAM Airlines - início">
             <img src="/images/latam-logo.png" alt="LATAM Airlines" className="brand-logo" />
@@ -142,7 +182,7 @@ function App() {
             <ul className="nav-links">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a className="nav-link" href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
+                  <a className="nav-link" data-spy="true" href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -312,7 +352,7 @@ function App() {
         <div className="container cargo-grid">
           <FadeContent className="cargo-media" duration={1000} y={40}>
             <div className="cargo-image-wrap">
-              <img src="/images/latam-cargo.webp" alt="Aeronave LATAM Cargo" className="cargo-image" loading="lazy" />
+              <img src="/images/latam-cargo-nobg.png" alt="LATAM Cargo" className="cargo-logo" loading="lazy" />
             </div>
           </FadeContent>
           <div className="cargo-content">
@@ -359,19 +399,24 @@ function App() {
               </FadeContent>
             </div>
             <FadeContent duration={900} y={30} delay={180} className="section-head-aside">
-              <p className="section-desc">De duas pioneiras a uma única paixão: conectar a América do Sul ao mundo.</p>
+              <p className="section-desc">Dos primeiros voos da LAN e da TAM à marca única LATAM — cada década aproximou a América do Sul do mundo.</p>
             </FadeContent>
           </div>
 
           <div className="timeline-layout">
             <FadeContent className="timeline-visual" duration={900} y={30}>
               <div className="timeline-image-wrap">
-                <img src="/images/latam-timeline.png" alt="Linha do tempo LATAM Airlines" className="timeline-image" loading="lazy" />
+                <p className="timeline-visual-kicker">Linha do tempo</p>
+                <img src="/images/latam-timeline.png" alt="Linha do tempo LATAM Airlines: da origem à LATAM de hoje" className="timeline-image" loading="lazy" onError={(e)=>{e.currentTarget.style.display='none'; const fb=e.currentTarget.nextElementSibling; if(fb) fb.style.display='flex';}} />
+                <div className="timeline-fallback" aria-hidden="true">
+                  <span>1929</span><span className="tf-line" /><span>1961</span><span className="tf-line" /><span>2012</span><span className="tf-line" /><span>Hoje</span>
+                </div>
+                <p className="timeline-visual-note">De LAN e TAM a uma só LATAM.</p>
               </div>
             </FadeContent>
             <div className="timeline-items">
               {TIMELINE.map((t, i) => (
-                <FadeContent key={t.year} duration={800} delay={i * 100} y={24}>
+                <FadeContent key={t.year + '-' + t.title} duration={700} delay={Math.min(i * 60, 360)} y={24}>
                   <div className="timeline-item">
                     <div className="timeline-year-col">
                       <span className="timeline-dot" aria-hidden="true">
@@ -379,7 +424,10 @@ function App() {
                       </span>
                       <span className="timeline-year">{t.year}</span>
                     </div>
-                    <p className="timeline-text">{t.text}</p>
+                    <div className="timeline-body">
+                      <p className="timeline-title">{t.title}</p>
+                      <p className="timeline-text">{t.text}</p>
+                    </div>
                   </div>
                 </FadeContent>
               ))}
@@ -471,4 +519,5 @@ function App() {
 }
 
 export default App;
+
 
