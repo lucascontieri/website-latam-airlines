@@ -17,6 +17,66 @@ const NAV_LINKS = [
   { label: 'Nossa história', href: '#historia' },
 ];
 
+const SOCIAL = [
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/user/LATAMAirlines',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .6 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.3.5 9.3.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/latamairlines/',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm11 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'X',
+    href: 'https://x.com/LATAMAirlines',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/LATAMAirlines',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" />
+      </svg>
+    ),
+  },
+];
+
+const APP_STORES = [
+  {
+    label: 'App Store',
+    href: 'https://apps.apple.com/br/app/latam-airlines/id597243971',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M16.37 12.1c0-2.37 1.94-3.5 2.03-3.56a4.3 4.3 0 0 0-3.39-1.83c-1.43-.15-2.82.86-3.55.86-.74 0-1.86-.85-3.07-.82a4.52 4.52 0 0 0-3.8 2.32c-1.64 2.84-.42 7 .76 9.3.52.75 1.13 1.58 1.93 1.55.78-.03 1.07-.5 2.01-.5.93 0 1.2.5 2.01.48.84-.01 1.37-.75 1.87-1.5.6-.86.84-1.7.85-1.74-.02-.01-1.62-.62-1.64-2.46ZM13.3 4.74c.42-.53.71-1.25.63-1.99-.61.03-1.38.43-1.82.95-.39.46-.74 1.22-.65 1.93.69.04 1.39-.36 1.84-.89Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Google Play',
+    href: 'https://play.google.com/store/apps/details?id=com.latam.xp',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="m3.7 2.6 12.1 9.4L3.7 21.4a1 1 0 0 1-.7-.95V3.55c0-.43.27-.8.7-.95Zm13.3 10.2 2.6 2c.53.42.53 1.2 0 1.6l-2.95 2.3-2.95-2.3 3.3-2.6v-1Zm-1.05-.8L5.2 3.2l8.45 6.6 2.3 1.8-2.3 1.8Zm-1.25.95-2.95 2.3 2.95 2.3L5.2 20.8 14.7 13Z" />
+      </svg>
+    ),
+  },
+];
+
 const PlaneIcon = (props) => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
     <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
@@ -81,7 +141,6 @@ function App() {
     return () => { clearTimeout(t); window.removeEventListener('load', done); };
   }, []);
 
-  // Smooth scroll (Lenis)
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.15,
@@ -123,7 +182,6 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scrollspy (navbar ativa)
   useEffect(() => {
     const links = Array.from(document.querySelectorAll('.nav-link[data-spy]'));
     const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -154,7 +212,6 @@ function App() {
         </div>
       </div>
 
-      {/* NAVBAR */}
       <header className={`nav-wrap ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`} ref={navRef}>
         <nav className="nav container" aria-label="Principal">
           <a className="brand" href="#inicio" aria-label="LATAM Airlines - início">
@@ -180,19 +237,21 @@ function App() {
                 </li>
               ))}
             </ul>
-            <a className="nav-cta" href="#reservar" onClick={() => setMenuOpen(false)}>
-              <span>Reservar voo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
+            <div className="nav-right">
+              <a className="nav-pass" href="https://www.latampass.latam.com/pt_br/" target="_blank" rel="noopener noreferrer">LATAM Pass</a>
+              <a className="nav-cta" href="#reservar" onClick={() => setMenuOpen(false)}>
+                <span>Reservar voo</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
           </div>
         </nav>
       </header>
-      {/* HERO 3D/WebGL - SCROLL PRINCIPAL: ENTRADA NA AERONAVE */}
+
       <HeroVideo progressRef={progressRef} scenesRef={scenesRef} />
 
-      {/* MARQUEE */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
           {[...Array(2)].map((_, i) => (
@@ -208,7 +267,6 @@ function App() {
         </div>
       </div>
 
-      {/* EXPERIENCIA */}
       <section className="section about" id="experiencia">
         <div className="container about-grid">
           <FadeContent className="about-media" duration={900} y={40}>
@@ -250,7 +308,6 @@ function App() {
         </div>
       </section>
 
-      {/* CABINES / SERVICOS */}
       <section className="section services" id="cabines">
         <div className="container">
           <div className="section-head section-head-row">
@@ -267,7 +324,7 @@ function App() {
           <div className="services-grid">
             {CABINES.map((s, i) => (
               <FadeContent key={s.title} duration={800} delay={i * 100} y={40}>
-                <SpotlightCard className="service-card" spotlightColor="rgba(232, 93, 106, 0.16)">
+                <SpotlightCard className="service-card" spotlightColor="rgba(232, 17, 75, 0.14)">
                   <div className="service-icon">{s.icon}</div>
                   <h3 className="service-title">{s.title}</h3>
                   <p className="service-desc">{s.desc}</p>
@@ -279,7 +336,6 @@ function App() {
         </div>
       </section>
 
-      {/* FEATURE BREAK - CABINE */}
       <section className="feature-break" aria-label="Destaque cabine">
         <div className="feature-break-media" aria-hidden="true">
           <img src="/images/hero-cabin.jpg" alt="" className="feature-break-img" loading="lazy" />
@@ -295,7 +351,7 @@ function App() {
           </FadeContent>
         </div>
       </section>
-      {/* FROTA / E195-E2 */}
+
       <section className="section fleet" id="frota">
         <div className="container fleet-grid">
           <div className="fleet-content">
@@ -331,7 +387,7 @@ function App() {
           </div>
           <FadeContent className="fleet-media" duration={1000} y={40} delay={100}>
             <div className="fleet-image-wrap">
-              <img src="/images/latam-e195-e2.jpg" alt="Embraer E195-E2 da LATAM em voo" className="fleet-image" loading="lazy" />
+              <img src="/images/latam-e195-e2-hd.jpg" alt="Embraer E195-E2 da LATAM em voo" className="fleet-image" loading="lazy" />
               <div className="fleet-badge">
                 <img src="/images/latam-isotipo.png" alt="" className="fleet-badge-icon" />
                 <span>E195-E2</span>
@@ -341,7 +397,6 @@ function App() {
         </div>
       </section>
 
-      {/* LATAM CARGO */}
       <section className="section cargo" id="cargo">
         <div className="container cargo-grid">
           <FadeContent className="cargo-media" duration={1000} y={40}>
@@ -382,7 +437,7 @@ function App() {
           </div>
         </div>
       </section>
-      {/* TIMELINE */}
+
       <section className="section timeline" id="historia">
         <div className="container">
           <div className="section-head section-head-row">
@@ -401,10 +456,7 @@ function App() {
             <FadeContent className="timeline-visual" duration={900} y={30}>
               <div className="timeline-image-wrap">
                 <p className="timeline-visual-kicker">Linha do tempo</p>
-                <img src="/images/latam-timeline.png" alt="Linha do tempo LATAM Airlines: da origem à LATAM de hoje" className="timeline-image" loading="lazy" onError={(e)=>{e.currentTarget.style.display='none'; const fb=e.currentTarget.nextElementSibling; if(fb) fb.style.display='flex';}} />
-                <div className="timeline-fallback" aria-hidden="true">
-                  <span>1929</span><span className="tf-line" /><span>1961</span><span className="tf-line" /><span>2012</span><span className="tf-line" /><span>Hoje</span>
-                </div>
+                <img src="/images/latam-historia-hd.jpg" alt="Aeronave LATAM representando a história da companhia" className="timeline-image" loading="lazy" />
                 <p className="timeline-visual-note">De LAN e TAM a uma só LATAM.</p>
               </div>
             </FadeContent>
@@ -430,7 +482,6 @@ function App() {
         </div>
       </section>
 
-      {/* CTA / RESERVA */}
       <section className="section contact" id="reservar">
         <div className="contact-media" aria-hidden="true">
           <img src="/images/hero-exterior.jpg" alt="" className="contact-bg" loading="lazy" />
@@ -461,17 +512,13 @@ function App() {
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer className="footer">
-        <div className="container footer-inner">
-          <div className="footer-brand">
+        <div className="container footer-top">
+          <div className="footer-brand-block">
             <div className="footer-brand-mark">
               <img src="/images/latam-logo.png" alt="LATAM Airlines" className="footer-logo" />
             </div>
-            <p className="footer-tagline">Conectando a América do Sul<br />ao mundo, todos os dias.</p>
-            <div className="footer-isotipo">
-              <img src="/images/latam-isotipo.png" alt="" aria-hidden="true" />
-            </div>
+            <p className="footer-tagline">Conectando a América do Sul ao mundo, todos os dias.</p>
           </div>
 
           <div className="footer-cols">
@@ -490,22 +537,45 @@ function App() {
                 <li><a href="https://www.latamairlines.com/br/pt/sobre-latam" target="_blank" rel="noopener noreferrer" className="footer-link">Sobre a LATAM</a></li>
                 <li><a href="https://www.latamairlines.com/br/pt/destinos" target="_blank" rel="noopener noreferrer" className="footer-link">Destinos</a></li>
                 <li><a href="https://www.latamcargo.com" target="_blank" rel="noopener noreferrer" className="footer-link">LATAM Cargo</a></li>
+                <li><a href="https://www.latampass.latam.com/pt_br/" target="_blank" rel="noopener noreferrer" className="footer-link">LATAM Pass</a></li>
               </ul>
             </div>
-            <div className="footer-col">
-              <p className="footer-col-title">Ajuda</p>
-              <ul>
-                <li><a href="https://www.latamairlines.com/br/pt/central-ajuda" target="_blank" rel="noopener noreferrer" className="footer-link">Central de ajuda</a></li>
-                <li><a href="https://www.latamairlines.com/br/pt/minhas-viagens" target="_blank" rel="noopener noreferrer" className="footer-link">Minhas viagens</a></li>
-                <li><span className="footer-muted">América do Sul · Mundo</span></li>
-              </ul>
+            <div className="footer-col footer-community-col">
+              <p className="footer-col-title">Programas e canais</p>
+              <div className="footer-pass">
+                <a className="footer-pass-link" href="https://www.latampass.latam.com/pt_br/" target="_blank" rel="noopener noreferrer">
+                  <span className="footer-pass-mark">LATAM</span>
+                  <span>Pass</span>
+                </a>
+                <a className="footer-pass-link" href="https://www.itau.com.br/cartoes/latam-pass/" target="_blank" rel="noopener noreferrer">
+                  <span className="footer-pass-mark">LATAM</span>
+                  <span>Pass <strong>Itaú</strong></span>
+                </a>
+              </div>
+              <p className="footer-community-label">Redes sociais</p>
+              <div className="footer-social">
+                {SOCIAL.map((s) => (
+                  <a key={s.label} className="footer-social-link" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}>
+                    {s.icon}
+                  </a>
+                ))}
+              </div>
+              <p className="footer-col-title footer-col-title-sub">Baixe o app</p>
+              <div className="footer-apps">
+                {APP_STORES.map((s) => (
+                  <a key={s.label} className="footer-app-link" href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.icon}
+                    <span>{s.label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         <div className="container footer-bottom">
-          <p className="footer-copy">© {new Date().getFullYear()} LATAM Airlines. Todos os direitos reservados.</p>
-          <p className="footer-copy footer-copy-muted">Projeto conceitual de demonstração.</p>
+          <p className="footer-copy">© {new Date().getFullYear()} LATAM Airlines. Projeto conceitual de demonstração.</p>
+          <p className="footer-credit">by <span className="footer-credit-name">lucas contieri</span></p>
         </div>
       </footer>
     </div>
@@ -513,6 +583,3 @@ function App() {
 }
 
 export default App;
-
-
-
