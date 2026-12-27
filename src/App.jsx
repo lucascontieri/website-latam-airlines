@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import FadeContent from './components/FadeContent';
 import SpotlightCard from './components/SpotlightCard';
-import HeroWebGL from './components/HeroWebGL';
+import HeroVideo from './components/HeroVideo';
 import './App.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -196,7 +196,7 @@ function App() {
         </nav>
       </header>
       {/* HERO 3D/WebGL - SCROLL PRINCIPAL: ENTRADA NA AERONAVE */}
-      <HeroWebGL progressRef={progressRef} scenesRef={scenesRef} />
+      <HeroVideo progressRef={progressRef} scenesRef={scenesRef} />
 
       {/* MARQUEE */}
       <div className="marquee" aria-hidden="true">
@@ -519,5 +519,6 @@ function App() {
 }
 
 export default App;
+
 
 
