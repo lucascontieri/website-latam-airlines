@@ -12,6 +12,7 @@ const HERO_FRAMES = [
   { src: '/images/hero/sequence-front-wide.jpg', className: 'hero-seq-front-wide', label: 'Aproximação frontal da aeronave' },
   { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', label: 'Nariz do Boeing 777-300ER' },
   { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', label: 'Entrada do cockpit' },
+  { src: '/images/hero/sequence-cockpit-door.jpg', className: 'hero-seq-cockpit-door', label: 'Porta e assento auxiliar do cockpit' },
   { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-cockpit-crew', label: 'Cockpit com assentos dos pilotos' },
   { src: '/images/hero/hero-cockpit.jpg', className: 'hero-seq-cockpit', label: 'Painel do cockpit do Boeing 777' },
   { src: '/images/hero/hero-cabin.jpg', className: 'hero-seq-cabin', label: 'Interior da cabine LATAM' },
@@ -27,7 +28,7 @@ const FRAME_STEP = 0.68;
 const FIRST_FRAME_AT = 0.2;
 const frameAt = (index) => FIRST_FRAME_AT + index * FRAME_STEP;
 
-/** Scroll-pinned, 16-photo walkthrough: exterior -> nose -> cockpit -> passenger cabin. */
+/** Scroll-pinned, 17-photo walkthrough: exterior -> nose -> cockpit -> passenger cabin. */
 export default function HeroVideo({ progressRef, scenesRef }) {
   const wrapRef = useRef(null);
   const contentRef = useRef(null);
@@ -136,7 +137,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         tl.to(glowRef.current, { opacity: 0.02, duration: 0.5, ease: 'power1.inOut' }, frameAt(10));
       }
 
-      const cueFrames = [5, 7, 10];
+      const cueFrames = [5, 8, 11];
       cueFrames.forEach((frameIndex, cueIndex) => {
         const cue = cues[cueIndex];
         if (!cue) return;
@@ -277,11 +278,6 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         <span className="hero-side-text">BEM-VINDO A BORDO</span>
       </div>
 
-      <div className="hero-hud" aria-hidden="true">
-        <span className="hero-hud-pill">Boeing 777-300ER</span>
-        <span className="hero-hud-dot" />
-        <span className="hero-hud-pill">Experiência LATAM</span>
-      </div>
     </section>
   );
 }

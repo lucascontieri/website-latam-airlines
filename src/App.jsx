@@ -9,6 +9,8 @@ import './App.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const NAV_LINKS = [
   { label: 'Experiência', href: '#experiencia' },
   { label: 'Cabines', href: '#cabines' },
@@ -71,7 +73,10 @@ const APP_STORES = [
     href: 'https://play.google.com/store/apps/details?id=com.latam.xp',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="m3.7 2.6 12.1 9.4L3.7 21.4a1 1 0 0 1-.7-.95V3.55c0-.43.27-.8.7-.95Zm13.3 10.2 2.6 2c.53.42.53 1.2 0 1.6l-2.95 2.3-2.95-2.3 3.3-2.6v-1Zm-1.05-.8L5.2 3.2l8.45 6.6 2.3 1.8-2.3 1.8Zm-1.25.95-2.95 2.3 2.95 2.3L5.2 20.8 14.7 13Z" />
+        <path fill="#4285F4" d="M3.5 2.5c-.4.25-.6.65-.6 1.2v16.6c0 .55.2.95.6 1.2l9.2-9.5z" />
+        <path fill="#34A853" d="m3.5 21.5 10-9.5 3.1 2.7-11.3 6.5c-.7.4-1.3.35-1.8.3z" />
+        <path fill="#FBBC04" d="m3.5 2.5 13.1 7.2-3.1 2.5z" />
+        <path fill="#EA4335" d="m16.6 9.7 3.3 1.8c.8.45.8 1.45 0 1.9l-3.3 1.9-3.1-2.9z" />
       </svg>
     ),
   },
@@ -256,12 +261,12 @@ function App() {
         <div className="marquee-track">
           {[...Array(2)].map((_, i) => (
             <div className="marquee-group" key={i}>
-              <span>LATAM Airlines</span><span className="marquee-star">✦</span>
-              <span>Boeing 777-300ER</span><span className="marquee-star">✦</span>
-              <span>Embraer E195-E2</span><span className="marquee-star">✦</span>
-              <span>LATAM Cargo</span><span className="marquee-star">✦</span>
-              <span>América do Sul</span><span className="marquee-star">✦</span>
-              <span>150+ Destinos</span><span className="marquee-star">✦</span>
+              <span>LATAM Airlines</span><span className="marquee-separator">•</span>
+              <span>Boeing 777-300ER</span><span className="marquee-separator">•</span>
+              <span>Embraer E195-E2</span><span className="marquee-separator">•</span>
+              <span>LATAM Cargo</span><span className="marquee-separator">•</span>
+              <span>América do Sul</span><span className="marquee-separator">•</span>
+              <span>150+ Destinos</span><span className="marquee-separator">•</span>
             </div>
           ))}
         </div>
@@ -543,13 +548,14 @@ function App() {
             <div className="footer-col footer-community-col">
               <p className="footer-col-title">Programas e canais</p>
               <div className="footer-pass">
-                <a className="footer-pass-link" href="https://www.latampass.latam.com/pt_br/" target="_blank" rel="noopener noreferrer">
-                  <span className="footer-pass-mark">LATAM</span>
-                  <span>Pass</span>
+                <a className="footer-pass-link" href="https://www.latampass.latam.com/pt_br/" target="_blank" rel="noopener noreferrer" aria-label="LATAM Pass">
+                  <img src="/images/latam-isotipo.png" alt="" className="footer-pass-isotipo" />
+                  <span className="footer-pass-name">LATAM <strong>Pass</strong></span>
                 </a>
-                <a className="footer-pass-link" href="https://www.itau.com.br/cartoes/latam-pass/" target="_blank" rel="noopener noreferrer">
-                  <span className="footer-pass-mark">LATAM</span>
-                  <span>Pass <strong>Itaú</strong></span>
+                <a className="footer-pass-link footer-pass-link-itau" href="https://www.itau.com.br/cartoes/latam-pass/" target="_blank" rel="noopener noreferrer" aria-label="LATAM Pass Itaú">
+                  <img src="/images/latam-isotipo.png" alt="" className="footer-pass-isotipo" />
+                  <span className="footer-pass-name">LATAM <strong>Pass</strong></span>
+                  <span className="footer-itau-mark">Itaú</span>
                 </a>
               </div>
               <p className="footer-community-label">Redes sociais</p>
@@ -574,7 +580,7 @@ function App() {
         </div>
 
         <div className="container footer-bottom">
-          <p className="footer-copy">© {new Date().getFullYear()} LATAM Airlines. Projeto conceitual de demonstração.</p>
+          <p className="footer-copy">© {CURRENT_YEAR} LATAM Airlines. Projeto conceitual de demonstração.</p>
           <p className="footer-credit">by <span className="footer-credit-name">lucas contieri</span></p>
         </div>
       </footer>

@@ -15,7 +15,7 @@ const FadeContent = ({
   className = '',
   style = {},
   y = 30,
-  once = true,
+  once = false,
 }) => {
   const [inView, setInView] = useState(false);
   const ref = useRef(null);
@@ -43,7 +43,7 @@ const FadeContent = ({
   return (
     <div
       ref={ref}
-      className={className}
+      className={`fade-content ${className}`.trim()}
       style={{
         opacity: inView ? 1 : initialOpacity,
         transform: inView ? 'translate3d(0, 0, 0)' : `translate3d(0, ${y}px, 0)`,

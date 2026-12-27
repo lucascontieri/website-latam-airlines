@@ -571,7 +571,7 @@
   color: #d8d0ca;
   white-space: nowrap;
 }
-.marquee-group .marquee-star {
+.marquee-group .marquee-separator {
   color: var(--accent-warm);
   font-size: 14px;
   letter-spacing: 0;
@@ -2282,4 +2282,205 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-line-fill, .marquee-track, .available-dot { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Institutional LATAM system: clear surfaces, precise borders, restrained movement. */
+html, body, #root, .app { max-width: 100%; }
+.app { background: #faf9fb; color: #21183a; }
+
+/* Official-style navigation: white logo treatment over the hero, colored mark once scrolled. */
+.nav {
+  border-radius: 8px;
+  border-color: rgba(255,255,255,0.22);
+  background: rgba(33,24,58,0.84);
+  backdrop-filter: blur(14px) saturate(110%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  box-shadow: 0 6px 24px rgba(21,16,38,0.12);
+}
+.nav-wrap.scrolled .nav {
+  background: rgba(255,255,255,0.97);
+  border-color: rgba(33,24,58,0.1);
+  box-shadow: 0 4px 18px rgba(33,24,58,0.09);
+}
+.nav-wrap.scrolled .brand-logo { filter: none; }
+.nav-wrap.scrolled .nav-link,
+.nav-wrap.scrolled .nav-pass { color: #21183a; }
+.nav-wrap.scrolled .nav-link.active { color: #e8114b; }
+.nav-wrap.scrolled .nav-link::after { background: #e8114b; }
+.nav-wrap.scrolled .nav-toggle span { background: #21183a; }
+.nav-cta {
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: #e8114b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.nav-cta:hover { background: #c90f42; color: #fff; }
+.hero .btn-outline, .contact .btn-outline { color: #fff; border-color: rgba(255,255,255,0.55); }
+.hero .btn-outline:hover, .contact .btn-outline:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,0.12); }
+.nav-pass { font-size: 14px; }
+.nav-link { font-size: 14px; font-weight: 600; }
+.nav-link::after { background: #e8114b; height: 2px; }
+@media (max-width: 1120px) {
+  .nav { position: relative; justify-content: center; }
+  .brand { position: absolute; left: 50%; transform: translateX(-50%); }
+  .nav-toggle { order: -1; margin: 0 auto 0 0; }
+  .nav-wrap.menu-open .nav,
+  .nav-wrap.scrolled.menu-open .nav { background: #fff; border-color: rgba(33,24,58,0.12); }
+  .nav-wrap.menu-open .brand-logo { filter: none; }
+  .nav-wrap.menu-open .nav-toggle span { background: #21183a; }
+  .nav-wrap .nav-menu.open { background: #fff; border-color: rgba(33,24,58,0.12); }
+  .nav-wrap .nav-menu.open .nav-link,
+  .nav-wrap .nav-menu.open .nav-pass { color: #21183a; }
+  .nav-wrap .nav-menu.open .nav-link:hover { color: #e8114b; }
+}
+
+/* Pale neutral surfaces, LATAM indigo text and its signature magenta accent. */
+.about, .fleet, .timeline { background: #fff; color: #21183a; }
+.services, .cargo { background: #f5f2f7; color: #21183a; border-color: #e6e0e9; }
+.section-title { color: #21183a; font-weight: 700; }
+.section-title em { color: #e8114b; font-style: normal; }
+.section-desc { color: #5d5868; }
+.section-label { color: #6e5a6e; }
+.section-label::before { background: #e8114b; }
+.section-label-light { color: #fff; }
+.section-label-light::before { background: #e8114b; }
+.hero-title-italic, .hero-scene-title em, .feature-break-title em, .contact-title em { font-style: normal; }
+.hero-title-italic { color: #fff; }
+.hero-scene-title em { color: #fff; }
+.feature-break-title em, .contact-title em { color: #ffbacb; }
+.about-image { filter: none; }
+.about-signature-mark .isotipo-mark { filter: none; }
+.about-image-tag { background: #fff; color: #21183a; border: 1px solid #e5dfe9; box-shadow: 0 8px 28px rgba(33,24,58,0.12); }
+.about-image-tag-small { color: #6e5a6e; }
+.about-signature { border-color: #e5dfe9; }
+.about-signature-name { color: #21183a; }
+.about-signature-role { color: #6e5a6e; }
+.about-link { color: #e8114b; border-color: rgba(232,17,75,0.3); }
+.services { border-top: 1px solid #e9e3ec; border-bottom: 1px solid #e9e3ec; }
+.service-card, .card-spotlight.service-card {
+  color: #21183a;
+  background: #fff;
+  border: 1px solid #e4dee8;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(33,24,58,0.045);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-spotlight.service-card::before { display: none; }
+.card-spotlight.service-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232,17,75,0.35);
+  box-shadow: 0 12px 28px rgba(33,24,58,0.1);
+}
+.service-icon { color: #e8114b; background: #fff4f7; border-color: #f2cfda; border-radius: 8px; }
+.service-title { color: #21183a; font-weight: 700; }
+.service-desc { color: #5d5868; }
+.service-index { color: #e8114b; }
+.feature-break { background: #21183a; }
+.feature-break-img { filter: saturate(0.74) brightness(0.52); }
+.feature-break-overlay {
+  background: linear-gradient(90deg, rgba(33,24,58,0.78), rgba(33,24,58,0.28)), linear-gradient(0deg, rgba(33,24,58,0.45), transparent 55%);
+}
+.feature-break-title { color: #fff; font-style: normal; }
+.feature-break-desc { color: rgba(255,255,255,0.88); }
+.fleet-spec { border-color: #e6e0e9; }
+.fleet-spec-label { color: #6e5a6e; }
+.fleet-spec-value { color: #21183a; }
+.fleet-spec-icon { color: #e8114b; border-color: #efd0da; background: #fff4f7; border-radius: 8px; }
+.fleet-image-wrap { background: #f5f2f7; border: 1px solid #e7e1ea; box-shadow: 0 8px 24px rgba(33,24,58,0.08); }
+.fleet-image { object-fit: contain; background: #f5f2f7; filter: none; }
+.fleet-badge { background: rgba(33,24,58,0.92); border-radius: 4px; }
+.cargo { border-color: #e6e0e9; }
+.cargo-image-wrap { min-height: 240px; background: #fff; border: 1px solid #e4dee8; box-shadow: 0 8px 24px rgba(33,24,58,0.07); }
+.cargo-logo { width: min(100%, 230px) !important; max-width: 230px; filter: none !important; }
+.cargo-content .section-title { color: #21183a; }
+.cargo-point { color: #4f4a5b; }
+.cargo-point-icon { color: #e8114b; background: #fff; border-color: #e4dee8; border-radius: 8px; }
+.timeline-image-wrap { position: sticky; top: 100px; background: #fff; border-color: #e4dee8; box-shadow: 0 8px 24px rgba(33,24,58,0.08); }
+.timeline-visual-kicker, .timeline-visual-note { color: #6e5a6e; }
+.timeline-image { aspect-ratio: 4 / 3; object-fit: contain; background: #f5f2f7; filter: none; }
+.timeline-visual-note { border-color: #e8e2eb; }
+.timeline-item { border-color: #e8e2eb; }
+.timeline-year { color: #e8114b; }
+.timeline-title { color: #21183a; }
+.timeline-text { color: #5d5868; }
+.timeline-dot { background: #fff4f7; color: #e8114b; border-color: #f0cdd8; }
+
+/* Clean, dimensional brand ticker — no sparkle/generative-AI motifs. */
+.marquee {
+  perspective: 900px;
+  background: #f2eef5;
+  border-top: 1px solid #e6e0e9;
+  border-bottom: 1px solid #e6e0e9;
+  padding: 18px 0;
+}
+.marquee-track { transform-style: preserve-3d; animation-duration: 44s; }
+.marquee-group { transform: rotateX(5deg) translateZ(10px); transform-style: preserve-3d; }
+.marquee-group span { color: #21183a; letter-spacing: 0.12em; }
+.marquee-group .marquee-separator { color: #e8114b; font-size: 18px; line-height: 1; transform: translateZ(8px); }
+
+/* LATAM Pass and Itaú lockups with the real LATAM symbol. */
+.footer-pass-link {
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border-color: #ddd6e2;
+  background: #fff;
+  color: #21183a;
+}
+.footer-pass-isotipo { width: 19px; height: 22px; object-fit: contain; }
+.footer-pass-name { color: #21183a; font-weight: 700; letter-spacing: -0.02em; }
+.footer-pass-name strong { color: #e8114b; }
+.footer-itau-mark { margin-left: 2px; padding: 2px 5px; border-radius: 2px; background: #ec7000; color: #fff; font-size: 11px; font-weight: 800; }
+.footer-pass-link:hover { border-color: #e8114b; box-shadow: 0 4px 14px rgba(33,24,58,0.08); }
+.footer-community-label { color: #6e5a6e; }
+.footer-col-title { color: #fff; }
+.footer-app-link { min-width: 144px; border-radius: 4px; }
+.footer-social-link { border-radius: 4px; }
+
+/* Responsive contain framing: never crop the E195 or the step-by-step hero photos. */
+.hero-seq-photo { object-fit: contain; }
+.hero-seq-cockpit-door .hero-seq-photo { object-position: center 50%; }
+@media (max-width: 700px) {
+  .hero-seq-cockpit-entry .hero-seq-photo,
+  .hero-seq-cockpit-door .hero-seq-photo,
+  .hero-seq-cockpit-crew .hero-seq-photo,
+  .hero-seq-cockpit .hero-seq-photo { object-position: center 50%; }
+  .cargo-image-wrap { min-height: 205px; }
+  .cargo-logo { width: min(100%, 205px) !important; max-width: 205px; }
+  .timeline-image-wrap { position: static; }
+  .timeline-image { aspect-ratio: 4 / 3; }
+  .services-grid { grid-auto-rows: 1fr; }
+}
+
+/* Additional restrained transitions across sections and interactive controls. */
+.fade-content { backface-visibility: hidden; }
+.about-image-wrap, .fleet-image-wrap, .timeline-image-wrap, .cargo-image-wrap { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.about-image-wrap:hover, .fleet-image-wrap:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(33,24,58,0.12); }
+.btn-primary, .btn-outline, .about-link, .footer-link, .footer-social-link, .footer-app-link { transition-duration: 0.25s; }
+.loader-logo { animation: none; }
+.loader { background: #21183a; }
+
+@media (max-width: 1120px) {
+  .nav { min-height: 60px; }
+  .nav-wrap { padding-inline: 18px; }
+  .nav-wrap.scrolled { top: 8px; }
+  .nav-menu { border-radius: 6px; box-shadow: 0 12px 28px rgba(33,24,58,0.14); }
+}
+@media (max-width: 640px) {
+  .nav-wrap { top: 10px; padding-inline: 12px; }
+  .nav { min-height: 54px; padding: 6px 10px; }
+  .brand-logo { height: 22px; }
+  .nav-toggle { width: 40px; height: 40px; }
+  .hero-seq-photo { object-fit: contain; }
+  .footer-pass { align-items: stretch; }
+  .footer-pass-link { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-content { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .hero-seq-layer, .service-card, .about-image-wrap, .fleet-image-wrap, .timeline-image-wrap { transition: none !important; }
 }

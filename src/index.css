@@ -1,22 +1,22 @@
 ﻿
 :root {
   /* Palette aligned to LATAM (indigo/coral/off-white) */
-  --bg: #141428;
-  --bg-deep: #0d0b1a;
-  --bg-surface: #281e32;
-  --bg-surface-2: #3c3246;
-  --ink: #fafafa;
-  --ink-muted: #d0c5cf;
-  --ink-dim: #8c6e7a;
+  --bg: #faf9fb;
+  --bg-deep: #21183a;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f4f1f6;
+  --ink: #21183a;
+  --ink-muted: #5d5868;
+  --ink-dim: #756c7d;
   --accent: #e8114b;
-  --accent-warm: #c7a8b2;
+  --accent-warm: #8d6e83;
   --latam-indigo: #21183a;
-  --latam-indigo-2: #3c2d50;
-  --latam-lilac: #c9bfd3;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --glass: rgba(27, 15, 90, 0.42);
-  --glass-border: rgba(255, 255, 255, 0.16);
+  --latam-indigo-2: #453554;
+  --latam-lilac: #d8cfde;
+  --line: rgba(33, 24, 58, 0.12);
+  --line-strong: rgba(33, 24, 58, 0.24);
+  --glass: rgba(33, 24, 58, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.24);
   --radius: 12px;
   --radius-sm: 8px;
   --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
