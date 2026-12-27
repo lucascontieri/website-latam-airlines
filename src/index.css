@@ -17,7 +17,7 @@
   --radius: 16px;
   --radius-sm: 10px;
   --transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
   --max-w: 1280px;
 }
@@ -188,3 +188,4 @@ ul {
     width: min(100% - 40px, var(--max-w));
   }
 }
+

@@ -11,89 +11,50 @@ gsap.registerPlugin(ScrollTrigger);
 const NAV_LINKS = [
   { label: 'Experiência', href: '#experiencia' },
   { label: 'Cabines', href: '#cabines' },
-  { label: 'Destinos', href: '#destinos' },
-  { label: 'LATAM Pass', href: '#latam-pass' },
+  { label: 'Frota', href: '#frota' },
+  { label: 'LATAM Cargo', href: '#cargo' },
+  { label: 'Nossa história', href: '#historia' },
 ];
+
+const PlaneIcon = (props) => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+  </svg>
+);
+const SeatIcon = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 19h10" /><path d="M9 19v-4" /><path d="M15 19v-4" />
+    <path d="M6 11V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5" />
+    <path d="M6 11h9a2 2 0 0 1 2 2v2H6a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1h1Z" />
+  </svg>
+);
+const ScreenIcon = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="3" width="20" height="14" rx="2" />
+    <path d="m10 8 5 3-5 3Z" fill="currentColor" stroke="none" />
+    <path d="M8 21h8" />
+  </svg>
+);
+const GlobeIcon = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M2 12h20" />
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+  </svg>
+);
 
 const CABINES = [
-  {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M8 21h8" />
-        <path d="M12 17v4" />
-        <path d="M7 4h10" />
-        <path d="M6 8h12v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
-        <path d="M6 10H4a2 2 0 0 0 0 4h2" />
-        <path d="M18 10h2a2 2 0 0 1 0 4h-2" />
-      </svg>
-    ),
-    title: 'Premium Business',
-    desc: 'Poltronas que se transformam em cama, gastronomia assinada e um atendimento pensado para cada detalhe da sua viagem.',
-  },
-  {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 2v4" /><path d="M12 18v4" /><path d="m4.93 4.93 2.83 2.83" /><path d="m16.24 16.24 2.83 2.83" />
-        <path d="M2 12h4" /><path d="M18 12h4" /><path d="m4.93 19.07 2.83-2.83" /><path d="m16.24 7.76 2.83-2.83" />
-      </svg>
-    ),
-    title: 'Economy Premium',
-    desc: 'Mais espaço, mais conforto e prioridade no embarque para você chegar ainda melhor ao seu destino.',
-  },
-  {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="2" y="3" width="20" height="14" rx="2" />
-        <path d="m10 8 5 3-5 3Z" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-    title: 'LATAM Play & Wi-Fi',
-    desc: 'Entretenimento a bordo e conectividade para você aproveitar cada momento do voo do seu jeito.',
-  },
-  {
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M20 12V8H4v4" />
-        <path d="M2 8h20" />
-        <path d="M12 12v8" />
-        <path d="M7.5 12A2.5 2.5 0 1 1 12 9.5 2.5 2.5 0 1 1 16.5 12" />
-        <path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" />
-      </svg>
-    ),
-    title: 'Gastronomia a Bordo',
-    desc: 'Sabores selecionados, ingredientes de qualidade e um serviço que transforma sua refeição em parte da viagem.',
-  },
+  { icon: <SeatIcon />, title: 'Premium Business', desc: 'Poltronas que viram cama, privacidade e um serviço pensado para você descansar de verdade em voos de longo alcance.' },
+  { icon: <PlaneIcon />, title: 'Boeing 777-300ER', desc: 'Aeronave widebody de longo curso, ampla e silenciosa, feita para cruzar continentes com conforto e segurança.' },
+  { icon: <ScreenIcon />, title: 'LATAM Play', desc: 'Entretenimento a bordo com filmes, séries e conteúdos para aproveitar cada minuto do seu voo.' },
+  { icon: <GlobeIcon />, title: 'América do Sul e o mundo', desc: 'Uma malha que conecta o continente aos principais destinos globais com a hospitalidade LATAM.' },
 ];
 
-const DESTINOS = [
-  {
-    tag: 'América do Sul',
-    title: 'Santiago',
-    desc: 'A porta de entrada para a Cordilheira dos Andes e para experiências inesquecíveis no Chile.',
-    image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Paisagem natural com montanhas e lago ao entardecer',
-  },
-  {
-    tag: 'Brasil',
-    title: 'São Paulo',
-    desc: 'O coração da América Latina, conectado ao mundo com a energia que só SP tem.',
-    image: 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Paisagem urbana com skyline ao amanhecer',
-  },
-  {
-    tag: 'Internacional',
-    title: 'Madri',
-    desc: 'Cultura, gastronomia e história em um dos destinos mais vibrantes da Europa.',
-    image: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Cidade europeia com arquitetura clássica ao pôr do sol',
-  },
-];
-
-const STATS = [
-  { value: '150+', label: 'Destinos na América do Sul e no mundo' },
-  { value: '27', label: 'Países conectados pela nossa malha' },
-  { value: '777', label: 'Boeing 777-300ER para voos de longo alcance' },
-  { value: '1ª', label: 'Em conectar a América do Sul ao mundo' },
+const TIMELINE = [
+  { year: '1929', text: 'Nasce a LAN no Chile, dando início a uma história que atravessaria o continente.' },
+  { year: '1961', text: 'Surge a TAM no Brasil, com o espírito pioneiro que mudaria a aviação brasileira.' },
+  { year: '2012', text: 'LAN e TAM se unem para criar o maior grupo de aviação da América Latina: a LATAM.' },
+  { year: 'Hoje', text: 'A LATAM conecta a América do Sul ao mundo com uma frota moderna e foco total na experiência do cliente.' },
 ];
 
 function App() {
@@ -130,7 +91,6 @@ function App() {
     });
     gsap.ticker.lagSmoothing(0);
 
-    // Anchor links
     const onClick = (e) => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
@@ -144,7 +104,6 @@ function App() {
       }
     };
     document.addEventListener('click', onClick);
-
     return () => {
       document.removeEventListener('click', onClick);
       cancelAnimationFrame(rafId);
@@ -152,7 +111,6 @@ function App() {
     };
   }, []);
 
-  // Navbar scroll state
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -160,73 +118,65 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Hero \"enter the aircraft\" cinematic scroll effect (777-300ER)
+  // HERO: entrada realista na aeronave (principal scroll da página)
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;
 
     const ctx = gsap.context(() => {
       const dots = progressRef.current ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot')) : [];
-      const setActiveDot = (idx) => {
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      };
+      const setActiveDot = (idx) => { dots.forEach((d, i) => d.classList.toggle('active', i === idx)); };
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: '+=320%',
-          scrub: 1.1,
+          end: '+=420%',
+          scrub: 1.2,
           pin: true,
           anticipatePin: 1,
           onUpdate: (self) => {
             const p = self.progress;
-            if (p < 0.33) setActiveDot(-1);
-            else if (p < 0.56) setActiveDot(0);
-            else if (p < 0.78) setActiveDot(1);
+            if (p < 0.28) setActiveDot(-1);
+            else if (p < 0.48) setActiveDot(0);
+            else if (p < 0.72) setActiveDot(1);
             else setActiveDot(2);
           },
         },
       });
 
-      // Phase 1: approach / enter the aircraft (exterior zoom)
-      tl.to(heroContentRef.current, { opacity: 0, y: -120, scale: 0.96, duration: 0.8, ease: 'power1.inOut' }, 0);
-      tl.to('.hero-scroll-hint', { opacity: 0, duration: 0.3, ease: 'none' }, 0);
-      tl.to('.hero-side', { opacity: 0, duration: 0.3, ease: 'none' }, 0);
-      tl.to(planeRef.current, { scale: 3.2, xPercent: -8, yPercent: 8, transformOrigin: '62% 54%', duration: 1.6, ease: 'power2.in' }, 0);
-      tl.to(heroOverlayRef.current, { opacity: 0.15, duration: 1.0, ease: 'none' }, 0.2);
-      tl.to(vignetteRef.current, { opacity: 0.35, duration: 1.0, ease: 'none' }, 0);
+      // Fase 1: aproximação do 777 (exterior) - câmera avança em direção à fuselagem/porta
+      tl.to(heroContentRef.current, { opacity: 0, y: -120, scale: 0.96, duration: 0.7, ease: 'power1.inOut' }, 0);
+      tl.to('.hero-scroll-hint', { opacity: 0, duration: 0.25, ease: 'none' }, 0);
+      tl.to('.hero-side', { opacity: 0, duration: 0.25, ease: 'none' }, 0);
+      tl.to(planeRef.current, { scale: 3.6, xPercent: -12, yPercent: 6, transformOrigin: '64% 56%', duration: 1.8, ease: 'power2.in' }, 0);
+      tl.to(heroOverlayRef.current, { opacity: 0.12, duration: 1.0, ease: 'none' }, 0.2);
+      tl.to(vignetteRef.current, { opacity: 0.25, duration: 1.0, ease: 'none' }, 0);
 
-      // Transition inside cabin
-      tl.to(planeRef.current, { opacity: 0, duration: 0.8, ease: 'power1.inOut' }, 1.1);
-      tl.to(cabinRef.current, { opacity: 1, scale: 1.05, duration: 1.1, ease: 'power1.out' }, 1.0);
-      tl.to('.hero-overlay-bottom', { opacity: 0.85, duration: 0.8, ease: 'none' }, 1.0);
-      tl.to(vignetteRef.current, { opacity: 0.7, duration: 0.8, ease: 'none' }, 1.0);
-      tl.to(progressRef.current, { opacity: 1, duration: 0.4, ease: 'none' }, 1.4);
+      // Fase 2: "porta" / entrada - exterior apaga e cabine surge
+      tl.to(planeRef.current, { opacity: 0, scale: 4.2, duration: 0.9, ease: 'power2.in' }, 1.35);
+      tl.to(cabinRef.current, { opacity: 1, scale: 1.02, duration: 1.0, ease: 'power1.out' }, 1.25);
+      tl.to('.hero-overlay-bottom', { opacity: 0.88, duration: 0.8, ease: 'none' }, 1.2);
+      tl.to(vignetteRef.current, { opacity: 0.75, duration: 0.8, ease: 'none' }, 1.2);
+      tl.to(progressRef.current, { opacity: 1, duration: 0.35, ease: 'none' }, 1.7);
 
-      // Scene 1
-      tl.to(scenesRef.current[0], { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 1.45);
-      tl.to(scenesRef.current[0], { opacity: 0, y: -30, duration: 0.45, ease: 'power2.in' }, 2.25);
+      // Fase 3: dentro da cabine (cenas)
+      tl.to(scenesRef.current[0], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 1.8);
+      tl.to(scenesRef.current[0], { opacity: 0, y: -28, duration: 0.4, ease: 'power2.in' }, 2.7);
 
-      // Scene 2
-      tl.to(cabinRef.current, { scale: 1.1, xPercent: -2, duration: 1.4, ease: 'none' }, 2.2);
-      tl.to(scenesRef.current[1], { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 2.6);
-      tl.to(scenesRef.current[1], { opacity: 0, y: -30, duration: 0.45, ease: 'power2.in' }, 3.4);
+      tl.to(cabinRef.current, { scale: 1.12, xPercent: -2, yPercent: -1, duration: 1.5, ease: 'none' }, 2.6);
+      tl.to(scenesRef.current[1], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 3.1);
+      tl.to(scenesRef.current[1], { opacity: 0, y: -28, duration: 0.4, ease: 'power2.in' }, 4.0);
 
-      // Scene 3
-      tl.to(cabinRef.current, { scale: 1.16, xPercent: 1.5, yPercent: -2, duration: 1.4, ease: 'none' }, 3.3);
-      tl.to(scenesRef.current[2], { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 3.75);
-      tl.to(scenesRef.current[2], { opacity: 1, y: 0, duration: 0.5, ease: 'none' }, 4.2);
-
-      // gentle settle at end
-      tl.to(cabinRef.current, { scale: 1.2, duration: 0.8, ease: 'none' }, 4.2);
-      tl.to(progressRef.current, { opacity: 0.9, duration: 0.3 }, 4.5);
+      tl.to(cabinRef.current, { scale: 1.2, xPercent: 1.2, yPercent: -2, duration: 1.5, ease: 'none' }, 3.9);
+      tl.to(scenesRef.current[2], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 4.4);
+      tl.to(scenesRef.current[2], { opacity: 1, y: 0, duration: 0.6, ease: 'none' }, 4.9);
+      tl.to(cabinRef.current, { scale: 1.24, duration: 0.8, ease: 'none' }, 4.8);
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
 
-  // Lock body scroll when menu open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -237,14 +187,8 @@ function App() {
       {/* NAVBAR */}
       <header className={`nav-wrap ${scrolled ? 'scrolled' : ''}`} ref={navRef}>
         <nav className="nav container" aria-label="Principal">
-          <a className="brand" href="#inicio" aria-label="Ir para o início">
-            <span className="brand-mark" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                <path d="M2 16l8-2 2 6 2-2 1-6 7-2-7-2-1-6-2-2-2 6-8 2z" fill="currentColor" opacity="0.9"/>
-              </svg>
-            </span>
-            <span className="brand-name">LATAM</span>
-            <span className="brand-tag">AIRLINES</span>
+          <a className="brand" href="#inicio" aria-label="LATAM Airlines - início">
+            <img src="/images/latam-logo.png" alt="LATAM Airlines" className="brand-logo" />
           </a>
 
           <button
@@ -262,9 +206,7 @@ function App() {
             <ul className="nav-links">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a className="nav-link" href={l.href} onClick={() => setMenuOpen(false)}>
-                    {l.label}
-                  </a>
+                  <a className="nav-link" href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -277,12 +219,12 @@ function App() {
           </div>
         </nav>
       </header>
-      {/* HERO */}
+      {/* HERO - SCROLL PRINCIPAL: ENTRADA NA AERONAVE */}
       <section className="hero" id="inicio" ref={heroRef}>
         <div className="hero-media" aria-hidden="true">
           <img
             ref={planeRef}
-            src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=1920&q=80"
+            src="/images/hero-exterior.jpg"
             alt=""
             className="hero-bg"
             fetchPriority="high"
@@ -290,7 +232,7 @@ function App() {
           />
           <img
             ref={cabinRef}
-            src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1920&q=80"
+            src="/images/hero-cabin.jpg"
             alt=""
             className="hero-cabin"
             loading="eager"
@@ -309,13 +251,13 @@ function App() {
           </p>
 
           <h1 className="hero-title">
-            <span className="hero-title-line">O mundo espera.</span>
-            <span className="hero-title-line hero-title-italic">Vá mais longe.</span>
+            <span className="hero-title-line">Sinta o mundo</span>
+            <span className="hero-title-line hero-title-italic">mais perto de você.</span>
           </h1>
 
           <p className="hero-lead">
-            Descubra uma nova forma de voar com o Boeing 777-300ER. Mais conforto,
-            mais cuidado e a experiência de viagem que só a LATAM pode oferecer.
+            Do primeiro passo a bordo à chegada no seu destino, cada detalhe da experiência LATAM
+            foi pensado para fazer você ir mais longe com conforto, cuidado e confiança.
           </p>
 
           <div className="hero-actions">
@@ -324,13 +266,13 @@ function App() {
               <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a className="btn-outline" href="#experiencia">
-              <span>Conheça a experiência</span>
+              <span>Viver a experiência</span>
             </a>
           </div>
 
           <div className="hero-meta">
             <div className="hero-meta-item">
-              <span className="hero-meta-label">Aeronave</span>
+              <span className="hero-meta-label">Aeronave destaque</span>
               <span className="hero-meta-value">Boeing 777-300ER</span>
             </div>
             <div className="hero-meta-divider" aria-hidden="true" />
@@ -340,10 +282,10 @@ function App() {
             </div>
             <div className="hero-meta-divider" aria-hidden="true" />
             <div className="hero-meta-item">
-              <span className="hero-meta-label">Experiência</span>
+              <span className="hero-meta-label">Embarque</span>
               <span className="hero-meta-value hero-meta-available">
                 <span className="available-dot" aria-hidden="true" />
-                Pronta para decolar
+                Pronto para decolar
               </span>
             </div>
           </div>
@@ -353,17 +295,17 @@ function App() {
           <div className="hero-scene" ref={(el) => (scenesRef.current[0] = el)}>
             <p className="hero-scene-kicker">02 — A bordo</p>
             <h2 className="hero-scene-title">Bem-vindo<br /><em>à LATAM.</em></h2>
-            <p className="hero-scene-desc">Entre no Boeing 777-300ER e sinta o cuidado em cada detalhe desde o primeiro passo a bordo.</p>
+            <p className="hero-scene-desc">Aproxime-se, embarque e descubra um novo jeito de voar pela América do Sul e pelo mundo.</p>
           </div>
           <div className="hero-scene" ref={(el) => (scenesRef.current[1] = el)}>
             <p className="hero-scene-kicker">03 — Cabine</p>
             <h2 className="hero-scene-title">Seu espaço.<br /><em>Seu conforto.</em></h2>
-            <p className="hero-scene-desc">Cabines amplas, iluminação suave e o silêncio que transforma horas de voo em momentos de descanso.</p>
+            <p className="hero-scene-desc">Poltronas ergonômicas, ambiente acolhedor e a sensação de estar exatamente onde deveria estar.</p>
           </div>
           <div className="hero-scene" ref={(el) => (scenesRef.current[2] = el)}>
-            <p className="hero-scene-kicker">04 — Experiência</p>
-            <h2 className="hero-scene-title">Viajar é<br /><em>ir mais longe.</em></h2>
-            <p className="hero-scene-desc">Do embarque ao destino, a LATAM conecta você ao que importa com a experiência que você merece.</p>
+            <p className="hero-scene-kicker">04 — Destino</p>
+            <h2 className="hero-scene-title">Viajar é<br /><em>ser bem cuidado.</em></h2>
+            <p className="hero-scene-desc">Cada voo é uma promessa: levar você mais longe com a experiência que só a LATAM oferece.</p>
           </div>
         </div>
 
@@ -381,121 +323,81 @@ function App() {
         </div>
 
         <div className="hero-side" aria-hidden="true">
-          <span className="hero-side-text">BOEING 777-300ER</span>
+          <span className="hero-side-text">BEM-VINDO A BORDO</span>
         </div>
       </section>
-
       {/* MARQUEE */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
           {[...Array(2)].map((_, i) => (
             <div className="marquee-group" key={i}>
-              <span>América do Sul</span>
-              <span className="marquee-star">✦</span>
-              <span>Boeing 777-300ER</span>
-              <span className="marquee-star">✦</span>
-              <span>Conforto Premium</span>
-              <span className="marquee-star">✦</span>
-              <span>150+ Destinos</span>
-              <span className="marquee-star">✦</span>
-              <span>LATAM Pass</span>
-              <span className="marquee-star">✦</span>
-              <span>Viaje Mais Longe</span>
-              <span className="marquee-star">✦</span>
+              <span>LATAM Airlines</span><span className="marquee-star">✦</span>
+              <span>Boeing 777-300ER</span><span className="marquee-star">✦</span>
+              <span>Embraer E195-E2</span><span className="marquee-star">✦</span>
+              <span>LATAM Cargo</span><span className="marquee-star">✦</span>
+              <span>América do Sul</span><span className="marquee-star">✦</span>
+              <span>150+ Destinos</span><span className="marquee-star">✦</span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* ABOUT / EXPERIENCE INTRO */}
+      {/* EXPERIENCIA */}
       <section className="section about" id="experiencia">
         <div className="container about-grid">
           <FadeContent className="about-media" duration={900} y={40}>
             <div className="about-image-wrap">
-              <img
-                src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1000&q=80"
-                alt="Aeronave LATAM na pista ao entardecer"
-                className="about-image"
-                loading="lazy"
-              />
+              <img src="/images/hero-cabin.jpg" alt="Interior da cabine LATAM" className="about-image" loading="lazy" />
               <div className="about-image-tag">
-                <span className="about-image-tag-big">777-300ER</span>
-                <span className="about-image-tag-small">Longo Alcance</span>
+                <span className="about-image-tag-big">A bordo</span>
+                <span className="about-image-tag-small">Experiência LATAM</span>
               </div>
             </div>
           </FadeContent>
-
           <div className="about-content">
-            <FadeContent duration={800} y={30}>
-              <p className="section-label">A experiência LATAM</p>
-            </FadeContent>
+            <FadeContent duration={800} y={30}><p className="section-label">A experiência</p></FadeContent>
             <FadeContent duration={900} y={30} delay={100}>
-              <h2 className="section-title about-title">
-                Cada detalhe pensado
-                <br />
-                <em>para o seu conforto.</em>
-              </h2>
+              <h2 className="section-title about-title">Cada detalhe pensado<br /><em>para o seu voo.</em></h2>
             </FadeContent>
             <FadeContent duration={900} y={30} delay={180}>
-              <p className="section-desc about-desc">
-                Do embarque ao desembarque, a LATAM cuida de cada momento da sua viagem.
-                Nossa frota de Boeing 777-300ER foi projetada para oferecer mais espaço,
-                silêncio e bem-estar em voos de longo alcance.
-              </p>
+              <p className="section-desc about-desc">Da decolagem ao pouso, a LATAM combina conforto, hospitalidade e tecnologia para que sua viagem seja tão boa quanto o destino. É mais do que voar: é se sentir bem cuidado em cada etapa.</p>
             </FadeContent>
             <FadeContent duration={900} y={30} delay={260}>
-              <p className="section-desc about-desc">
-                Conectamos a América do Sul ao mundo com a paixão de quem conhece cada destino
-                e o compromisso de fazer você chegar mais longe, sempre com segurança e cuidado.
-              </p>
+              <p className="section-desc about-desc">Com uma das frotas mais modernas da região, conectamos pessoas, culturas e oportunidades pela América do Sul e pelo mundo.</p>
             </FadeContent>
-
             <FadeContent duration={900} y={30} delay={340}>
               <div className="about-signature">
                 <div className="about-signature-mark" aria-hidden="true">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-                    <path d="M2 16l8-2 2 6 2-2 1-6 7-2-7-2-1-6-2-2-2 6-8 2z" />
-                  </svg>
+                  <img src="/images/latam-isotipo.png" alt="" className="isotipo-mark" />
                 </div>
                 <div>
                   <p className="about-signature-name">LATAM Airlines</p>
-                  <p className="about-signature-role">Bem-vindo a bordo</p>
+                  <p className="about-signature-role">Sem fronteiras</p>
                 </div>
-                <a className="about-link" href="#cabines">
-                  <span>Conheça as cabines</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                <a className="about-link" href="#frota">
+                  <span>Conheça a frota</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>
               </div>
             </FadeContent>
           </div>
         </div>
       </section>
-      {/* CABINES / SERVICES */}
+
+      {/* CABINES / SERVICOS */}
       <section className="section services" id="cabines">
         <div className="container">
           <div className="section-head section-head-row">
             <div>
-              <FadeContent duration={800} y={30}>
-                <p className="section-label">Cabines &amp; Serviços</p>
-              </FadeContent>
+              <FadeContent duration={800} y={30}><p className="section-label">Cabines &amp; Serviços</p></FadeContent>
               <FadeContent duration={900} y={30} delay={100}>
-                <h2 className="section-title">
-                  Conforto em cada
-                  <br />
-                  <em>detalhe do voo.</em>
-                </h2>
+                <h2 className="section-title">Conforto em cada<br /><em>momento do voo.</em></h2>
               </FadeContent>
             </div>
             <FadeContent duration={900} y={30} delay={180} className="section-head-aside">
-              <p className="section-desc">
-                Do espaço da poltrona ao sabor a bordo, tudo foi pensado para que
-                sua viagem seja tão especial quanto o destino.
-              </p>
+              <p className="section-desc">Espaço, silêncio e atendimento que fazem a diferença — do embarque ao desembarque.</p>
             </FadeContent>
           </div>
-
           <div className="services-grid">
             {CABINES.map((s, i) => (
               <FadeContent key={s.title} duration={800} delay={i * 100} y={40}>
@@ -511,189 +413,162 @@ function App() {
         </div>
       </section>
 
-      {/* FEATURE / IMMERSIVE BREAK */}
-      <section className="feature-break" aria-label="Destaque">
+      {/* FEATURE BREAK - CABINE */}
+      <section className="feature-break" aria-label="Destaque cabine">
         <div className="feature-break-media" aria-hidden="true">
-          <img
-            src="https://images.unsplash.com/photo-1569629743817-70d8db6c323b?auto=format&fit=crop&w=1800&q=80"
-            alt=""
-            className="feature-break-img"
-            loading="lazy"
-          />
+          <img src="/images/hero-cabin.jpg" alt="" className="feature-break-img" loading="lazy" />
           <div className="feature-break-overlay" />
         </div>
         <div className="container feature-break-inner">
-          <FadeContent duration={900} y={30}>
-            <p className="section-label section-label-light">Boeing 777-300ER</p>
-          </FadeContent>
+          <FadeContent duration={900} y={30}><p className="section-label section-label-light">Dentro da cabine</p></FadeContent>
           <FadeContent duration={1000} y={30} delay={100}>
-            <h2 className="feature-break-title">
-              Projetado para ir longe.
-              <br />
-              <em>Feito para você.</em>
-            </h2>
+            <h2 className="feature-break-title">O cuidado que você sente<br /><em>assim que embarca.</em></h2>
           </FadeContent>
           <FadeContent duration={900} y={30} delay={200}>
-            <p className="feature-break-desc">
-              O 777-300ER é a aeronave de longo alcance da nossa frota. Mais amplo, mais silencioso
-              e mais eficiente, ele foi escolhido para levar você aos destinos mais distantes
-              com o conforto que você merece.
-            </p>
+            <p className="feature-break-desc">Ambiente pensado para o seu bem-estar, com o padrão de serviço que faz da LATAM a escolha de quem voa pela América do Sul.</p>
           </FadeContent>
         </div>
       </section>
-      {/* DESTINOS */}
-      <section className="section projects" id="destinos">
-        <div className="container">
-          <div className="section-head section-head-row">
-            <div>
-              <FadeContent duration={800} y={30}>
-                <p className="section-label">Destinos em destaque</p>
-              </FadeContent>
-              <FadeContent duration={900} y={30} delay={100}>
-                <h2 className="section-title">
-                  Seu próximo destino
-                  <br />
-                  <em>começa aqui.</em>
-                </h2>
-              </FadeContent>
-            </div>
-            <FadeContent duration={900} y={30} delay={180} className="section-head-aside">
-              <p className="section-desc">
-                De São Paulo a Madri, de Santiago ao mundo. Explore os lugares que
-                a LATAM conecta com você.
-              </p>
+      {/* FROTA / E195-E2 */}
+      <section className="section fleet" id="frota">
+        <div className="container fleet-grid">
+          <div className="fleet-content">
+            <FadeContent duration={800} y={30}><p className="section-label">Frota moderna</p></FadeContent>
+            <FadeContent duration={900} y={30} delay={100}>
+              <h2 className="section-title">Embraer E195-E2.<br /><em>Eficiência que se sente.</em></h2>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={180}>
+              <p className="section-desc fleet-desc">O Embraer E195-E2 é a nova geração da aviação regional: mais silencioso, mais econômico e com uma cabine confortável que redefine voos na América do Sul. Tecnologia brasileira conectando destinos com o padrão LATAM.</p>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={260}>
+              <div className="fleet-specs">
+                <div className="fleet-spec">
+                  <span className="fleet-spec-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                  </span>
+                  <div><p className="fleet-spec-label">Aeronave</p><p className="fleet-spec-value">Embraer E195-E2</p></div>
+                </div>
+                <div className="fleet-spec">
+                  <span className="fleet-spec-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+                  </span>
+                  <div><p className="fleet-spec-label">Alcance</p><p className="fleet-spec-value">Rotas regionais e internacionais</p></div>
+                </div>
+                <div className="fleet-spec">
+                  <span className="fleet-spec-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                  </span>
+                  <div><p className="fleet-spec-label">Experiência</p><p className="fleet-spec-value">Mais silêncio e conforto a bordo</p></div>
+                </div>
+              </div>
             </FadeContent>
           </div>
-
-          <div className="projects-list">
-            {DESTINOS.map((p, i) => (
-              <FadeContent key={p.title} duration={900} y={50} delay={i * 120}>
-                <article className={`project-card ${i === 0 ? 'project-card-featured' : ''}`}>
-                  <a className="project-media" href="#reservar">
-                    <img src={p.image} alt={p.alt} loading="lazy" className="project-img" />
-                    <div className="project-media-overlay" />
-                    <div className="project-media-cta">
-                      <span>Explorar destino</span>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                        <path d="M7 17 17 7M7 7h10v10" />
-                      </svg>
-                    </div>
-                  </a>
-                  <div className="project-body">
-                    <p className="project-tag">{p.tag}</p>
-                    <h3 className="project-title">{p.title}</h3>
-                    <p className="project-desc">{p.desc}</p>
-                  </div>
-                </article>
-              </FadeContent>
-            ))}
-          </div>
+          <FadeContent className="fleet-media" duration={1000} y={40} delay={100}>
+            <div className="fleet-image-wrap">
+              <img src="/images/latam-e195-e2.jpg" alt="Embraer E195-E2 da LATAM em voo" className="fleet-image" loading="lazy" />
+              <div className="fleet-badge">
+                <img src="/images/latam-isotipo.png" alt="" className="fleet-badge-icon" />
+                <span>E195-E2</span>
+              </div>
+            </div>
+          </FadeContent>
         </div>
       </section>
 
-      {/* STATS / LATAM PASS */}
-      <section className="section experience" id="latam-pass">
-        <div className="container experience-grid">
-          <div className="experience-intro">
-            <FadeContent duration={800} y={30}>
-              <p className="section-label">LATAM Pass</p>
-            </FadeContent>
+      {/* LATAM CARGO */}
+      <section className="section cargo" id="cargo">
+        <div className="container cargo-grid">
+          <FadeContent className="cargo-media" duration={1000} y={40}>
+            <div className="cargo-image-wrap">
+              <img src="/images/latam-cargo.webp" alt="Aeronave LATAM Cargo" className="cargo-image" loading="lazy" />
+            </div>
+          </FadeContent>
+          <div className="cargo-content">
+            <FadeContent duration={800} y={30}><p className="section-label">LATAM Cargo</p></FadeContent>
             <FadeContent duration={900} y={30} delay={100}>
-              <h2 className="section-title">
-                Viaje mais.
-                <br />
-                <em>Viva mais.</em>
-              </h2>
+              <h2 className="section-title">Levamos o que importa<br /><em>para todo o continente.</em></h2>
             </FadeContent>
             <FadeContent duration={900} y={30} delay={180}>
-              <p className="section-desc experience-desc">
-                Com o LATAM Pass, cada voo te leva mais longe. Acumule milhas, aproveite
-                benefícios exclusivos e transforme suas viagens em novas experiências.
-              </p>
+              <p className="section-desc cargo-desc">A LATAM Cargo conecta negócios e pessoas transportando cargas com agilidade, segurança e a mesma confiança que move nossos voos de passageiros. Da América do Sul para o mundo.</p>
             </FadeContent>
             <FadeContent duration={900} y={30} delay={260}>
-              <a className="btn-primary" href="#reservar">
-                <span>Conheça o LATAM Pass</span>
+              <div className="cargo-points">
+                <div className="cargo-point">
+                  <span className="cargo-point-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 8V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M3 8l9 6 9-6"/><rect x="3" y="4" width="18" height="4" rx="1"/></svg></span>
+                  <span>Logística aérea especializada</span>
+                </div>
+                <div className="cargo-point">
+                  <span className="cargo-point-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></span>
+                  <span>Conectividade em toda a região</span>
+                </div>
+                <div className="cargo-point">
+                  <span className="cargo-point-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                  <span>Segurança e confiabilidade LATAM</span>
+                </div>
+              </div>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={340}>
+              <a className="btn-primary" href="https://www.latamcargo.com" target="_blank" rel="noopener noreferrer">
+                <span>Conheça a LATAM Cargo</span>
                 <span className="btn-arrow" aria-hidden="true">→</span>
               </a>
             </FadeContent>
           </div>
-
-          <div className="stats-grid">
-            {STATS.map((s, i) => (
-              <FadeContent key={s.label} duration={800} delay={i * 100} y={30}>
-                <div className="stat-card">
-                  <span className="stat-value">{s.value}</span>
-                  <span className="stat-label">{s.label}</span>
-                </div>
-              </FadeContent>
-            ))}
-          </div>
         </div>
       </section>
-      {/* PROCESS / JOURNEY */}
-      <section className="section process">
+      {/* TIMELINE */}
+      <section className="section timeline" id="historia">
         <div className="container">
-          <div className="section-head section-head-center">
-            <FadeContent duration={800} y={30}>
-              <p className="section-label section-label-center">Sua jornada</p>
-            </FadeContent>
-            <FadeContent duration={900} y={30} delay={100}>
-              <h2 className="section-title">
-                Viajar com a LATAM é
-                <br />
-                <em>simples assim.</em>
-              </h2>
+          <div className="section-head section-head-row">
+            <div>
+              <FadeContent duration={800} y={30}><p className="section-label">Nossa história</p></FadeContent>
+              <FadeContent duration={900} y={30} delay={100}>
+                <h2 className="section-title">Uma história que<br /><em>cruzou fronteiras.</em></h2>
+              </FadeContent>
+            </div>
+            <FadeContent duration={900} y={30} delay={180} className="section-head-aside">
+              <p className="section-desc">De duas pioneiras a uma única paixão: conectar a América do Sul ao mundo.</p>
             </FadeContent>
           </div>
 
-          <div className="process-grid">
-            {[
-              { n: '01', title: 'Escolha seu destino', desc: 'Encontre o voo ideal entre mais de 150 destinos na América do Sul e no mundo.' },
-              { n: '02', title: 'Personalize sua viagem', desc: 'Selecione sua cabine, assento e os serviços que combinam com você.' },
-              { n: '03', title: 'Embarque com tranquilidade', desc: 'Check-in rápido, atendimento atencioso e tudo pronto para o seu voo.' },
-              { n: '04', title: 'Viva o destino', desc: 'Chegue descansado e pronto para aproveitar cada momento da sua viagem.' },
-            ].map((step, i) => (
-              <FadeContent key={step.n} duration={800} delay={i * 100} y={30}>
-                <div className="process-step">
-                  <span className="process-num">{step.n}</span>
-                  <h3 className="process-title">{step.title}</h3>
-                  <p className="process-desc">{step.desc}</p>
-                </div>
-              </FadeContent>
-            ))}
+          <div className="timeline-layout">
+            <FadeContent className="timeline-visual" duration={900} y={30}>
+              <div className="timeline-image-wrap">
+                <img src="/images/latam-timeline.png" alt="Linha do tempo LATAM Airlines" className="timeline-image" loading="lazy" />
+              </div>
+            </FadeContent>
+            <div className="timeline-items">
+              {TIMELINE.map((t, i) => (
+                <FadeContent key={t.year} duration={800} delay={i * 100} y={24}>
+                  <div className="timeline-item">
+                    <div className="timeline-year-col">
+                      <span className="timeline-dot" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                      </span>
+                      <span className="timeline-year">{t.year}</span>
+                    </div>
+                    <p className="timeline-text">{t.text}</p>
+                  </div>
+                </FadeContent>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA / BOOKING */}
+      {/* CTA / RESERVA */}
       <section className="section contact" id="reservar">
         <div className="contact-media" aria-hidden="true">
-          <img
-            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=80"
-            alt=""
-            className="contact-bg"
-            loading="lazy"
-          />
+          <img src="/images/hero-exterior.jpg" alt="" className="contact-bg" loading="lazy" />
           <div className="contact-overlay" />
         </div>
         <div className="container contact-inner">
-          <FadeContent duration={800} y={30}>
-            <p className="section-label section-label-light">Reserve sua viagem</p>
-          </FadeContent>
+          <FadeContent duration={800} y={30}><p className="section-label section-label-light">Reserve sua viagem</p></FadeContent>
           <FadeContent duration={1000} y={30} delay={100}>
-            <h2 className="contact-title">
-              O próximo capítulo
-              <br />
-              da sua história <em>começa agora.</em>
-            </h2>
+            <h2 className="contact-title">O mundo está esperando.<br /><em>Embarque com a LATAM.</em></h2>
           </FadeContent>
           <FadeContent duration={900} y={30} delay={200}>
-            <p className="contact-desc">
-              Escolha seu destino, embarque no Boeing 777-300ER e descubra por que
-              milhões de pessoas escolhem a LATAM para ir mais longe.
-            </p>
+            <p className="contact-desc">Escolha seu destino e descubra por que milhões de pessoas voam com a LATAM para viver o que realmente importa.</p>
           </FadeContent>
           <FadeContent duration={900} y={30} delay={300}>
             <div className="contact-actions">
@@ -701,8 +576,8 @@ function App() {
                 <span>Buscar voos</span>
                 <span className="btn-arrow" aria-hidden="true">→</span>
               </a>
-              <a className="btn-outline" href="#latam-pass">
-                <span>Conheça o LATAM Pass</span>
+              <a className="btn-outline" href="#historia">
+                <span>Conheça a LATAM</span>
               </a>
             </div>
           </FadeContent>
@@ -711,23 +586,18 @@ function App() {
           </FadeContent>
         </div>
       </section>
+
       {/* FOOTER */}
       <footer className="footer">
         <div className="container footer-inner">
           <div className="footer-brand">
             <div className="footer-brand-mark">
-              <span className="brand-mark" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                  <path d="M2 16l8-2 2 6 2-2 1-6 7-2-7-2-1-6-2-2-2 6-8 2z" fill="currentColor" opacity="0.9"/>
-                </svg>
-              </span>
-              <span className="brand-name">LATAM</span>
+              <img src="/images/latam-logo.png" alt="LATAM Airlines" className="footer-logo" />
             </div>
-            <p className="footer-tagline">
-              Conectando a América do Sul
-              <br />
-              ao mundo, todos os dias.
-            </p>
+            <p className="footer-tagline">Conectando a América do Sul<br />ao mundo, todos os dias.</p>
+            <div className="footer-isotipo">
+              <img src="/images/latam-isotipo.png" alt="" aria-hidden="true" />
+            </div>
           </div>
 
           <div className="footer-cols">
@@ -744,8 +614,8 @@ function App() {
               <p className="footer-col-title">A LATAM</p>
               <ul>
                 <li><a href="https://www.latamairlines.com/br/pt/sobre-latam" target="_blank" rel="noopener noreferrer" className="footer-link">Sobre a LATAM</a></li>
-                <li><a href="https://www.latamairlines.com/br/pt/experiencia" target="_blank" rel="noopener noreferrer" className="footer-link">Experiência</a></li>
                 <li><a href="https://www.latamairlines.com/br/pt/destinos" target="_blank" rel="noopener noreferrer" className="footer-link">Destinos</a></li>
+                <li><a href="https://www.latamcargo.com" target="_blank" rel="noopener noreferrer" className="footer-link">LATAM Cargo</a></li>
               </ul>
             </div>
             <div className="footer-col">
@@ -761,7 +631,7 @@ function App() {
 
         <div className="container footer-bottom">
           <p className="footer-copy">© {new Date().getFullYear()} LATAM Airlines. Todos os direitos reservados.</p>
-          <p className="footer-copy-muted">Projeto conceitual de demonstração.</p>
+          <p className="footer-copy footer-copy-muted">Projeto conceitual de demonstração.</p>
         </div>
       </footer>
     </div>
@@ -769,6 +639,3 @@ function App() {
 }
 
 export default App;
-
-
-
