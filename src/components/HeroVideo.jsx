@@ -1,13 +1,13 @@
-﻿import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Hero "entrar na aeronave" no mesmo comportamento do site de referência:
- * vídeo preso (sticky/pin) + currentTime controlado pelo scroll (scrub).
- * Quanto mais o usuário rola, mais "frames" do vídeo avançam (entrada real na cabine).
+ * Hero "entrar na aeronave" - igual ao conceito do site de referência:
+ * seção pinned/sticky + scroll controla currentTime do vídeo (scrub frame a frame).
+ * Referência: aviao-abacus.vercel.app (vídeo sticky, currentTime mapeado ao scroll).
  */
 export default function HeroVideo({ progressRef, scenesRef }) {
   const wrapRef = useRef(null);
@@ -23,42 +23,110 @@ export default function HeroVideo({ progressRef, scenesRef }) {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let tl;
+    let rafId;
+    let targetTime = 0;
+    let duration = 0;
+    let ready = false;
+    let destroyed = false;
 
-    const setup = () => {
-      const dur = video.duration || 1;
-      if (reduceMotion) {
-        try { video.pause(); video.currentTime = 0; } catch {}
-        return;
-      }
-
+    const setActiveDot = (p) => {
       const dots = progressRef?.current ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot')) : [];
-      const setActiveDot = (idx) => { dots.forEach((d, i) => d.classList.toggle('active', i === idx)); };
+      const idx = p < 0.18 ? -1 : p < 0.42 ? 0 : p < 0.70 ? 1 : 2;
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
 
+    const clampTime = (t) => {
+      const max = Math.max(0, duration - 0.05);
+      return Math.min(Math.max(0, t), max);
+    };
+
+    const syncMeta = () => {
+      if (video.duration && !Number.isNaN(video.duration) && video.duration > 0) {
+        duration = video.duration;
+        ready = true;
+        return true;
+      }
+      return false;
+    };
+
+    // iOS/mobile unlock: primeiro gesto habilita decodificação
+    let unlocked = false;
+    const unlock = () => {
+      if (unlocked) return;
+      unlocked = true;
+      try {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.setAttribute('muted', '');
+        const p = video.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            try { video.pause(); } catch {}
+            try { if (syncMeta()) video.currentTime = clampTime(targetTime || 0.001); } catch {}
+          }).catch(() => {});
+        } else {
+          try { video.pause(); } catch {}
+        }
+      } catch {}
+      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('touchend', unlock);
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('click', unlock);
+      window.removeEventListener('wheel', unlock);
+      window.removeEventListener('scroll', unlock);
+    };
+    window.addEventListener('touchstart', unlock, { passive: true });
+    window.addEventListener('touchend', unlock, { passive: true });
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('click', unlock);
+    window.addEventListener('wheel', unlock, { passive: true });
+    window.addEventListener('scroll', unlock, { passive: true });
+
+    const applyTime = () => {
+      if (!ready || reduceMotion) return;
+      const cur = video.currentTime || 0;
+      const diff = targetTime - cur;
+      if (Math.abs(diff) < 0.02) return;
+      try {
+        // Igual referência: mapeia scroll -> currentTime
+        if (Math.abs(diff) > 0.5) {
+          video.currentTime = targetTime;
+        } else {
+          video.currentTime = cur + diff * 0.45;
+        }
+      } catch {
+        try { video.currentTime = targetTime; } catch {}
+      }
+    };
+
+    const tick = () => {
+      if (destroyed) return;
+      if (!ready) syncMeta();
+      applyTime();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    // Cria o pin/scrub IMEDIATAMENTE (não depende do metadata) para funcionar no primeiro scroll
+    if (!reduceMotion) {
       tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
-          end: '+=520%',
-          scrub: 1.0,
+          end: () => '+=' + Math.max(window.innerHeight * 4.2, 2400),
+          scrub: 0.5,
           pin: true,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onRefresh: () => { syncMeta(); applyTime(); },
           onUpdate: (self) => {
             const p = self.progress;
-            // Map scroll progress -> video time (frames)
-            const target = Math.min(dur - 0.05, Math.max(0, p * dur));
-            // Only seek when difference is meaningful to avoid jitter
-            if (Math.abs(video.currentTime - target) > 0.033) {
-              try { video.currentTime = target; } catch {}
-            }
-            if (p < 0.20) setActiveDot(-1);
-            else if (p < 0.45) setActiveDot(0);
-            else if (p < 0.72) setActiveDot(1);
-            else setActiveDot(2);
+            targetTime = clampTime(p * (duration || video.duration || 0));
+            setActiveDot(p);
           },
         },
       });
 
-      // UI overlays synced with the "entry"
+      // overlays sincronizados com a entrada
       if (contentRef.current) tl.to(contentRef.current, { opacity: 0, y: -120, scale: 0.96, duration: 0.7, ease: 'power1.inOut' }, 0);
       if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.2 }, 0);
       if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.2 }, 0);
@@ -67,26 +135,70 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       const s0 = scenesRef?.current?.[0];
       const s1 = scenesRef?.current?.[1];
       const s2 = scenesRef?.current?.[2];
-      // Scenes appear as we are already entering / inside
       if (s0) { tl.to(s0, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 1.1); tl.to(s0, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 2.1); }
       if (s1) { tl.to(s1, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 2.5); tl.to(s1, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 3.5); }
       if (s2) { tl.to(s2, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 3.9); tl.to(s2, { opacity: 1, duration: 0.6 }, 4.6); }
-    };
+    }
 
     const onMeta = () => {
-      try { video.pause(); video.currentTime = 0; } catch {}
-      setup();
-      ScrollTrigger.refresh();
+      if (syncMeta()) {
+        try { video.pause(); } catch {}
+        try { if ((video.currentTime || 0) < 0.01) video.currentTime = 0.001; } catch {}
+        // tenta acordar decoder (ajuda mobile)
+        try {
+          const pr = video.play();
+          if (pr && typeof pr.then === 'function') {
+            pr.then(() => { try { video.pause(); } catch {} }).catch(() => {});
+          }
+        } catch {}
+        ScrollTrigger.refresh();
+      }
     };
 
-    if (video.readyState >= 1) onMeta();
-    else video.addEventListener('loadedmetadata', onMeta, { once: true });
+    video.addEventListener('loadedmetadata', onMeta);
+    video.addEventListener('durationchange', onMeta);
+    video.addEventListener('loadeddata', onMeta);
+    video.addEventListener('canplay', onMeta);
 
-    // Ensure first frame shows
-    video.addEventListener('error', () => { /* fallback: poster/black */ });
+    // força carregamento
+    video.muted = true;
+    video.defaultMuted = true;
+    video.preload = 'auto';
+    try { video.load(); } catch {}
+    syncMeta();
+    if (video.readyState >= 1) onMeta();
+
+    rafId = requestAnimationFrame(tick);
+
+    // refreshes para mobile (barra de endereço/layout)
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+    setTimeout(() => ScrollTrigger.refresh(), 80);
+    setTimeout(() => ScrollTrigger.refresh(), 500);
+    setTimeout(() => ScrollTrigger.refresh(), 1500);
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+
+    const onVis = () => { if (!document.hidden && ready) { try { video.pause(); } catch {} } };
+    document.addEventListener('visibilitychange', onVis);
+
+    // Garante que o poster/video apareça mesmo antes do decode
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener('resize', onResize);
 
     return () => {
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('touchend', unlock);
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('click', unlock);
+      window.removeEventListener('wheel', unlock);
+      window.removeEventListener('scroll', unlock);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVis);
       video.removeEventListener('loadedmetadata', onMeta);
+      video.removeEventListener('durationchange', onMeta);
+      video.removeEventListener('loadeddata', onMeta);
+      video.removeEventListener('canplay', onMeta);
       if (tl) { tl.scrollTrigger?.kill(); tl.kill(); }
       ScrollTrigger.getAll().forEach((st) => { if (st.trigger === wrap) st.kill(); });
     };
@@ -101,8 +213,13 @@ export default function HeroVideo({ progressRef, scenesRef }) {
           src="/images/hero-video.mp4"
           poster="/images/hero-exterior.jpg"
           muted
+          autoPlay
           playsInline
           preload="auto"
+          disablePictureInPicture
+          controls={false}
+          webkit-playsinline="true"
+          onLoadedMetadata={(e) => { try { e.currentTarget.pause(); e.currentTarget.currentTime = e.currentTarget.currentTime || 0.001; } catch {} }}
         />
         <div className="hero-vignette hero-vignette-3d" />
         <div className="hero-overlay-bottom hero-overlay-bottom-3d" />

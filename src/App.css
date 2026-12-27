@@ -1682,11 +1682,15 @@
   object-fit: cover;
   object-position: center center;
   display: block;
-  background: #0a0716;
+  background: #0a0716 url('/images/hero-exterior.jpg') center center / cover no-repeat;
   filter: saturate(0.82) brightness(0.72) contrast(1.04);
   transform: scale(1.01);
   will-change: filter;
+  -webkit-user-select: none;
+  user-select: none;
 }
+.hero-video { touch-action: pan-y; }
+.hero-3d.hero-video .hero-media { background: #0a0716; }
 .hero-video .hero-vignette-3d {
   background:
     radial-gradient(ellipse 85% 75% at 50% 50%, rgba(0,0,0,0) 0%, rgba(5,4,12,0.16) 55%, rgba(5,4,12,0.72) 100%),
@@ -1695,3 +1699,5 @@
 @media (max-width: 700px) {
   .hero-video-el { object-position: center 45%; filter: saturate(0.8) brightness(0.62) contrast(1.04); }
 }
+
+

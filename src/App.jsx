@@ -89,17 +89,11 @@ function App() {
       smoothWheel: true,
     });
 
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => {
+    const onTick = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
     const onClick = (e) => {
@@ -117,7 +111,7 @@ function App() {
     document.addEventListener('click', onClick);
     return () => {
       document.removeEventListener('click', onClick);
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(onTick);
       lenis.destroy();
     };
   }, []);
