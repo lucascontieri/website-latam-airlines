@@ -4,158 +4,164 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Hero "entrar na aeronave" (estilo referência aviao-abacus):
- * scroll pinned + timeline controlando camadas:
- * 1) avião 777-300ER de lado (primeiro plano)
- * 2) entrando no bico / visão frontal
- * 3) cabine do piloto (cockpit)
- * 4) interior da cabine (passageiros)
- */
+const HERO_FRAMES = [
+  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', label: 'Vista lateral do Boeing 777-300ER' },
+  { src: '/images/hero/sequence-ramp.jpg', className: 'hero-seq-ramp', label: 'Boeing 777-300ER no pátio' },
+  { src: '/images/hero/sequence-flight.jpg', className: 'hero-seq-flight', label: 'Boeing 777-300ER em voo' },
+  { src: '/images/hero/sequence-altitude.jpg', className: 'hero-seq-altitude', label: 'Aeronave vista do nível do solo' },
+  { src: '/images/hero/sequence-front-wide.jpg', className: 'hero-seq-front-wide', label: 'Aproximação frontal da aeronave' },
+  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', label: 'Nariz do Boeing 777-300ER' },
+  { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', label: 'Entrada do cockpit' },
+  { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-cockpit-crew', label: 'Cockpit com assentos dos pilotos' },
+  { src: '/images/hero/hero-cockpit.jpg', className: 'hero-seq-cockpit', label: 'Painel do cockpit do Boeing 777' },
+  { src: '/images/hero/hero-cabin.jpg', className: 'hero-seq-cabin', label: 'Interior da cabine LATAM' },
+  { src: '/images/hero/sequence-business-aisle.jpg', className: 'hero-seq-business-aisle', label: 'Corredor da cabine Business' },
+  { src: '/images/hero/sequence-business-seats.jpg', className: 'hero-seq-business-seats', label: 'Assentos da cabine Business' },
+  { src: '/images/hero/sequence-cabin-economy-01.jpg', className: 'hero-seq-economy', label: 'Cabine de passageiros LATAM' },
+  { src: '/images/hero/sequence-cabin-economy-02.jpg', className: 'hero-seq-economy-aisle', label: 'Corredor da cabine de passageiros' },
+  { src: '/images/hero/sequence-window-seat.jpg', className: 'hero-seq-window-seat', label: 'Assento junto à janela' },
+  { src: '/images/hero/sequence-inflight-screen.jpg', className: 'hero-seq-inflight', label: 'Entretenimento a bordo' },
+];
+
+const FRAME_STEP = 0.68;
+const FIRST_FRAME_AT = 0.2;
+const frameAt = (index) => FIRST_FRAME_AT + index * FRAME_STEP;
+
+/** Scroll-pinned, 16-photo walkthrough: exterior -> nose -> cockpit -> passenger cabin. */
 export default function HeroVideo({ progressRef, scenesRef }) {
   const wrapRef = useRef(null);
   const contentRef = useRef(null);
   const hintRef = useRef(null);
   const sideRef = useRef(null);
-  const sideImgRef = useRef(null);
-  const noseImgRef = useRef(null);
-  const cockpitImgRef = useRef(null);
-  const cabinImgRef = useRef(null);
+  const imageRefs = useRef([]);
   const glowRef = useRef(null);
   const logoRef = useRef(null);
 
   useEffect(() => {
     const wrap = wrapRef.current;
-    if (!wrap) return;
+    if (!wrap) return undefined;
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frames = imageRefs.current.filter(Boolean);
+    const cues = scenesRef?.current || [];
+    const dots = progressRef?.current
+      ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot'))
+      : [];
+    const setActiveFrame = (progress) => {
+      const index = Math.min(HERO_FRAMES.length - 1, Math.floor(progress * HERO_FRAMES.length));
+      dots.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === index));
+    };
 
     const ctx = gsap.context(() => {
-      const dots = progressRef?.current ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot')) : [];
-      const setActiveDot = (idx) => { dots.forEach((d, i) => d.classList.toggle('active', i === idx)); };
-
-      gsap.set(sideImgRef.current, { opacity: 1, scale: 1.06, xPercent: -3, yPercent: 0, transformOrigin: '62% 58%' });
-      gsap.set(noseImgRef.current, { opacity: 0, scale: 1.02, xPercent: 0, yPercent: 0, transformOrigin: '50% 52%' });
-      gsap.set(cockpitImgRef.current, { opacity: 0, scale: 1.18, xPercent: 0, yPercent: 2, transformOrigin: '50% 50%' });
-      gsap.set(cabinImgRef.current, { opacity: 0, scale: 1.18, xPercent: 0, yPercent: 2, transformOrigin: '50% 55%' });
+      gsap.set(frames, {
+        opacity: 0,
+        scale: reduceMotion ? 1 : 1.12,
+        xPercent: 0,
+        yPercent: 0,
+        transformOrigin: '50% 52%',
+      });
+      gsap.set(frames[0], { opacity: 1 });
       gsap.set(glowRef.current, { opacity: 0 });
       if (logoRef.current) gsap.set(logoRef.current, { opacity: 0, y: 16 });
 
-      if (reduceMotion) {
-        gsap.set([sideImgRef.current, noseImgRef.current, cockpitImgRef.current, cabinImgRef.current], {
-          scale: 1,
-          xPercent: 0,
-          yPercent: 0,
-        });
-        const reducedTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: wrap,
-            start: 'top top',
-            end: () => '+=' + Math.max(window.innerHeight * 3.4, 2000),
-            scrub: true,
-            pin: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              if (p < 0.14) setActiveDot(-1);
-              else if (p < 0.40) setActiveDot(0);
-              else if (p < 0.66) setActiveDot(1);
-              else setActiveDot(2);
-            },
-          },
-        });
-
-        if (contentRef.current) reducedTimeline.to(contentRef.current, { opacity: 0, duration: 0.35 }, 0);
-        if (hintRef.current) reducedTimeline.to(hintRef.current, { opacity: 0, duration: 0.1 }, 0);
-        if (sideRef.current) reducedTimeline.to(sideRef.current, { opacity: 0, duration: 0.1 }, 0);
-        if (progressRef?.current) reducedTimeline.to(progressRef.current, { opacity: 1, duration: 0.1 }, 0.2);
-        if (logoRef.current) reducedTimeline.to(logoRef.current, { opacity: 1, y: 0, duration: 0.2 }, 0.3);
-
-        reducedTimeline.to(sideImgRef.current, { opacity: 0, duration: 0.12 }, 0.9);
-        reducedTimeline.to(noseImgRef.current, { opacity: 1, duration: 0.12 }, 0.9);
-        reducedTimeline.to(noseImgRef.current, { opacity: 0, duration: 0.12 }, 1.8);
-        reducedTimeline.to(cockpitImgRef.current, { opacity: 1, duration: 0.12 }, 1.8);
-        reducedTimeline.to(cockpitImgRef.current, { opacity: 0, duration: 0.12 }, 2.7);
-        reducedTimeline.to(cabinImgRef.current, { opacity: 1, duration: 0.12 }, 2.7);
-
-        const reducedScenes = scenesRef?.current || [];
-        if (reducedScenes[0]) {
-          reducedTimeline.to(reducedScenes[0], { opacity: 1, y: 0, duration: 0.15 }, 1.0);
-          reducedTimeline.to(reducedScenes[0], { opacity: 0, y: 0, duration: 0.1 }, 1.75);
-        }
-        if (reducedScenes[1]) {
-          reducedTimeline.to(reducedScenes[1], { opacity: 1, y: 0, duration: 0.15 }, 1.9);
-          reducedTimeline.to(reducedScenes[1], { opacity: 0, y: 0, duration: 0.1 }, 2.65);
-        }
-        if (reducedScenes[2]) {
-          reducedTimeline.to(reducedScenes[2], { opacity: 1, y: 0, duration: 0.15 }, 2.8);
-        }
-
-        requestAnimationFrame(() => ScrollTrigger.refresh());
-        setTimeout(() => ScrollTrigger.refresh(), 150);
-        setTimeout(() => ScrollTrigger.refresh(), 700);
-        return;
-      }
-
+      const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
+      const getPinLength = () => {
+        const narrowScreen = window.matchMedia('(max-width: 700px)').matches;
+        return reduceMotion
+          ? Math.max(window.innerHeight * (narrowScreen ? 4.8 : 5.2), 3600)
+          : Math.max(window.innerHeight * (narrowScreen ? 5.4 : 6.4), 4200);
+      };
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
-          end: () => '+=' + Math.max(window.innerHeight * 5.2, 3200),
-          scrub: 0.85,
+          end: () => `+=${getPinLength()}`,
+          scrub: reduceMotion ? true : 0.8,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const p = self.progress;
-            if (p < 0.14) setActiveDot(-1);
-            else if (p < 0.40) setActiveDot(0);
-            else if (p < 0.66) setActiveDot(1);
-            else setActiveDot(2);
-          },
+          onUpdate: (self) => setActiveFrame(self.progress),
         },
       });
 
-      // UI inicial sai
-      if (contentRef.current) tl.to(contentRef.current, { opacity: 0, y: -120, scale: 0.96, duration: 0.7, ease: 'power1.inOut' }, 0);
-      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.2 }, 0);
-      if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.2 }, 0);
-      if (progressRef?.current) tl.to(progressRef.current, { opacity: 1, duration: 0.25 }, 0.8);
-      if (logoRef.current) tl.to(logoRef.current, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.6);
+      if (contentRef.current) {
+        tl.to(contentRef.current, {
+          opacity: 0,
+          y: reduceMotion ? 0 : -100,
+          scale: reduceMotion ? 1 : 0.97,
+          duration: reduceMotion ? 0.25 : 0.6,
+          ease: 'power1.inOut',
+        }, 0);
+      }
+      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.15 }, 0);
+      if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.15 }, 0);
+      if (progressRef?.current) tl.to(progressRef.current, { opacity: 1, duration: 0.2 }, 0.45);
+      if (logoRef.current) {
+        tl.to(logoRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: reduceMotion ? 0.2 : 0.4,
+          ease: 'power2.out',
+        }, 0.35);
+      }
 
-      // 1) Avião de lado (primeiro plano)
-      tl.to(sideImgRef.current, { scale: 1.16, xPercent: 4, yPercent: -1, duration: 1.4, ease: 'none' }, 0);
+      if (!reduceMotion) {
+        tl.to(frames[0], { scale: 1.02, xPercent: 2, duration: FRAME_STEP, ease: 'none' }, 0);
+      }
 
-      // 2) Entrando no bico / frontal
-      tl.to(sideImgRef.current, { scale: 1.55, xPercent: 10, duration: 0.8, ease: 'power1.in' }, 1.1);
-      tl.to(glowRef.current, { opacity: 0.38, duration: 0.5, ease: 'power1.inOut' }, 1.4);
-      tl.to(sideImgRef.current, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 1.6);
-      tl.to(noseImgRef.current, { opacity: 1, scale: 1.08, duration: 0.8, ease: 'power2.out' }, 1.5);
-      tl.to(noseImgRef.current, { scale: 1.45, yPercent: -2, duration: 1.1, ease: 'power2.in' }, 2.1);
+      HERO_FRAMES.forEach((frame, index) => {
+        if (index === 0) return;
+        const at = frameAt(index);
+        const previous = frames[index - 1];
+        const current = frames[index];
+        const fadeDuration = reduceMotion ? 0.14 : 0.34;
 
-      // 3) Cabine do piloto
-      tl.to(glowRef.current, { opacity: 0.18, duration: 0.3 }, 2.9);
-      tl.to(noseImgRef.current, { opacity: 0, scale: 1.75, duration: 0.7, ease: 'power2.inOut' }, 2.9);
-      tl.to(cockpitImgRef.current, { opacity: 1, scale: 1.06, yPercent: 0, duration: 0.9, ease: 'power2.out' }, 2.9);
-      tl.to(cockpitImgRef.current, { scale: 1.0, duration: 1.2, ease: 'none' }, 3.8);
+        tl.to(previous, { opacity: 0, duration: fadeDuration, ease: 'none' }, at);
+        tl.to(current, { opacity: 1, duration: fadeDuration, ease: 'none' }, at);
+        if (!reduceMotion) {
+          const pan = index % 2 === 0 ? -1.5 : 1.5;
+          tl.to(current, {
+            scale: 1.015,
+            xPercent: pan,
+            yPercent: index % 3 === 0 ? -0.6 : 0.4,
+            duration: FRAME_STEP,
+            ease: 'none',
+          }, at);
+        }
+      });
 
-      // 4) Cabine interna (passageiros)
-      tl.to(cockpitImgRef.current, { opacity: 0, scale: 1.12, duration: 0.7, ease: 'power2.inOut' }, 4.6);
-      tl.to(cabinImgRef.current, { opacity: 1, scale: 1.06, yPercent: 0, duration: 0.9, ease: 'power2.out' }, 4.6);
-      tl.to(cabinImgRef.current, { scale: 1.0, duration: 1.6, ease: 'none' }, 5.4);
-      tl.to(glowRef.current, { opacity: 0.06, duration: 0.6 }, 4.8);
+      if (!reduceMotion) {
+        tl.to(glowRef.current, { opacity: 0.28, duration: 0.35, ease: 'power1.inOut' }, frameAt(4));
+        tl.to(glowRef.current, { opacity: 0.08, duration: 0.45, ease: 'power1.inOut' }, frameAt(6));
+        tl.to(glowRef.current, { opacity: 0.02, duration: 0.5, ease: 'power1.inOut' }, frameAt(10));
+      }
 
-      // Cenas de texto
-      const s0 = scenesRef?.current?.[0];
-      const s1 = scenesRef?.current?.[1];
-      const s2 = scenesRef?.current?.[2];
-      if (s0) { tl.to(s0, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 1.9); tl.to(s0, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 2.8); }
-      if (s1) { tl.to(s1, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 3.6); tl.to(s1, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 4.6); }
-      if (s2) { tl.to(s2, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 5.2); tl.to(s2, { opacity: 1, duration: 0.8 }, 6.0); }
+      const cueFrames = [5, 7, 10];
+      cueFrames.forEach((frameIndex, cueIndex) => {
+        const cue = cues[cueIndex];
+        if (!cue) return;
+        const cueStart = frameAt(frameIndex) + 0.04;
+        tl.to(cue, {
+          opacity: 1,
+          y: 0,
+          duration: reduceMotion ? 0.12 : 0.32,
+          ease: 'power2.out',
+        }, cueStart);
+        if (cueIndex < cueFrames.length - 1) {
+          tl.to(cue, {
+            opacity: 0,
+            y: reduceMotion ? 0 : -24,
+            duration: reduceMotion ? 0.1 : 0.28,
+            ease: 'power2.in',
+          }, cueStart + FRAME_STEP * 1.6);
+        }
+      });
 
+      // Keep the last photo on screen while the pinned sequence releases.
+      tl.to(frames[frames.length - 1], { opacity: 1, duration: 0.15 }, stageLength - 0.1);
       requestAnimationFrame(() => ScrollTrigger.refresh());
-      setTimeout(() => ScrollTrigger.refresh(), 150);
-      setTimeout(() => ScrollTrigger.refresh(), 700);
+      window.setTimeout(() => ScrollTrigger.refresh(), 200);
+      window.setTimeout(() => ScrollTrigger.refresh(), 700);
     }, wrap);
 
     const onLoad = () => ScrollTrigger.refresh();
@@ -169,14 +175,23 @@ export default function HeroVideo({ progressRef, scenesRef }) {
   return (
     <section className="hero hero-3d hero-video hero-sequence" id="inicio" ref={wrapRef}>
       <div className="hero-media hero-media-3d" aria-hidden="true">
-        {/* 1. Lado (primeiro plano) */}
-        <img ref={sideImgRef} src="/images/hero/hero-side.jpg" alt="" className="hero-seq-layer hero-seq-side" fetchPriority="high" decoding="async" />
-        {/* 2. Bico / frontal */}
-        <img ref={noseImgRef} src="/images/hero/hero-front.jpg" alt="" className="hero-seq-layer hero-seq-front" decoding="async" />
-        {/* 3. Cabine do piloto */}
-        <img ref={cockpitImgRef} src="/images/hero/hero-cockpit.jpg" alt="" className="hero-seq-layer hero-seq-cockpit" decoding="async" />
-        {/* 4. Interior da aeronave */}
-        <img ref={cabinImgRef} src="/images/hero/hero-cabin.jpg" alt="" className="hero-seq-layer hero-seq-cabin" decoding="async" />
+        {HERO_FRAMES.map((frame, index) => (
+          <div
+            key={frame.src}
+            ref={(element) => { imageRefs.current[index] = element; }}
+            className={`hero-seq-layer ${frame.className}`}
+            style={{ '--scene-image': `url("${frame.src}")` }}
+          >
+            <div className="hero-seq-backdrop" aria-hidden="true" />
+            <img
+              src={frame.src}
+              alt=""
+              className="hero-seq-photo"
+              fetchPriority={index === 0 ? 'high' : undefined}
+              decoding="async"
+            />
+          </div>
+        ))}
         <div ref={glowRef} className="hero-entry-glow" />
         <div className="hero-vignette hero-vignette-3d" />
         <div className="hero-overlay-bottom hero-overlay-bottom-3d" />
@@ -230,17 +245,17 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       </div>
 
       <div className="hero-scenes" aria-hidden="true">
-        <div className="hero-scene" ref={(el) => (scenesRef.current[0] = el)}>
+        <div className="hero-scene" ref={(element) => { scenesRef.current[0] = element; }}>
           <p className="hero-scene-kicker">02 — Na entrada</p>
           <h2 className="hero-scene-title">Bem-vindo<br /><em>à LATAM.</em></h2>
           <p className="hero-scene-desc">Do lado de fora ao primeiro passo a bordo, a viagem começa antes de decolar.</p>
         </div>
-        <div className="hero-scene" ref={(el) => (scenesRef.current[1] = el)}>
+        <div className="hero-scene" ref={(element) => { scenesRef.current[1] = element; }}>
           <p className="hero-scene-kicker">03 — Cabine do piloto</p>
           <h2 className="hero-scene-title">Tecnologia e<br /><em>precisão.</em></h2>
           <p className="hero-scene-desc">No comando do Boeing 777-300ER, segurança e excelência em cada detalhe.</p>
         </div>
-        <div className="hero-scene" ref={(el) => (scenesRef.current[2] = el)}>
+        <div className="hero-scene" ref={(element) => { scenesRef.current[2] = element; }}>
           <p className="hero-scene-kicker">04 — A bordo</p>
           <h2 className="hero-scene-title">Seu espaço.<br /><em>Seu conforto.</em></h2>
           <p className="hero-scene-desc">Sinta a experiência de voar com a LATAM para onde você quiser ir.</p>
@@ -248,9 +263,9 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       </div>
 
       <div className="hero-progress" ref={progressRef} aria-hidden="true">
-        <span className="hero-progress-dot" />
-        <span className="hero-progress-dot" />
-        <span className="hero-progress-dot" />
+        {HERO_FRAMES.map((frame, index) => (
+          <span className="hero-progress-dot" key={frame.src} title={`Cena ${index + 1}`} />
+        ))}
       </div>
 
       <div className="hero-scroll-hint" ref={hintRef} aria-hidden="true">

@@ -1839,7 +1839,7 @@
    OVERRIDES / NEW REQUESTS (hero 4-step, brand, footer, polish)
    ========================================================== */
 
-/* Hero 4-step sequence layers */
+/* Scroll-scrubbed multi-image aircraft sequence */
 .hero-sequence .hero-media { background: #0b071c; }
 .hero-seq-layer {
   position: absolute;
@@ -2147,4 +2147,139 @@
   .footer-cols { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .cargo-logo { width: min(100%, 260px) !important; }
+}
+
+/* Multi-image scroll sequence: blurred backdrop keeps landscape photos composed on portrait screens. */
+.hero-seq-layer {
+  overflow: hidden;
+  isolation: isolate;
+  background: #0d0b1a;
+}
+.hero-seq-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -4%;
+  background-image: var(--scene-image);
+  background-position: center;
+  background-size: cover;
+  filter: blur(20px) brightness(0.62) saturate(0.82);
+  transform: scale(1.04);
+}
+.hero-seq-photo {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.hero-seq-side .hero-seq-photo { object-position: 58% 54%; }
+.hero-seq-ramp .hero-seq-photo { object-position: 48% 53%; }
+.hero-seq-flight .hero-seq-photo { object-position: center 50%; }
+.hero-seq-altitude .hero-seq-photo { object-position: center 54%; }
+.hero-seq-front-wide .hero-seq-photo { object-position: 54% 50%; }
+.hero-seq-front .hero-seq-photo { object-position: 52% 48%; }
+.hero-seq-cockpit-entry .hero-seq-photo { object-position: center 48%; }
+.hero-seq-cockpit-crew .hero-seq-photo { object-position: center 48%; }
+.hero-seq-cockpit .hero-seq-photo { object-position: center 45%; }
+.hero-seq-cabin .hero-seq-photo { object-position: center 52%; }
+.hero-seq-business-aisle .hero-seq-photo { object-position: center 50%; }
+.hero-seq-business-seats .hero-seq-photo { object-position: center 52%; }
+.hero-seq-economy .hero-seq-photo { object-position: center 48%; }
+.hero-seq-economy-aisle .hero-seq-photo { object-position: center 52%; }
+.hero-seq-window-seat .hero-seq-photo { object-position: center 52%; }
+.hero-seq-inflight .hero-seq-photo { object-position: center 48%; }
+.hero-progress { gap: 6px; }
+.hero-progress-dot { width: 15px; flex: 0 0 15px; }
+.hero-progress-dot.active { width: 24px; flex-basis: 24px; }
+
+@media (max-width: 700px) {
+  .hero { min-height: 100svh; height: 100svh; padding: 104px 0 76px; align-items: flex-end; }
+  .hero-inner { padding-bottom: 0; }
+  .hero-title { font-size: clamp(2rem, 8.5vw, 3rem); line-height: 1.02; margin-bottom: 18px; }
+  .hero-title-italic { margin-top: 4px; }
+  .hero-eyebrow { font-size: 9px; letter-spacing: 0.15em; gap: 10px; margin-bottom: 16px; }
+  .hero-eyebrow-line { width: 24px; }
+  .hero-lead { font-size: 0.92rem; line-height: 1.55; max-width: 38ch; margin-bottom: 20px; }
+  .hero-actions { gap: 10px; margin-bottom: 20px; }
+  .hero-actions .btn-primary, .hero-actions .btn-outline { padding: 12px 14px; font-size: 12px; }
+  .hero-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; max-width: 100%; padding-top: 15px; }
+  .hero-meta-divider { display: none; }
+  .hero-meta-item { min-width: 0; gap: 4px; }
+  .hero-meta-label { font-size: 8px; letter-spacing: 0.12em; }
+  .hero-meta-value { font-size: 12px; line-height: 1.35; }
+  .hero-scroll-hint { bottom: 12px; gap: 6px; }
+  .hero-scroll-text { font-size: 8px; letter-spacing: 0.18em; }
+  .hero-scroll-line { height: 28px; }
+  .hero-scene { left: 20px; bottom: 76px; max-width: calc(100% - 40px); }
+  .hero-scene-kicker { font-size: 9px; letter-spacing: 0.16em; margin-bottom: 10px; }
+  .hero-scene-title { font-size: clamp(1.9rem, 8vw, 2.6rem); margin-bottom: 10px; }
+  .hero-scene-desc { font-size: 0.9rem; line-height: 1.5; max-width: 34ch; }
+  .hero-brand-float { top: 88px; left: 20px; }
+  .hero-brand-float img { width: 128px; }
+  .hero-seq-photo {
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 27%, rgba(0,0,0,0.65) 31%, #000 36%, #000 64%, rgba(0,0,0,0.65) 69%, transparent 73%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, transparent 27%, rgba(0,0,0,0.65) 31%, #000 36%, #000 64%, rgba(0,0,0,0.65) 69%, transparent 73%, transparent 100%);
+  }
+  .hero-seq-side .hero-seq-photo { object-position: center 50%; }
+  .hero-seq-ramp .hero-seq-photo { object-position: center 48%; }
+  .hero-seq-flight .hero-seq-photo { object-position: center 48%; }
+  .hero-seq-altitude .hero-seq-photo { object-position: center 52%; }
+  .hero-seq-front-wide .hero-seq-photo, .hero-seq-front .hero-seq-photo { object-position: center 48%; }
+  .hero-seq-cockpit-entry .hero-seq-photo, .hero-seq-cockpit-crew .hero-seq-photo, .hero-seq-cockpit .hero-seq-photo { object-position: center 50%; }
+  .hero-seq-cabin .hero-seq-photo, .hero-seq-business-aisle .hero-seq-photo, .hero-seq-business-seats .hero-seq-photo,
+  .hero-seq-economy .hero-seq-photo, .hero-seq-economy-aisle .hero-seq-photo, .hero-seq-window-seat .hero-seq-photo,
+  .hero-seq-inflight .hero-seq-photo { object-position: center 50%; }
+  .hero-progress { bottom: 9px; gap: 4px; max-width: calc(100% - 32px); }
+  .hero-progress-dot { width: 8px; flex-basis: 8px; }
+  .hero-progress-dot.active { width: 15px; flex-basis: 15px; }
+  .hero-sequence .hero-hud { display: none; }
+  .section { padding: 68px 0; }
+  .section-head { margin-bottom: 36px; }
+  .section-head-row { gap: 22px; }
+  .section-title { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+  .section-desc { font-size: 0.96rem; line-height: 1.65; }
+  .service-card { min-height: 250px; padding: 24px 22px 22px; }
+  .service-icon { margin-bottom: 18px; }
+  .service-title { font-size: 1.25rem; }
+  .service-desc { font-size: 0.92rem; }
+  .feature-break { min-height: 62svh; padding: 76px 0; }
+  .feature-break-title { font-size: clamp(2rem, 8vw, 3rem); }
+  .fleet-grid, .cargo-grid, .timeline-layout { gap: 32px; }
+  .fleet-image { aspect-ratio: 3 / 2; }
+  .cargo-image-wrap { min-height: 220px; padding: 28px 22px; }
+  .timeline-image { aspect-ratio: 4 / 3; }
+  .timeline-item { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
+  .timeline-year-col { gap: 10px; }
+  .contact { min-height: 68svh; padding: 76px 0; }
+  .contact-title { font-size: clamp(2rem, 8vw, 3.2rem); }
+  .contact-desc { font-size: 0.96rem; line-height: 1.65; }
+  .contact-actions { gap: 10px; }
+  .footer { padding-top: 48px; }
+  .footer-top { gap: 28px; }
+  .footer-cols { gap: 24px; }
+  .footer-community-col { grid-column: auto; }
+  .footer-pass { gap: 8px; }
+  .footer-pass-link { padding: 8px 10px; font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .container { width: min(100% - 32px, var(--max-w)); }
+  .hero { padding-top: 96px; padding-bottom: 70px; }
+  .hero-title { font-size: clamp(1.85rem, 8.2vw, 2.2rem); }
+  .hero-lead { font-size: 0.88rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn-primary, .hero-actions .btn-outline { justify-content: center; width: 100%; }
+  .hero-meta { gap: 10px; }
+  .hero-meta-value { font-size: 11px; }
+  .hero-progress { gap: 3px; }
+  .hero-progress-dot { width: 7px; flex-basis: 7px; }
+  .hero-progress-dot.active { width: 12px; flex-basis: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-line-fill, .marquee-track, .available-dot { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
