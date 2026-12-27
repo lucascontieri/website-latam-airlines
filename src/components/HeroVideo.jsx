@@ -1,226 +1,114 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Hero "entrar na aeronave" - igual ao conceito do site de referência:
- * seção pinned/sticky + scroll controla currentTime do vídeo (scrub frame a frame).
- * Referência: aviao-abacus.vercel.app (vídeo sticky, currentTime mapeado ao scroll).
+ * Hero "entrar na aeronave" (estilo referência aviao-abacus):
+ * scroll pinned + timeline controlando camadas (lado -> frente/aproximação -> dentro da cabine).
+ * Usa fotos reais LATAM Boeing 777-300ER (lado e cabine).
  */
 export default function HeroVideo({ progressRef, scenesRef }) {
   const wrapRef = useRef(null);
-  const videoRef = useRef(null);
   const contentRef = useRef(null);
   const hintRef = useRef(null);
   const sideRef = useRef(null);
+  const sideImgRef = useRef(null);
+  const frontImgRef = useRef(null);
+  const cabinImgRef = useRef(null);
+  const glowRef = useRef(null);
 
   useEffect(() => {
     const wrap = wrapRef.current;
-    const video = videoRef.current;
-    if (!wrap || !video) return;
-
+    if (!wrap) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let tl;
-    let rafId;
-    let targetTime = 0;
-    let duration = 0;
-    let ready = false;
-    let destroyed = false;
 
-    const setActiveDot = (p) => {
+    const ctx = gsap.context(() => {
       const dots = progressRef?.current ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot')) : [];
-      const idx = p < 0.18 ? -1 : p < 0.42 ? 0 : p < 0.70 ? 1 : 2;
-      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-    };
+      const setActiveDot = (idx) => { dots.forEach((d, i) => d.classList.toggle('active', i === idx)); };
 
-    const clampTime = (t) => {
-      const max = Math.max(0, duration - 0.05);
-      return Math.min(Math.max(0, t), max);
-    };
+      // initial states
+      gsap.set(sideImgRef.current, { opacity: 1, scale: 1.05, xPercent: -4, yPercent: 0, transformOrigin: '65% 55%' });
+      gsap.set(frontImgRef.current, { opacity: 0, scale: 1, xPercent: 0, yPercent: 0, transformOrigin: '50% 55%' });
+      gsap.set(cabinImgRef.current, { opacity: 0, scale: 1.25, xPercent: 0, yPercent: 2, transformOrigin: '50% 55%' });
+      gsap.set(glowRef.current, { opacity: 0 });
 
-    const syncMeta = () => {
-      if (video.duration && !Number.isNaN(video.duration) && video.duration > 0) {
-        duration = video.duration;
-        ready = true;
-        return true;
-      }
-      return false;
-    };
+      if (reduceMotion) return;
 
-    // iOS/mobile unlock: primeiro gesto habilita decodificação
-    let unlocked = false;
-    const unlock = () => {
-      if (unlocked) return;
-      unlocked = true;
-      try {
-        video.muted = true;
-        video.defaultMuted = true;
-        video.setAttribute('muted', '');
-        const p = video.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            try { video.pause(); } catch {}
-            try { if (syncMeta()) video.currentTime = clampTime(targetTime || 0.001); } catch {}
-          }).catch(() => {});
-        } else {
-          try { video.pause(); } catch {}
-        }
-      } catch {}
-      window.removeEventListener('touchstart', unlock);
-      window.removeEventListener('touchend', unlock);
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('click', unlock);
-      window.removeEventListener('wheel', unlock);
-      window.removeEventListener('scroll', unlock);
-    };
-    window.addEventListener('touchstart', unlock, { passive: true });
-    window.addEventListener('touchend', unlock, { passive: true });
-    window.addEventListener('pointerdown', unlock, { passive: true });
-    window.addEventListener('click', unlock);
-    window.addEventListener('wheel', unlock, { passive: true });
-    window.addEventListener('scroll', unlock, { passive: true });
-
-    const applyTime = () => {
-      if (!ready || reduceMotion) return;
-      const cur = video.currentTime || 0;
-      const diff = targetTime - cur;
-      if (Math.abs(diff) < 0.02) return;
-      try {
-        // Igual referência: mapeia scroll -> currentTime
-        if (Math.abs(diff) > 0.5) {
-          video.currentTime = targetTime;
-        } else {
-          video.currentTime = cur + diff * 0.45;
-        }
-      } catch {
-        try { video.currentTime = targetTime; } catch {}
-      }
-    };
-
-    const tick = () => {
-      if (destroyed) return;
-      if (!ready) syncMeta();
-      applyTime();
-      rafId = requestAnimationFrame(tick);
-    };
-
-    // Cria o pin/scrub IMEDIATAMENTE (não depende do metadata) para funcionar no primeiro scroll
-    if (!reduceMotion) {
-      tl = gsap.timeline({
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
-          end: () => '+=' + Math.max(window.innerHeight * 4.2, 2400),
-          scrub: 0.5,
+          end: () => '+=' + Math.max(window.innerHeight * 4.5, 2600),
+          scrub: 0.8,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onRefresh: () => { syncMeta(); applyTime(); },
           onUpdate: (self) => {
             const p = self.progress;
-            targetTime = clampTime(p * (duration || video.duration || 0));
-            setActiveDot(p);
+            if (p < 0.18) setActiveDot(-1);
+            else if (p < 0.42) setActiveDot(0);
+            else if (p < 0.70) setActiveDot(1);
+            else setActiveDot(2);
           },
         },
       });
 
-      // overlays sincronizados com a entrada
-      if (contentRef.current) tl.to(contentRef.current, { opacity: 0, y: -120, scale: 0.96, duration: 0.7, ease: 'power1.inOut' }, 0);
-      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.2 }, 0);
-      if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.2 }, 0);
+      // Texto inicial sai
+      if (contentRef.current) tl.to(contentRef.current, { opacity: 0, y: -120, scale: 0.96, duration: 0.8, ease: 'power1.inOut' }, 0);
+      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.25 }, 0);
+      if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.25 }, 0);
       if (progressRef?.current) tl.to(progressRef.current, { opacity: 1, duration: 0.25 }, 0.9);
 
+      // 1) Lado voando (vista lateral) - leve movimento cinematográfico
+      tl.to(sideImgRef.current, { scale: 1.14, xPercent: 3, yPercent: -1, duration: 1.5, ease: 'none' }, 0);
+
+      // 2) Aproximação frontal (avião vindo de frente / entrada) 
+      tl.to(sideImgRef.current, { scale: 1.55, xPercent: 8, yPercent: -1, duration: 0.8, ease: 'power1.in' }, 1.2);
+      tl.to(glowRef.current, { opacity: 0.35, duration: 0.5, ease: 'power1.inOut' }, 1.6);
+      tl.to(sideImgRef.current, { opacity: 0, duration: 0.6, ease: 'power1.inOut' }, 1.8);
+      tl.to(frontImgRef.current, { opacity: 1, scale: 1.08, duration: 0.8, ease: 'power2.out' }, 1.7);
+      tl.to(frontImgRef.current, { scale: 1.55, xPercent: 2, yPercent: -2, duration: 1.1, ease: 'power2.in' }, 2.2);
+
+      // 3) Entrada na aeronave (crossfade para cabine interna)
+      tl.to(glowRef.current, { opacity: 0.12, duration: 0.4 }, 3.0);
+      tl.to(frontImgRef.current, { opacity: 0, scale: 1.9, duration: 0.7, ease: 'power2.inOut' }, 3.0);
+      tl.to(cabinImgRef.current, { opacity: 1, scale: 1.08, yPercent: 0, duration: 1.0, ease: 'power2.out' }, 2.9);
+      tl.to(cabinImgRef.current, { scale: 1.0, duration: 1.6, ease: 'none' }, 3.8);
+
+      // Cenas de texto dentro da cabine
       const s0 = scenesRef?.current?.[0];
       const s1 = scenesRef?.current?.[1];
       const s2 = scenesRef?.current?.[2];
-      if (s0) { tl.to(s0, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 1.1); tl.to(s0, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 2.1); }
-      if (s1) { tl.to(s1, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 2.5); tl.to(s1, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 3.5); }
-      if (s2) { tl.to(s2, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 3.9); tl.to(s2, { opacity: 1, duration: 0.6 }, 4.6); }
-    }
+      if (s0) { tl.to(s0, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 3.4); tl.to(s0, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 4.2); }
+      if (s1) { tl.to(s1, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 4.5); tl.to(s1, { opacity: 0, y: -28, duration: 0.3, ease: 'power2.in' }, 5.3); }
+      if (s2) { tl.to(s2, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 5.6); tl.to(s2, { opacity: 1, duration: 0.8 }, 6.2); }
 
-    const onMeta = () => {
-      if (syncMeta()) {
-        try { video.pause(); } catch {}
-        try { if ((video.currentTime || 0) < 0.01) video.currentTime = 0.001; } catch {}
-        // tenta acordar decoder (ajuda mobile)
-        try {
-          const pr = video.play();
-          if (pr && typeof pr.then === 'function') {
-            pr.then(() => { try { video.pause(); } catch {} }).catch(() => {});
-          }
-        } catch {}
-        ScrollTrigger.refresh();
-      }
-    };
+      // refreshes (mobile address bar/layout)
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      setTimeout(() => ScrollTrigger.refresh(), 150);
+      setTimeout(() => ScrollTrigger.refresh(), 600);
+    }, wrap);
 
-    video.addEventListener('loadedmetadata', onMeta);
-    video.addEventListener('durationchange', onMeta);
-    video.addEventListener('loadeddata', onMeta);
-    video.addEventListener('canplay', onMeta);
-
-    // força carregamento
-    video.muted = true;
-    video.defaultMuted = true;
-    video.preload = 'auto';
-    try { video.load(); } catch {}
-    syncMeta();
-    if (video.readyState >= 1) onMeta();
-
-    rafId = requestAnimationFrame(tick);
-
-    // refreshes para mobile (barra de endereço/layout)
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-    setTimeout(() => ScrollTrigger.refresh(), 80);
-    setTimeout(() => ScrollTrigger.refresh(), 500);
-    setTimeout(() => ScrollTrigger.refresh(), 1500);
-    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-
-    const onVis = () => { if (!document.hidden && ready) { try { video.pause(); } catch {} } };
-    document.addEventListener('visibilitychange', onVis);
-
-    // Garante que o poster/video apareça mesmo antes do decode
-    const onResize = () => ScrollTrigger.refresh();
-    window.addEventListener('resize', onResize);
-
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad, { once: true });
     return () => {
-      destroyed = true;
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('touchstart', unlock);
-      window.removeEventListener('touchend', unlock);
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('click', unlock);
-      window.removeEventListener('wheel', unlock);
-      window.removeEventListener('scroll', unlock);
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', onVis);
-      video.removeEventListener('loadedmetadata', onMeta);
-      video.removeEventListener('durationchange', onMeta);
-      video.removeEventListener('loadeddata', onMeta);
-      video.removeEventListener('canplay', onMeta);
-      if (tl) { tl.scrollTrigger?.kill(); tl.kill(); }
-      ScrollTrigger.getAll().forEach((st) => { if (st.trigger === wrap) st.kill(); });
+      window.removeEventListener('load', onLoad);
+      ctx.revert();
     };
   }, [progressRef, scenesRef]);
 
   return (
-    <section className="hero hero-3d hero-video" id="inicio" ref={wrapRef}>
+    <section className="hero hero-3d hero-video hero-sequence" id="inicio" ref={wrapRef}>
       <div className="hero-media hero-media-3d" aria-hidden="true">
-        <video
-          ref={videoRef}
-          className="hero-video-el"
-          src="/images/hero-video.mp4"
-          poster="/images/hero-exterior.jpg"
-          muted
-          autoPlay
-          playsInline
-          preload="auto"
-          disablePictureInPicture
-          controls={false}
-          webkit-playsinline="true"
-          onLoadedMetadata={(e) => { try { e.currentTarget.pause(); e.currentTarget.currentTime = e.currentTarget.currentTime || 0.001; } catch {} }}
-        />
+        {/* Lado voando (Boeing 777-300ER LATAM) */}
+        <img ref={sideImgRef} src="/images/latam-777-side.jpg" alt="" className="hero-seq-layer hero-seq-side" fetchPriority="high" decoding="async" />
+        {/* Aproximação / frente (zoom da mesma cena para sensação "de frente") */}
+        <img ref={frontImgRef} src="/images/latam-777-side.jpg" alt="" className="hero-seq-layer hero-seq-front" decoding="async" />
+        {/* Dentro da cabine */}
+        <img ref={cabinImgRef} src="/images/latam-777-cabin.jpg" alt="" className="hero-seq-layer hero-seq-cabin" decoding="async" />
+        <div ref={glowRef} className="hero-entry-glow" />
         <div className="hero-vignette hero-vignette-3d" />
         <div className="hero-overlay-bottom hero-overlay-bottom-3d" />
       </div>
