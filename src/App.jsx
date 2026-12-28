@@ -348,61 +348,73 @@ function App() {
       <section className="section flying-777" id="boeing-777" aria-label="Boeing 777-300ER em voo">
         <div className="container">
           <FadeContent duration={900} y={36}>
-            <article
-              className="flying-card"
-              onMouseMove={(event) => {
-                const rect = event.currentTarget.getBoundingClientRect();
-                const x = (event.clientX - rect.left) / rect.width - 0.5;
-                const y = (event.clientY - rect.top) / rect.height - 0.5;
-                event.currentTarget.style.setProperty('--tilt-x', `${y * -7}deg`);
-                event.currentTarget.style.setProperty('--tilt-y', `${x * 10}deg`);
-              }}
-              onMouseLeave={(event) => {
-                event.currentTarget.style.setProperty('--tilt-x', '0deg');
-                event.currentTarget.style.setProperty('--tilt-y', '0deg');
-              }}
-            >
-              <div className="flying-card-scene flying-video-scene">
+            <article className="flying-card flying-card-azul">
+              <div
+                className="flying-banner"
+                onMouseMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const x = (event.clientX - rect.left) / rect.width - 0.5;
+                  const y = (event.clientY - rect.top) / rect.height - 0.5;
+                  event.currentTarget.style.setProperty('--mx', `${x}`);
+                  event.currentTarget.style.setProperty('--my', `${y}`);
+                }}
+                onMouseLeave={(event) => {
+                  event.currentTarget.style.setProperty('--mx', '0');
+                  event.currentTarget.style.setProperty('--my', '0');
+                }}
+              >
+                <div className="flying-banner-sky" aria-hidden="true">
+                  <span className="flying-sky-haze flying-sky-haze-a" />
+                  <span className="flying-sky-haze flying-sky-haze-b" />
+                  <span className="flying-cloud-layer flying-cloud-layer-back" />
+                  <span className="flying-cloud-layer flying-cloud-layer-mid" />
+                </div>
+                <div className="flying-banner-copy">
+                  <p className="section-label section-label-light">Aeronave em destaque</p>
+                  <h2 className="section-title flying-banner-title">Boeing 777-300ER.<br /><em>Voando mais longe.</em></h2>
+                  <p className="section-desc flying-banner-desc">
+                    O widebody de longo curso da LATAM, visto de lado sobre as nuvens,
+                    projetado para cruzar continentes com conforto, silêncio e confiança.
+                  </p>
+                  <ul className="flying-card-specs flying-banner-specs">
+                    <li>Longo curso</li>
+                    <li>Cabine ampla</li>
+                    <li>América do Sul e o mundo</li>
+                  </ul>
+                  <div className="flying-card-actions">
+                    <a className="btn-primary" href="#cabines"><span>Conhecer a cabine</span><span className="btn-arrow" aria-hidden="true">→</span></a>
+                    <a className="btn-outline" href="#reservar"><span>Reservar voo</span></a>
+                  </div>
+                </div>
+                <div className="flying-plane-stage" aria-hidden="true">
+                  <img src="/images/hero/777-3d-clean.png" alt="" className="flying-plane-3d" loading="lazy" />
+                  <span className="flying-plane-shadow" />
+                </div>
+                <div className="flying-banner-clouds" aria-hidden="true">
+                  <span className="flying-cloud-puff flying-cloud-puff-a" />
+                  <span className="flying-cloud-puff flying-cloud-puff-b" />
+                  <span className="flying-cloud-puff flying-cloud-puff-c" />
+                </div>
+                <span className="flying-card-badge">Boeing 777-300ER · LATAM Airlines</span>
+              </div>
+
+              <div className="flying-video-row">
+                <div className="flying-video-copy">
+                  <p className="section-label">No ar</p>
+                  <h3 className="flying-video-title">Veja o 777-300ER em movimento.</h3>
+                  <p className="section-desc">Do lado de fora ao interior da cabine, a experiência LATAM em cada etapa da viagem.</p>
+                </div>
                 <a
-                  className="video-facade"
+                  className="video-facade video-facade-compact"
                   href="https://youtu.be/6zr6ZzvlgTc?si=bm2qY7ioYpQgAfYi"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Assistir ao vídeo do Boeing 777-300ER da LATAM Airlines no YouTube"
                 >
-                  <img
-                    src="/images/hero/hero-front.jpg"
-                    alt=""
-                    className="video-facade-img"
-                    loading="lazy"
-                  />
+                  <img src="/images/hero/hero-front.jpg" alt="" className="video-facade-img" loading="lazy" />
                   <span className="video-play" aria-hidden="true"><span /></span>
                   <span className="video-facade-label">Assistir ao vídeo no YouTube</span>
                 </a>
-                <span className="flying-card-badge">Boeing 777-300ER</span>
-              </div>
-              <div className="flying-card-body">
-                <p className="section-label">Aeronave em destaque</p>
-                <h2 className="section-title">Boeing 777-300ER.<br /><em>Voando mais longe.</em></h2>
-                <p className="section-desc">
-                  A aeronave widebody de longo curso da LATAM, de lado sobre as nuvens no card ao lado,
-                  projetada para cruzar continentes com conforto, silêncio e segurança — do embarque à chegada ao destino.
-                </p>
-                <ul className="flying-card-specs">
-                  <li>Longo curso</li>
-                  <li>Cabine ampla</li>
-                  <li>América do Sul e o mundo</li>
-                </ul>
-                <div className="flying-side-card" aria-hidden="true">
-                  <img src="/images/hero/777-over-clouds.jpg" alt="" className="flying-side-img" loading="lazy" />
-                  <span className="flying-drift-cloud flying-drift-a" />
-                  <span className="flying-drift-cloud flying-drift-b" />
-                  <span className="flying-side-label">777-300ER sobre as nuvens</span>
-                </div>
-                <div className="flying-card-actions">
-                  <a className="btn-primary" href="#cabines"><span>Conhecer a cabine</span><span className="btn-arrow" aria-hidden="true">→</span></a>
-                  <a className="btn-outline flying-btn-outline" href="#reservar"><span>Reservar voo</span></a>
-                </div>
               </div>
             </article>
           </FadeContent>
