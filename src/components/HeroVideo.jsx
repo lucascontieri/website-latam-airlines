@@ -12,9 +12,10 @@ gsap.registerPlugin(ScrollTrigger);
  */
 const HERO_FRAMES = [
   { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', origin: '30% 54%', label: 'Vista lateral do Boeing 777-300ER' },
-  { src: '/images/hero/sequence-flight.jpg', className: 'hero-seq-flight', origin: '36% 40%', label: 'Boeing 777-300ER em voo, mesmo lado' },
-  { src: '/images/hero/sequence-altitude.jpg', className: 'hero-seq-altitude', origin: '32% 42%', label: 'Aeronave vista de baixo, mesmo lado' },
+  { src: '/images/hero/sequence-side-approach-01.jpg', className: 'hero-seq-side-approach', origin: '28% 52%', label: 'Mesmo lado: aproximação da aeronave' },
   { src: '/images/hero/sequence-boarding.jpg', className: 'hero-seq-boarding', origin: '34% 50%', label: 'Passageiros embarcando no Boeing 777' },
+  { src: '/images/hero/sequence-boarding-close-01.jpg', className: 'hero-seq-boarding-close-01', origin: '30% 50%', label: 'Embarque mais próximo do bico' },
+  { src: '/images/hero/sequence-boarding-close-02.jpg', className: 'hero-seq-boarding-close-02', origin: '26% 48%', label: 'Bico e porta de embarque de perto' },
   { src: '/images/hero/sequence-nose-approach-01.jpg', className: 'hero-seq-nose-approach-01', origin: '22% 48%', label: 'Aproximação do bico da aeronave' },
   { src: '/images/hero/sequence-nose-approach-02.jpg', className: 'hero-seq-nose-approach-02', origin: '18% 48%', label: 'Bico do Boeing 777-300ER de frente' },
   { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '60% 46%', label: 'Nariz do Boeing 777-300ER de frente' },
@@ -74,7 +75,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
     const dots = progressRef?.current
       ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot'))
       : [];
-    const cueFrames = [10, 12, 15, 17, 35];
+    const cueFrames = [11, 13, 16, 18, 36];
     const setActiveFrame = (progress) => {
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const rawIndex = Math.floor((progress * stageLength - FIRST_FRAME_AT) / FRAME_STEP);
@@ -232,9 +233,9 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       });
 
       if (!reduceMotion) {
-        tl.to(glowRef.current, { opacity: 0.3, duration: 0.35, ease: 'power1.inOut' }, frameAt(9));
-        tl.to(glowRef.current, { opacity: 0.16, duration: 0.4, ease: 'power1.inOut' }, frameAt(12));
-        tl.to(glowRef.current, { opacity: 0.04, duration: 0.6, ease: 'power1.inOut' }, frameAt(17));
+        tl.to(glowRef.current, { opacity: 0.3, duration: 0.35, ease: 'power1.inOut' }, frameAt(10));
+        tl.to(glowRef.current, { opacity: 0.16, duration: 0.4, ease: 'power1.inOut' }, frameAt(13));
+        tl.to(glowRef.current, { opacity: 0.04, duration: 0.6, ease: 'power1.inOut' }, frameAt(18));
       }
 
       updateCues(0);
@@ -276,10 +277,6 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         <div ref={glowRef} className="hero-entry-glow" />
         <div className="hero-vignette hero-vignette-3d" />
         <div className="hero-overlay-bottom hero-overlay-bottom-3d" />
-      </div>
-
-      <div className="hero-brand-float" ref={logoRef} aria-hidden="true">
-        <img src="/images/brand/latam-logo-airlines-white.png" alt="LATAM Airlines" />
       </div>
 
       <div className="hero-inner container" ref={contentRef}>

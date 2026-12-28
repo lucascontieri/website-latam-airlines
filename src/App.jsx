@@ -175,7 +175,6 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [fleetSlide, setFleetSlide] = useState(0);
   const [fleetPaused, setFleetPaused] = useState(false);
-  const [videoStarted, setVideoStarted] = useState(false);
   const scenesRef = useRef([]);
   const progressRef = useRef(null);
   const navRef = useRef(null);
@@ -335,12 +334,12 @@ function App() {
           {[...Array(2)].map((_, i) => (
             <div className="marquee-group" key={i}>
               <img src="/images/brand/latam-logo-airlines.png" alt="" className="marquee-logo-3d" aria-hidden="true" />
-              <span>LATAM Airlines</span><span className="marquee-separator">•</span>
-              <span>Boeing 777-300ER</span><span className="marquee-separator">•</span>
-              <span>Embraer E195-E2</span><span className="marquee-separator">•</span>
-              <span>LATAM Cargo</span><span className="marquee-separator">•</span>
-              <span>América do Sul</span><span className="marquee-separator">•</span>
-              <span>150+ Destinos</span><span className="marquee-separator">•</span>
+              <span>LATAM Airlines</span><img src="/images/latam-isotipo.png" alt="" className="marquee-iso" aria-hidden="true" />
+              <span>Boeing 777-300ER</span><img src="/images/latam-isotipo.png" alt="" className="marquee-iso" aria-hidden="true" />
+              <span>Embraer E195-E2</span><img src="/images/latam-isotipo.png" alt="" className="marquee-iso" aria-hidden="true" />
+              <span>LATAM Cargo</span><img src="/images/latam-isotipo.png" alt="" className="marquee-iso" aria-hidden="true" />
+              <span>América do Sul</span><img src="/images/latam-isotipo.png" alt="" className="marquee-iso" aria-hidden="true" />
+              <span>150+ Destinos</span><img src="/images/latam-isotipo.png" alt="" className="marquee-iso" aria-hidden="true" />
             </div>
           ))}
         </div>
@@ -364,36 +363,22 @@ function App() {
               }}
             >
               <div className="flying-card-scene flying-video-scene">
-                {videoStarted ? (
-                  <iframe
-                    className="flying-video-frame"
-                    src="https://www.youtube-nocookie.com/embed/6zr6ZzvlgTc?autoplay=1&rel=0&modestbranding=1"
-                    title="Vídeo do Boeing 777-300ER da LATAM Airlines"
+                <a
+                  className="video-facade"
+                  href="https://youtu.be/6zr6ZzvlgTc?si=bm2qY7ioYpQgAfYi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Assistir ao vídeo do Boeing 777-300ER da LATAM Airlines no YouTube"
+                >
+                  <img
+                    src="/images/hero/hero-front.jpg"
+                    alt=""
+                    className="video-facade-img"
                     loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
                   />
-                ) : (
-                  <button
-                    type="button"
-                    className="video-facade"
-                    onClick={() => setVideoStarted(true)}
-                    aria-label="Assistir ao vídeo do Boeing 777-300ER da LATAM Airlines"
-                  >
-                    <img
-                      src="/images/hero/777-over-clouds.jpg"
-                      alt=""
-                      className="video-facade-img video-facade-side"
-                      loading="lazy"
-                    />
-                    <span className="flying-drift-cloud flying-drift-a" aria-hidden="true" />
-                    <span className="flying-drift-cloud flying-drift-b" aria-hidden="true" />
-                    <span className="flying-drift-cloud flying-drift-c" aria-hidden="true" />
-                    <span className="video-play" aria-hidden="true"><span /></span>
-                    <span className="video-facade-label">Assistir ao vídeo</span>
-                  </button>
-                )}
+                  <span className="video-play" aria-hidden="true"><span /></span>
+                  <span className="video-facade-label">Assistir ao vídeo no YouTube</span>
+                </a>
                 <span className="flying-card-badge">Boeing 777-300ER</span>
               </div>
               <div className="flying-card-body">
@@ -408,6 +393,12 @@ function App() {
                   <li>Cabine ampla</li>
                   <li>América do Sul e o mundo</li>
                 </ul>
+                <div className="flying-side-card" aria-hidden="true">
+                  <img src="/images/hero/777-over-clouds.jpg" alt="" className="flying-side-img" loading="lazy" />
+                  <span className="flying-drift-cloud flying-drift-a" />
+                  <span className="flying-drift-cloud flying-drift-b" />
+                  <span className="flying-side-label">777-300ER sobre as nuvens</span>
+                </div>
                 <div className="flying-card-actions">
                   <a className="btn-primary" href="#cabines"><span>Conhecer a cabine</span><span className="btn-arrow" aria-hidden="true">→</span></a>
                   <a className="btn-outline flying-btn-outline" href="#reservar"><span>Reservar voo</span></a>
@@ -557,6 +548,10 @@ function App() {
                 <span>Comandante</span>
                 <strong>Rolim Adolfo Amaro</strong>
               </div>
+            </div>
+            <div className="legacy-tam-card">
+              <img src="/images/tam-fokker-100.jpg" alt="Aeronave Fokker 100 com pintura da TAM no pátio" loading="lazy" />
+              <span>TAM · ao lado do Comandante Rolim</span>
             </div>
           </FadeContent>
           <div className="legacy-content">

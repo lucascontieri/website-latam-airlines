@@ -3261,3 +3261,112 @@ html, body, #root, .app { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .flying-drift-cloud { animation: none !important; }
 }
+
+/* Segmented same-side approach, slow conveyor ticker, side 777 card and TAM beside Rolim. */
+.hero-seq-side-approach .hero-seq-photo,
+.hero-seq-boarding-close-01 .hero-seq-photo,
+.hero-seq-boarding-close-02 .hero-seq-photo { object-position: center 50%; }
+.marquee { padding: 22px 0; }
+.marquee-track { animation-duration: 70s !important; }
+.marquee-logo-3d { height: 34px; max-width: 150px; }
+.marquee-iso {
+  display: block;
+  height: 21px;
+  width: auto;
+  object-fit: contain;
+  transform: translateZ(30px);
+  filter: drop-shadow(0 8px 10px rgba(33, 24, 58, 0.18));
+  animation: marqueeIsoFloat 5s ease-in-out infinite;
+}
+@keyframes marqueeIsoFloat {
+  0%, 100% { transform: translateZ(30px) rotateY(-10deg) translateY(0); }
+  50% { transform: translateZ(46px) rotateY(12deg) translateY(-2px); }
+}
+@media (max-width: 640px) {
+  .marquee-logo-3d { height: 27px; max-width: 120px; }
+  .marquee-iso { height: 17px; }
+}
+
+.video-facade { display: block; text-decoration: none; }
+.flying-side-card {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  overflow: hidden;
+  border: 1px solid #e4dee8;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #bcd8f2, #f7f4f8);
+  perspective: 900px;
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 12px 28px rgba(33,24,58,0.10);
+}
+.flying-side-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  animation: sideFloatCard 6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes sideFloatCard {
+  0%, 100% { transform: translateZ(22px) translateY(0); }
+  50% { transform: translateZ(48px) translateY(-8px); }
+}
+.flying-side-label {
+  position: absolute;
+  z-index: 2;
+  left: 14px;
+  bottom: 12px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(33,24,58,0.9);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.flying-side-card .flying-drift-a { width: 170px; height: 40px; bottom: 16px; }
+.flying-side-card .flying-drift-b { width: 130px; height: 32px; bottom: 42px; }
+@media (max-width: 640px) {
+  .flying-side-card { height: 132px; }
+}
+
+.legacy-tam-card {
+  position: relative;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid #e4dee8;
+  border-radius: 14px;
+  background: #f5f2f7;
+  box-shadow: 0 14px 34px rgba(33,24,58,0.10);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.legacy-tam-card:hover { transform: translateY(-3px); box-shadow: 0 20px 42px rgba(33,24,58,0.16); }
+.legacy-tam-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: center 48%;
+  transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.legacy-tam-card:hover img { transform: scale(1.04); }
+.legacy-tam-card span {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(232,17,75,0.94);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-iso, .flying-side-img { animation: none !important; }
+}
