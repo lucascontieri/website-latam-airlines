@@ -11,7 +11,10 @@ gsap.registerPlugin(ScrollTrigger);
  * cabine do piloto -> cabine de passageiros -> detalhes do voo.
  */
 const HERO_FRAMES = [
-  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', origin: '30% 54%', label: 'Vista lateral do Boeing 777-300ER' },
+  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', origin: '50% 50%', label: 'Vista lateral do Boeing 777-300ER' },
+  { src: '/images/hero/sequence-same-side-dolly-01.jpg', className: 'hero-seq-dolly', origin: '56% 50%', label: 'Mesmo lado: avanço contínuo' },
+  { src: '/images/hero/sequence-same-side-dolly-02.jpg', className: 'hero-seq-dolly', origin: '60% 50%', label: 'Mesmo lado: aproximando do bico' },
+  { src: '/images/hero/sequence-same-side-dolly-03.jpg', className: 'hero-seq-dolly', origin: '64% 50%', label: 'Mesmo lado: nariz em destaque' },
   { src: '/images/hero/sequence-side-approach-01.jpg', className: 'hero-seq-side-approach', origin: '28% 52%', label: 'Mesmo lado: aproximação da aeronave' },
   { src: '/images/hero/sequence-boarding.jpg', className: 'hero-seq-boarding', origin: '34% 50%', label: 'Passageiros embarcando no Boeing 777' },
   { src: '/images/hero/sequence-boarding-close-01.jpg', className: 'hero-seq-boarding-close-01', origin: '30% 50%', label: 'Embarque mais próximo do bico' },
@@ -19,13 +22,22 @@ const HERO_FRAMES = [
   { src: '/images/hero/sequence-nose-approach-01.jpg', className: 'hero-seq-nose-approach-01', origin: '22% 48%', label: 'Aproximação do bico da aeronave' },
   { src: '/images/hero/sequence-nose-approach-03.jpg', className: 'hero-seq-nose-approach-03', origin: '20% 48%', label: 'Bico da aeronave mais próximo, mesmo lado' },
   { src: '/images/hero/sequence-nose-approach-02.jpg', className: 'hero-seq-nose-approach-02', origin: '18% 48%', label: 'Bico do Boeing 777-300ER de frente' },
-  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '60% 46%', label: 'Nariz do Boeing 777-300ER de frente' },
-  { src: '/images/hero/sequence-front-mid-01.jpg', className: 'hero-seq-front-mid-01', origin: '62% 44%', label: 'Frontal da aeronave mais próximo do bico' },
-  { src: '/images/hero/sequence-nose-close-01.jpg', className: 'hero-seq-nose-close-01', origin: '62% 44%', label: 'Aproximação do bico e dos motores' },
-  { src: '/images/hero/sequence-nose-close-02.jpg', className: 'hero-seq-nose-close-02', origin: '64% 44%', label: 'Bico da aeronave mais próximo' },
-  { src: '/images/hero/sequence-nose-close-03.jpg', className: 'hero-seq-nose-close-03', origin: '66% 44%', label: 'Nariz e janelas do cockpit de perto' },
-  { src: '/images/hero/sequence-nose-close-04.jpg', className: 'hero-seq-nose-close-04', origin: '64% 42%', label: 'Vidros do cockpit preenchendo a imagem' },
+  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '62% 46%', label: 'Nariz do Boeing 777-300ER de frente' },
+  { src: '/images/hero/sequence-nose-dolly-01.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Avançando para o bico — 01' },
+  { src: '/images/hero/sequence-nose-dolly-02.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Avançando para o bico — 02' },
+  { src: '/images/hero/sequence-nose-dolly-03.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Avançando para o bico — 03' },
+  { src: '/images/hero/sequence-nose-dolly-04.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Avançando para o bico — 04' },
+  { src: '/images/hero/sequence-nose-dolly-05.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Avançando para o bico — 05' },
+  { src: '/images/hero/sequence-nose-dolly-06.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Avançando para o bico — 06' },
+  { src: '/images/hero/sequence-nose-dolly-07.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Nariz e vidros do cockpit — 07' },
+  { src: '/images/hero/sequence-nose-dolly-08.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Vidros do cockpit mais próximos — 08' },
+  { src: '/images/hero/sequence-nose-dolly-09.jpg', className: 'hero-seq-dolly', origin: '62% 46%', label: 'Vidros do cockpit preenchendo a cena — 09' },
+  { src: '/images/hero/sequence-cockpit-dolly-01.jpg', className: 'hero-seq-dolly', origin: '50% 42%', label: 'Atravessando o para-brisa — 01' },
+  { src: '/images/hero/sequence-cockpit-dolly-02.jpg', className: 'hero-seq-dolly', origin: '50% 42%', label: 'Atravessando o para-brisa — 02' },
   { src: '/images/hero/sequence-cockpit-glass.jpg', className: 'hero-seq-cockpit-glass', origin: '50% 42%', label: 'Atravessando o vidro do cockpit' },
+  { src: '/images/hero/sequence-cockpit-dolly-03.jpg', className: 'hero-seq-dolly', origin: '50% 42%', label: 'Para-brisa e painel — 03' },
+  { src: '/images/hero/sequence-cockpit-dolly-04.jpg', className: 'hero-seq-dolly', origin: '50% 42%', label: 'Para-brisa e painel — 04' },
+  { src: '/images/hero/sequence-cockpit-dolly-05.jpg', className: 'hero-seq-dolly', origin: '50% 42%', label: 'Painel do cockpit — 05' },
   { src: '/images/hero/sequence-cockpit-glass-02.jpg', className: 'hero-seq-cockpit-glass-02', origin: '50% 40%', label: 'Vidro do cockpit preenchendo a imagem' },
   { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', origin: '50% 48%', label: 'Vidro do bico e entrada do cockpit' },
   { src: '/images/hero/sequence-cockpit-door.jpg', className: 'hero-seq-cockpit-door', origin: '50% 50%', label: 'Porta e assento auxiliar do cockpit' },
@@ -55,8 +67,8 @@ const HERO_FRAMES = [
   { src: '/images/hero/sequence-wing-03.jpg', className: 'hero-seq-wing-03', origin: '50% 50%', label: 'Motor e horizonte a bordo' },
 ];
 
-const FRAME_STEP = 0.55;
-const FIRST_FRAME_AT = 0.25;
+const FRAME_STEP = 0.34;
+const FIRST_FRAME_AT = 0.22;
 const frameAt = (index) => FIRST_FRAME_AT + index * FRAME_STEP;
 
 export default function HeroVideo({ progressRef, scenesRef }) {
@@ -78,7 +90,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
     const dots = progressRef?.current
       ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot'))
       : [];
-    const cueFrames = [13, 16, 19, 21, 39];
+    const cueFrames = [18, 24, 30, 33, HERO_FRAMES.length - 3];
     const setActiveFrame = (progress) => {
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const rawIndex = Math.floor((progress * stageLength - FIRST_FRAME_AT) / FRAME_STEP);
@@ -115,22 +127,22 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       frames.forEach((frameEl, index) => {
         gsap.set(frameEl, {
           opacity: 0,
-          scale: reduceMotion ? 1 : 1.16,
+          scale: reduceMotion ? 1 : 1.08,
           xPercent: 0,
           yPercent: 0,
           transformOrigin: HERO_FRAMES[index]?.origin || '50% 50%',
-          filter: reduceMotion ? 'none' : 'blur(6px) brightness(0.88)',
+          filter: reduceMotion ? 'none' : 'blur(5px) brightness(0.9)',
         });
       });
-      gsap.set(frames[0], { opacity: 1, scale: reduceMotion ? 1 : 1.12, filter: 'blur(0px) brightness(1)' });
+      gsap.set(frames[0], { opacity: 1, scale: reduceMotion ? 1 : 1.06, filter: 'blur(0px) brightness(1)' });
       gsap.set(glowRef.current, { opacity: 0 });
       if (logoRef.current) gsap.set(logoRef.current, { opacity: 0, y: 16 });
 
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const getPinLength = () => {
         const narrowScreen = window.matchMedia('(max-width: 700px)').matches;
-        const factor = reduceMotion ? (narrowScreen ? 7.6 : 8.8) : (narrowScreen ? 9.6 : 11.2);
-        return Math.max(window.innerHeight * factor, narrowScreen ? 7600 : 8200);
+        const factor = reduceMotion ? (narrowScreen ? 8.4 : 9.6) : (narrowScreen ? 11.4 : 13.2);
+        return Math.max(window.innerHeight * factor, narrowScreen ? 9000 : 10200);
       };
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -173,12 +185,12 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       // “Ser puxado para frente”: a primeira foto avança rumo ao bico da aeronave.
       if (!reduceMotion) {
         tl.to(frames[0], {
-          scale: 2.22,
-          xPercent: -6,
-          yPercent: -3,
-          filter: 'blur(4px) brightness(0.9)',
-          duration: FRAME_STEP * 1.25,
-          ease: 'power2.in',
+          scale: 1.36,
+          xPercent: -2,
+          yPercent: -1,
+          filter: 'blur(3px) brightness(0.94)',
+          duration: FRAME_STEP * 3.2,
+          ease: 'power1.in',
         }, 0.05);
       }
 
@@ -195,50 +207,50 @@ export default function HeroVideo({ progressRef, scenesRef }) {
           return;
         }
 
-        // A foto atual nasce mais distante, entra em foco e avança para "dentro" da próxima.
+        // A foto atual nasce mais distante, entra em foco e avança continuamente.
         tl.fromTo(current, {
           opacity: 0,
-          scale: 1.16,
-          xPercent: direction * 0.8,
-          yPercent: 0.4,
-          filter: 'blur(10px) brightness(0.8)',
+          scale: 1.02,
+          xPercent: direction * 0.3,
+          yPercent: 0.2,
+          filter: 'blur(4px) brightness(0.92)',
         }, {
           opacity: 1,
-          scale: 1.52,
+          scale: 1.13,
           xPercent: 0,
           yPercent: 0,
           filter: 'blur(0px) brightness(1)',
-          duration: FRAME_STEP * 0.6,
-          ease: 'power2.out',
+          duration: FRAME_STEP * 0.62,
+          ease: 'power1.out',
           immediateRender: false,
         }, at);
 
-        // Continua avançando até preencher/atravessar a cena, como entrada na aeronave.
+        // Continua avançando até a próxima cena (dolly contínuo para dentro da aeronave).
         tl.to(current, {
-          scale: 2.28,
-          xPercent: direction * -1.2,
-          yPercent: -1.5,
-          filter: 'blur(4px) brightness(0.94)',
-          duration: FRAME_STEP * 0.62,
-          ease: 'power2.in',
+          scale: 1.34,
+          xPercent: direction * -0.4,
+          yPercent: -0.6,
+          filter: 'blur(2px) brightness(0.96)',
+          duration: FRAME_STEP * 0.56,
+          ease: 'none',
         }, at + FRAME_STEP * 0.48);
 
-        // A foto anterior cresce para a câmera e some, reforçando avanço frontal.
+        // A foto anterior cresce suavemente e sai de foco, sem saltos bruscos.
         tl.to(previous, {
           opacity: 0,
-          scale: '+=0.52',
-          xPercent: direction * -0.8,
-          yPercent: '-=2.5',
-          filter: 'blur(12px) brightness(0.72)',
-          duration: FRAME_STEP * 0.52,
+          scale: '+=0.20',
+          xPercent: direction * -0.3,
+          yPercent: '-=0.8',
+          filter: 'blur(6px) brightness(0.84)',
+          duration: FRAME_STEP * 0.56,
           ease: 'power1.in',
-        }, at - 0.06);
+        }, at - 0.04);
       });
 
       if (!reduceMotion) {
-        tl.to(glowRef.current, { opacity: 0.34, duration: 0.35, ease: 'power1.inOut' }, frameAt(12));
-        tl.to(glowRef.current, { opacity: 0.18, duration: 0.45, ease: 'power1.inOut' }, frameAt(16));
-        tl.to(glowRef.current, { opacity: 0.05, duration: 0.7, ease: 'power1.inOut' }, frameAt(22));
+        tl.to(glowRef.current, { opacity: 0.28, duration: 0.4, ease: 'power1.inOut' }, frameAt(19));
+        tl.to(glowRef.current, { opacity: 0.16, duration: 0.5, ease: 'power1.inOut' }, frameAt(24));
+        tl.to(glowRef.current, { opacity: 0.04, duration: 0.8, ease: 'power1.inOut' }, frameAt(31));
       }
 
       updateCues(0);
