@@ -2729,3 +2729,391 @@ html, body, #root, .app { max-width: 100%; }
   .flying-card-plane, .flying-card-shadow, .flying-cloud { animation: none !important; }
   .flying-card { transform: none !important; }
 }
+
+/* === Hero progress centered beside the scroll cue === */
+.hero-bottom-ui {
+  width: auto !important;
+  max-width: calc(100% - 48px);
+  justify-content: center !important;
+  gap: 22px !important;
+}
+.hero-bottom-ui .hero-scroll-hint { overflow: hidden; white-space: nowrap; }
+.hero-bottom-ui .hero-progress { justify-content: center; flex-wrap: nowrap; }
+@media (max-width: 700px) { .hero-bottom-ui .hero-progress { flex-wrap: wrap; } }
+.hero-bottom-ui .hero-scroll-hint {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.hero-bottom-ui .hero-scroll-line {
+  width: 36px !important;
+  height: 1px !important;
+  overflow: hidden;
+}
+.hero-bottom-ui .hero-scroll-line-fill {
+  top: 0 !important;
+  left: -16px !important;
+  width: 14px !important;
+  height: 1px !important;
+  animation: scrollDropX 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scrollDropX {
+  0% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(52px); opacity: 0; }
+}
+@media (max-width: 700px) {
+  .hero-bottom-ui { flex-direction: column !important; align-items: center !important; gap: 10px !important; }
+  .hero-bottom-ui .hero-scroll-hint { flex-direction: row !important; }
+}
+
+/* Animated brand ticker with a dimensional LATAM lockup. */
+.marquee { perspective: 1000px; }
+.marquee-track { animation: marqueeScroll 36s linear infinite; transform-style: preserve-3d; }
+.marquee-group { transform-style: preserve-3d; }
+.marquee-logo-3d {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 132px;
+  object-fit: contain;
+  transform: translateZ(42px) rotateX(-6deg) rotateY(-4deg);
+  filter: drop-shadow(0 10px 14px rgba(33, 24, 58, 0.18));
+  animation: marqueeLogoFloat 3.6s ease-in-out infinite;
+}
+@keyframes marqueeLogoFloat {
+  0%, 100% { transform: translateZ(42px) rotateX(-6deg) rotateY(-4deg) translateY(0); }
+  50% { transform: translateZ(58px) rotateX(-2deg) rotateY(5deg) translateY(-3px); }
+}
+.marquee-group span { transform: translateZ(18px); }
+@media (max-width: 640px) {
+  .marquee-logo-3d { height: 24px; max-width: 108px; }
+}
+
+/* New heritage, experience, fleet and hangar sections. */
+.legacy-section { background: #fff; color: #21183a; }
+.legacy-grid, .hangar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 56px;
+  align-items: center;
+}
+.legacy-image-wrap, .hangar-image-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e4dee8;
+  border-radius: 16px;
+  background: #f5f2f7;
+  box-shadow: 0 18px 44px rgba(33, 24, 58, 0.10);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.legacy-image-wrap:hover, .hangar-image-wrap:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(33, 24, 58, 0.16);
+}
+.legacy-image, .hangar-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+  background: #f5f2f7;
+  will-change: transform;
+}
+.legacy-image-badge, .hangar-badge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: rgba(33, 24, 58, 0.92);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(33, 24, 58, 0.22);
+}
+.legacy-image-badge span, .hangar-badge span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffbacb;
+}
+.legacy-image-badge strong, .hangar-badge strong { font-size: 15px; }
+.legacy-quote {
+  margin: 6px 0 0;
+  padding: 18px 20px;
+  border-left: 3px solid #e8114b;
+  border-radius: 0 8px 8px 0;
+  background: #fff4f7;
+  color: #453554;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.legacy-milestones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.legacy-milestones div {
+  padding: 16px 14px;
+  border: 1px solid #e8e2eb;
+  border-radius: 10px;
+  background: #faf9fb;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.legacy-milestones div:hover { transform: translateY(-3px); border-color: rgba(232,17,75,0.35); background: #fff; }
+.legacy-milestones strong { display: block; color: #e8114b; font-size: 1.05rem; margin-bottom: 5px; }
+.legacy-milestones span { color: #5d5868; font-size: 0.88rem; line-height: 1.45; }
+
+.red-carpet-section { background: #21183a; color: #fff; overflow: hidden; }
+.red-carpet-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2b2148, #21183a);
+  box-shadow: 0 28px 70px rgba(10, 6, 24, 0.35);
+}
+.red-carpet-body { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 48px 44px; }
+.red-carpet-body .section-title { color: #fff; }
+.red-carpet-body .section-title em { color: #ff6a7a; }
+.red-carpet-body .section-desc { color: rgba(255,255,255,0.82); }
+.red-carpet-body .section-label { color: rgba(255,255,255,0.78); }
+.red-carpet-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.red-carpet-list li {
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.red-carpet-media { position: relative; min-height: 420px; overflow: hidden; }
+.red-carpet-media::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 86px;
+  background: linear-gradient(180deg, transparent, rgba(145, 10, 45, 0.55));
+  pointer-events: none;
+}
+.red-carpet-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #21183a;
+  will-change: transform;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.red-carpet-card:hover .red-carpet-media img { transform: scale(1.045); }
+.red-carpet-badge {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  padding: 9px 13px;
+  border-radius: 4px;
+  background: #e8114b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(232, 17, 75, 0.35);
+}
+
+/* Fleet carousel for LATAM aircraft in Brazil. */
+.fleet-carousel-section { background: #fff; }
+.fleet-carousel {
+  position: relative;
+  border: 1px solid #e4dee8;
+  border-radius: 18px;
+  background: #21183a;
+  box-shadow: 0 24px 60px rgba(33, 24, 58, 0.14);
+  overflow: hidden;
+}
+.fleet-carousel-viewport { overflow: hidden; }
+.fleet-carousel-track {
+  display: flex;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.fleet-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-height: 480px;
+  overflow: hidden;
+  background: #f5f2f7;
+}
+.fleet-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 34px;
+  background: linear-gradient(180deg, #eef3f9, #faf9fb);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fleet-slide:hover img { transform: scale(1.03); }
+.fleet-slide-caption {
+  position: absolute;
+  left: 86px;
+  right: 120px;
+  bottom: 72px;
+  max-width: 560px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(33, 24, 58, 0.14);
+}
+.fleet-slide-caption span {
+  display: block;
+  margin-bottom: 6px;
+  color: #e8114b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.fleet-slide-caption h3 { margin: 0 0 7px; color: #21183a; font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.1; }
+.fleet-slide-caption p { margin: 0; color: #5d5868; line-height: 1.55; }
+.fleet-carousel-btn {
+  position: absolute;
+  top: 44%;
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  color: #21183a;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(33, 24, 58, 0.18);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.fleet-carousel-btn:hover { transform: scale(1.08); background: #e8114b; color: #fff; }
+.fleet-carousel-prev { left: 18px; }
+.fleet-carousel-next { right: 18px; }
+.fleet-carousel-dots {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.fleet-carousel-dots button {
+  width: 26px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(33, 24, 58, 0.22);
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.fleet-carousel-dots button.active { background: #e8114b; transform: scaleX(1.25); }
+.fleet-carousel-counter {
+  position: absolute;
+  z-index: 4;
+  right: 22px;
+  bottom: 18px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(33, 24, 58, 0.88);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.hangar-section { background: #f5f2f7; }
+.hangar-list { display: flex; flex-direction: column; gap: 0; list-style: none; }
+.hangar-list li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  padding: 17px 4px;
+  border-bottom: 1px solid #e3dce8;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.hangar-list li:hover { transform: translateX(5px); background: rgba(255,255,255,0.65); }
+.hangar-list strong { color: #e8114b; }
+.hangar-list span { color: #5d5868; line-height: 1.5; }
+
+.pope-section { background: #fff; }
+.pope-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  overflow: hidden;
+  border: 1px solid #e4dee8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(33, 24, 58, 0.11);
+}
+.pope-media { position: relative; min-height: 420px; overflow: hidden; background: #eef3f9; }
+.pope-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 24px;
+  background: linear-gradient(180deg, #e8f0f8, #faf9fb);
+  will-change: transform;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pope-card:hover .pope-media img { transform: scale(1.04); }
+.pope-badge {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  z-index: 2;
+  padding: 9px 13px;
+  border-radius: 4px;
+  background: #21183a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pope-body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; padding: 48px 44px; }
+
+.parallax-img { will-change: transform; }
+
+@media (max-width: 980px) {
+  .legacy-grid, .hangar-grid, .red-carpet-card, .pope-card { grid-template-columns: 1fr; }
+  .red-carpet-media, .pope-media { min-height: 330px; order: -1; }
+  .red-carpet-body, .pope-body { padding: 36px 32px; }
+  .fleet-slide { min-height: 400px; }
+}
+@media (max-width: 640px) {
+  .legacy-grid, .hangar-grid { gap: 30px; }
+  .legacy-milestones { grid-template-columns: 1fr; }
+  .red-carpet-media, .pope-media { min-height: 250px; }
+  .red-carpet-body, .pope-body { padding: 28px 22px; }
+  .fleet-slide { min-height: 340px; }
+  .fleet-slide img { padding: 16px 16px 118px; }
+  .fleet-slide-caption { left: 14px; right: 14px; bottom: 58px; padding: 15px 16px; }
+  .fleet-carousel-btn { width: 42px; height: 42px; top: 16px; }
+  .fleet-carousel-prev { left: 10px; }
+  .fleet-carousel-next { right: 10px; }
+  .fleet-carousel-counter { right: 12px; bottom: 14px; }
+  .hangar-list li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-logo-3d, .fleet-carousel-track, .fleet-slide img, .pope-media img, .red-carpet-media img { animation: none !important; transition: none !important; }
+}

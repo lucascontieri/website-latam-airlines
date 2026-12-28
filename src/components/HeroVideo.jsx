@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 const HERO_FRAMES = [
   { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', origin: '34% 54%', label: 'Vista lateral do Boeing 777-300ER' },
   { src: '/images/hero/sequence-ramp.jpg', className: 'hero-seq-ramp', origin: '48% 52%', label: 'Boeing 777-300ER no pátio' },
+  { src: '/images/hero/sequence-boarding.jpg', className: 'hero-seq-boarding', origin: '50% 52%', label: 'Passageiros embarcando no Boeing 777' },
   { src: '/images/hero/sequence-flight.jpg', className: 'hero-seq-flight', origin: '42% 42%', label: 'Boeing 777-300ER em voo' },
   { src: '/images/hero/sequence-altitude.jpg', className: 'hero-seq-altitude', origin: '34% 42%', label: 'Aeronave vista de baixo' },
   { src: '/images/hero/sequence-front-wide.jpg', className: 'hero-seq-front-wide', origin: '58% 48%', label: 'Aproximação frontal da aeronave' },
@@ -24,23 +25,28 @@ const HERO_FRAMES = [
   { src: '/images/hero/hero-cabin.jpg', className: 'hero-seq-cabin', origin: '50% 52%', label: 'Interior da cabine LATAM' },
   { src: '/images/hero/sequence-business-aisle.jpg', className: 'hero-seq-business-aisle', origin: '50% 50%', label: 'Corredor da cabine Business' },
   { src: '/images/hero/sequence-business-seats.jpg', className: 'hero-seq-business-seats', origin: '50% 52%', label: 'Assentos da cabine Business' },
+  { src: '/images/hero/sequence-business-suite.jpg', className: 'hero-seq-business-suite', origin: '50% 50%', label: 'Suíte Business LATAM' },
+  { src: '/images/hero/sequence-business-detail.jpg', className: 'hero-seq-business-detail', origin: '50% 52%', label: 'Detalhe do assento Business' },
   { src: '/images/hero/sequence-business-bed-01.jpg', className: 'hero-seq-business-bed-01', origin: '50% 52%', label: 'Assento Business em posição cama' },
   { src: '/images/hero/sequence-business-bed-02.jpg', className: 'hero-seq-business-bed-02', origin: '50% 52%', label: 'Conforto em voo de longo curso' },
   { src: '/images/hero/sequence-seat-8a.jpg', className: 'hero-seq-seat-8a', origin: '50% 50%', label: 'Assento junto à janela' },
   { src: '/images/hero/sequence-window-seat.jpg', className: 'hero-seq-window-seat', origin: '50% 52%', label: 'Poltrona e janela da cabine' },
+  { src: '/images/hero/sequence-window-view.jpg', className: 'hero-seq-window-view', origin: '50% 50%', label: 'Janela da aeronave em solo' },
   { src: '/images/hero/sequence-inflight-screen.jpg', className: 'hero-seq-inflight', origin: '50% 48%', label: 'Entretenimento a bordo' },
   { src: '/images/hero/sequence-screen-close.jpg', className: 'hero-seq-screen-close', origin: '50% 48%', label: 'Tela do sistema de vídeo' },
   { src: '/images/hero/sequence-business-lifestyle.jpg', className: 'hero-seq-business-lifestyle', origin: '50% 50%', label: 'Experiência Business LATAM' },
   { src: '/images/hero/sequence-galley.jpg', className: 'hero-seq-galley', origin: '50% 50%', label: 'Galley do Boeing 777' },
+  { src: '/images/hero/sequence-overhead-bin.jpg', className: 'hero-seq-overhead-bin', origin: '50% 50%', label: 'Compartimento superior da cabine' },
   { src: '/images/hero/sequence-cabin-economy-01.jpg', className: 'hero-seq-economy', origin: '50% 48%', label: 'Cabine de passageiros LATAM' },
   { src: '/images/hero/sequence-cabin-economy-02.jpg', className: 'hero-seq-economy-aisle', origin: '50% 52%', label: 'Corredor da cabine de passageiros' },
+  { src: '/images/hero/sequence-cabin-red.jpg', className: 'hero-seq-cabin-red', origin: '50% 50%', label: 'Cabine LATAM durante o embarque' },
   { src: '/images/hero/sequence-cabin-night.jpg', className: 'hero-seq-cabin-night', origin: '50% 50%', label: 'Cabine Business em voo' },
   { src: '/images/hero/sequence-wing-01.jpg', className: 'hero-seq-wing-01', origin: '50% 50%', label: 'Asa e motor do Boeing 777 em voo' },
   { src: '/images/hero/sequence-wing-02.jpg', className: 'hero-seq-wing-02', origin: '50% 50%', label: 'Vista da asa durante o voo' },
   { src: '/images/hero/sequence-wing-03.jpg', className: 'hero-seq-wing-03', origin: '50% 50%', label: 'Motor e horizonte a bordo' },
 ];
 
-const FRAME_STEP = 0.62;
+const FRAME_STEP = 0.55;
 const FIRST_FRAME_AT = 0.25;
 const frameAt = (index) => FIRST_FRAME_AT + index * FRAME_STEP;
 
@@ -63,7 +69,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
     const dots = progressRef?.current
       ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot'))
       : [];
-    const cueFrames = [5, 6, 9, 12, 24];
+    const cueFrames = [5, 7, 10, 12, 30];
     const setActiveFrame = (progress) => {
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const rawIndex = Math.floor((progress * stageLength - FIRST_FRAME_AT) / FRAME_STEP);
@@ -77,7 +83,10 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         const cue = cues[cueIndex];
         if (!cue) return;
         const start = frameAt(frameIndex);
-        const end = cueIndex < cueFrames.length - 1 ? frameAt(cueFrames[cueIndex + 1]) : stageLength;
+        const nextStart = cueIndex < cueFrames.length - 1 ? frameAt(cueFrames[cueIndex + 1]) : stageLength;
+        const end = cueIndex < cueFrames.length - 1
+          ? Math.min(nextStart, start + FRAME_STEP * 4)
+          : stageLength;
         let opacity = 0;
         if (time >= start && time <= end) {
           const fadeIn = Math.min(1, (time - start) / 0.35);
@@ -111,8 +120,8 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const getPinLength = () => {
         const narrowScreen = window.matchMedia('(max-width: 700px)').matches;
-        const factor = reduceMotion ? (narrowScreen ? 5.4 : 6.2) : (narrowScreen ? 6.4 : 7.4);
-        return Math.max(window.innerHeight * factor, narrowScreen ? 5200 : 5600);
+        const factor = reduceMotion ? (narrowScreen ? 6.2 : 7.2) : (narrowScreen ? 7.6 : 8.8);
+        return Math.max(window.innerHeight * factor, narrowScreen ? 6200 : 6800);
       };
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -140,7 +149,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
           ease: 'power1.inOut',
         }, 0);
       }
-      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.1 }, 0);
+      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, width: 0, duration: 0.1 }, 0);
       if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.1 }, 0);
       if (progressRef?.current) tl.to(progressRef.current, { opacity: 1, duration: 0.18 }, 0.35);
       if (logoRef.current) {
@@ -155,11 +164,11 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       // “Ser puxado para frente”: a primeira foto avança rumo ao bico da aeronave.
       if (!reduceMotion) {
         tl.to(frames[0], {
-          scale: 1.5,
-          xPercent: -3,
+          scale: 1.82,
+          xPercent: -4,
           yPercent: -2,
-          filter: 'blur(2px) brightness(0.94)',
-          duration: FRAME_STEP,
+          filter: 'blur(3px) brightness(0.92)',
+          duration: FRAME_STEP * 1.25,
           ease: 'power2.in',
         }, 0.05);
       }
@@ -180,39 +189,39 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         // A foto atual nasce menor e mais distante, entra em foco e avança.
         tl.fromTo(current, {
           opacity: 0,
-          scale: 1.14,
-          xPercent: direction * 1.4,
+          scale: 1.22,
+          xPercent: direction * 1.6,
           yPercent: 0.8,
-          filter: 'blur(8px) brightness(0.84)',
+          filter: 'blur(9px) brightness(0.82)',
         }, {
           opacity: 1,
-          scale: 1.3,
+          scale: 1.44,
           xPercent: 0,
           yPercent: 0,
           filter: 'blur(0px) brightness(1)',
-          duration: FRAME_STEP * 0.58,
+          duration: FRAME_STEP * 0.62,
           ease: 'power2.out',
           immediateRender: false,
         }, at);
 
         // E continua avançando até a próxima transição ("atravessar" a foto).
         tl.to(current, {
-          scale: 1.52,
-          xPercent: direction * -2,
-          yPercent: -1.5,
-          filter: 'blur(2px) brightness(0.96)',
-          duration: FRAME_STEP * 0.55,
+          scale: 1.86,
+          xPercent: direction * -3,
+          yPercent: -2,
+          filter: 'blur(3px) brightness(0.94)',
+          duration: FRAME_STEP * 0.58,
           ease: 'power2.in',
         }, at + FRAME_STEP * 0.5);
 
         // A foto anterior amplia e sai de foco, reforçando a sensação de avanço.
         tl.to(previous, {
           opacity: 0,
-          scale: '+=0.14',
-          filter: 'blur(9px) brightness(0.78)',
-          duration: FRAME_STEP * 0.42,
+          scale: '+=0.24',
+          filter: 'blur(10px) brightness(0.74)',
+          duration: FRAME_STEP * 0.5,
           ease: 'power1.in',
-        }, at - 0.04);
+        }, at - 0.06);
       });
 
       if (!reduceMotion) {

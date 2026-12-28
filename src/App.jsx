@@ -131,10 +131,50 @@ const TIMELINE = [
   { year: 'Hoje', title: 'Conectando o que importa', text: 'A LATAM voa para 150+ destinos em 27 países, com frota moderna (Boeing 777-300ER, Embraer E195-E2) e o compromisso de cuidar de cada viagem.' },
 ];
 
+const FLEET_SLIDES = [
+  {
+    src: '/images/hero/sequence-ramp.jpg',
+    alt: 'Boeing 777-300ER da LATAM Airlines no pátio',
+    kicker: 'Longo curso',
+    title: 'Boeing 777-300ER',
+    desc: 'A aeronave widebody que conecta o Brasil aos destinos intercontinentais da LATAM.',
+  },
+  {
+    src: '/images/hero/sequence-flight.jpg',
+    alt: 'Boeing 777-300ER da LATAM Airlines em voo',
+    kicker: 'Em voo',
+    title: '777-300ER em ascensão',
+    desc: 'Potência, alcance e conforto em voos que cruzam oceanos e aproximam continentes.',
+  },
+  {
+    src: '/images/latam-e195-e2.jpg',
+    alt: 'Embraer E195-E2 da LATAM Airlines',
+    kicker: 'Aviação regional',
+    title: 'Embraer E195-E2',
+    desc: 'Eficiência brasileira para rotas regionais, com cabine confortável e operação silenciosa.',
+  },
+  {
+    src: '/images/fleet-e195-hangar.jpg',
+    alt: 'Embraer E195-E2 da LATAM Airlines dentro do hangar',
+    kicker: 'Manutenção',
+    title: 'E195-E2 no hangar',
+    desc: 'Cuidado técnico e engenharia brasileira por trás de cada decolagem da frota LATAM.',
+  },
+  {
+    src: '/images/hero/hero-side.jpg',
+    alt: 'Boeing 777-300ER da LATAM Airlines visto de lado em voo',
+    kicker: 'Frota moderna',
+    title: 'LATAM pelo Brasil e pelo mundo',
+    desc: 'Uma frota pensada para conectar pessoas, culturas e oportunidades em toda a América do Sul.',
+  },
+];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [fleetSlide, setFleetSlide] = useState(0);
+  const [fleetPaused, setFleetPaused] = useState(false);
   const scenesRef = useRef([]);
   const progressRef = useRef(null);
   const navRef = useRef(null);
@@ -144,6 +184,34 @@ function App() {
     const t = setTimeout(done, 1400);
     window.addEventListener('load', done);
     return () => { clearTimeout(t); window.removeEventListener('load', done); };
+  }, []);
+
+  useEffect(() => {
+    if (fleetPaused) return undefined;
+    const timer = window.setInterval(() => {
+      setFleetSlide((value) => (value + 1) % FLEET_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [fleetPaused]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray('.parallax-img').forEach((element) => {
+        gsap.fromTo(element, { yPercent: -4, scale: 1.08 }, {
+          yPercent: 4,
+          scale: 1.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: element,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      });
+    });
+    return () => ctx.revert();
   }, []);
 
   useEffect(() => {
@@ -265,6 +333,7 @@ function App() {
         <div className="marquee-track">
           {[...Array(2)].map((_, i) => (
             <div className="marquee-group" key={i}>
+              <img src="/images/brand/latam-logo-airlines.png" alt="" className="marquee-logo-3d" aria-hidden="true" />
               <span>LATAM Airlines</span><span className="marquee-separator">•</span>
               <span>Boeing 777-300ER</span><span className="marquee-separator">•</span>
               <span>Embraer E195-E2</span><span className="marquee-separator">•</span>
@@ -456,6 +525,167 @@ function App() {
                 <span>E195-E2</span>
               </div>
             </div>
+          </FadeContent>
+        </div>
+      </section>
+
+      <section className="section legacy-section" id="comandante" aria-label="Comandante Rolim Adolfo Amaro">
+        <div className="container legacy-grid">
+          <FadeContent className="legacy-media" duration={1000} y={40}>
+            <div className="legacy-image-wrap">
+              <img src="/images/hero/hero-cockpit.jpg" alt="Cabine de comando de aeronave com instrumentos de voo" className="legacy-image parallax-img" loading="lazy" />
+              <div className="legacy-image-badge">
+                <span>Comandante</span>
+                <strong>Rolim Adolfo Amaro</strong>
+              </div>
+            </div>
+          </FadeContent>
+          <div className="legacy-content">
+            <FadeContent duration={800} y={30}><p className="section-label">Fundador da TAM</p></FadeContent>
+            <FadeContent duration={900} y={30} delay={100}>
+              <h2 className="section-title">Comandante Rolim<br /><em>Adolfo Amaro.</em></h2>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={180}>
+              <p className="section-desc">Visionário da aviação brasileira, o Comandante Rolim transformou a TAM em referência de pontualidade, atendimento e crescimento. Seu legado segue vivo na cultura de servir bem que atravessa gerações na aviação latino-americana.</p>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={260}>
+              <blockquote className="legacy-quote">“Servir bem, com pontualidade e respeito por cada passageiro, é a essência de voar mais alto.”</blockquote>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={340}>
+              <div className="legacy-milestones">
+                <div><strong>1961</strong><span>Nasce a TAM no Brasil</span></div>
+                <div><strong>1976</strong><span>Uma nova fase de crescimento</span></div>
+                <div><strong>Legado</strong><span>Serviço e confiança</span></div>
+              </div>
+            </FadeContent>
+          </div>
+        </div>
+      </section>
+
+      <section className="section red-carpet-section" id="tapete-vermelho" aria-label="Tapete Vermelho TAM">
+        <div className="container">
+          <FadeContent duration={1000} y={40}>
+            <article className="red-carpet-card">
+              <div className="red-carpet-body">
+                <p className="section-label">Experiência TAM</p>
+                <h2 className="section-title">Tapete<br /><em>vermelho.</em></h2>
+                <p className="section-desc">Uma homenagem ao padrão de hospitalidade que marcou a TAM: recepção cuidadosa, serviço atencioso e atenção a cada detalhe da jornada — um espírito de excelência que continua inspirando a experiência LATAM.</p>
+                <ul className="red-carpet-list">
+                  <li>Atendimento personalizado</li>
+                  <li>Gastronomia e conforto a bordo</li>
+                  <li>Premium Business</li>
+                </ul>
+                <a className="btn-primary" href="#cabines"><span>Conhecer as cabines</span><span className="btn-arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div className="red-carpet-media">
+                <img src="/images/hero/sequence-cabin-night.jpg" alt="Interior da cabine Business da LATAM durante o voo" className="parallax-img" loading="lazy" />
+                <span className="red-carpet-badge">Tapete Vermelho</span>
+              </div>
+            </article>
+          </FadeContent>
+        </div>
+      </section>
+
+      <section className="section fleet-carousel-section" id="frota-brasil" aria-label="Carrossel de aeronaves da LATAM Airlines no Brasil">
+        <div className="container">
+          <div className="section-head section-head-row">
+            <div>
+              <FadeContent duration={800} y={30}><p className="section-label">Frota no Brasil</p></FadeContent>
+              <FadeContent duration={900} y={30} delay={100}>
+                <h2 className="section-title">As aeronaves da<br /><em>LATAM Airlines.</em></h2>
+              </FadeContent>
+            </div>
+            <FadeContent duration={900} y={30} delay={180} className="section-head-aside">
+              <p className="section-desc">Um carrossel pela frota que conecta o Brasil à América do Sul e ao mundo.</p>
+            </FadeContent>
+          </div>
+
+          <FadeContent duration={1000} y={40}>
+            <div
+              className="fleet-carousel"
+              onMouseEnter={() => setFleetPaused(true)}
+              onMouseLeave={() => setFleetPaused(false)}
+              onFocus={() => setFleetPaused(true)}
+              onBlur={() => setFleetPaused(false)}
+            >
+              <div className="fleet-carousel-viewport">
+                <div className="fleet-carousel-track" style={{ transform: `translateX(-${fleetSlide * 100}%)` }}>
+                  {FLEET_SLIDES.map((slide) => (
+                    <article className="fleet-slide" key={`${slide.src}-${slide.title}`}>
+                      <img src={slide.src} alt={slide.alt} loading="lazy" />
+                      <div className="fleet-slide-caption">
+                        <span>{slide.kicker}</span>
+                        <h3>{slide.title}</h3>
+                        <p>{slide.desc}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <button type="button" className="fleet-carousel-btn fleet-carousel-prev" aria-label="Aeronave anterior" onClick={() => setFleetSlide((value) => (value - 1 + FLEET_SLIDES.length) % FLEET_SLIDES.length)}>‹</button>
+              <button type="button" className="fleet-carousel-btn fleet-carousel-next" aria-label="Próxima aeronave" onClick={() => setFleetSlide((value) => (value + 1) % FLEET_SLIDES.length)}>›</button>
+              <div className="fleet-carousel-dots" aria-label="Selecionar aeronave">
+                {FLEET_SLIDES.map((slide, index) => (
+                  <button
+                    type="button"
+                    key={`${slide.src}-${index}`}
+                    className={index === fleetSlide ? 'active' : ''}
+                    aria-label={`Ir para ${slide.title}`}
+                    aria-current={index === fleetSlide ? 'true' : undefined}
+                    onClick={() => setFleetSlide(index)}
+                  />
+                ))}
+              </div>
+              <span className="fleet-carousel-counter" aria-live="polite">
+                {String(fleetSlide + 1).padStart(2, '0')} / {String(FLEET_SLIDES.length).padStart(2, '0')}
+              </span>
+            </div>
+          </FadeContent>
+        </div>
+      </section>
+
+      <section className="section hangar-section" id="cml-hangar" aria-label="CML Hangar da LATAM Airlines em Guarulhos">
+        <div className="container hangar-grid">
+          <FadeContent className="hangar-media" duration={1000} y={40}>
+            <div className="hangar-image-wrap">
+              <img src="/images/fleet-e195-hangar.jpg" alt="Aeronave da LATAM Airlines em hangar de manutenção" className="hangar-image parallax-img" loading="lazy" />
+              <div className="hangar-badge"><span>CML Hangar</span><strong>Guarulhos • SP</strong></div>
+            </div>
+          </FadeContent>
+          <div className="hangar-content">
+            <FadeContent duration={800} y={30}><p className="section-label">Manutenção LATAM</p></FadeContent>
+            <FadeContent duration={900} y={30} delay={100}>
+              <h2 className="section-title">CML Hangar da LATAM Airlines<br /><em>em Guarulhos-SP.</em></h2>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={180}>
+              <p className="section-desc">Em Guarulhos, o trabalho de manutenção reúne engenharia, tecnologia e pessoas altamente especializadas para cuidar de cada aeronave antes de cada nova decolagem.</p>
+            </FadeContent>
+            <FadeContent duration={900} y={30} delay={260}>
+              <ul className="hangar-list">
+                <li><strong>Inspeções</strong><span>Revisões programadas e checagens de segurança.</span></li>
+                <li><strong>Engenharia</strong><span>Diagnóstico, reparo e modernização contínua.</span></li>
+                <li><strong>Confiança</strong><span>Cuidando da frota para voar com excelência.</span></li>
+              </ul>
+            </FadeContent>
+          </div>
+        </div>
+      </section>
+
+      <section className="section pope-section" id="papa-leao-xiv" aria-label="Visita do Papa Leão XIV na LATAM Airlines">
+        <div className="container">
+          <FadeContent duration={1000} y={40}>
+            <article className="pope-card">
+              <div className="pope-media">
+                <img src="/images/hero/sequence-ramp.jpg" alt="Boeing 777-300ER da LATAM Airlines no pátio do aeroporto" className="parallax-img" loading="lazy" />
+                <span className="pope-badge">Momento histórico</span>
+              </div>
+              <div className="pope-body">
+                <p className="section-label">Homenagem</p>
+                <h2 className="section-title">Visita do Papa<br /><em>Leão XIV.</em></h2>
+                <p className="section-desc">Um registro de respeito, fé e proximidade: a LATAM Airlines se une a um momento especial, recebendo com honra a visita do Papa Leão XIV e celebrando a esperança que aproxima pessoas e nações.</p>
+                <a className="btn-primary" href="https://latam.com/" target="_blank" rel="noopener noreferrer"><span>Conheça a LATAM</span><span className="btn-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </article>
           </FadeContent>
         </div>
       </section>
