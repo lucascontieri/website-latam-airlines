@@ -78,6 +78,11 @@ export default function HeroVideo({ progressRef, scenesRef }) {
   const sideRef = useRef(null);
   const imageRefs = useRef([]);
   const glowRef = useRef(null);
+  const windowShadowRef = useRef(null);
+  const windowRimRef = useRef(null);
+  const windowBeamRef = useRef(null);
+  const windowCastRef = useRef(null);
+  const cabinShadeRef = useRef(null);
   const logoRef = useRef(null);
 
   useEffect(() => {
@@ -136,6 +141,11 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       });
       gsap.set(frames[0], { opacity: 1, scale: reduceMotion ? 1 : 1.06, filter: 'blur(0px) brightness(1)' });
       gsap.set(glowRef.current, { opacity: 0 });
+      gsap.set(windowShadowRef.current, { opacity: 0, scale: reduceMotion ? 1.1 : 1.55 });
+      gsap.set(windowRimRef.current, { opacity: 0, scale: reduceMotion ? 1.05 : 1.34 });
+      gsap.set(windowBeamRef.current, { opacity: 0, xPercent: reduceMotion ? 0 : 36 });
+      gsap.set(windowCastRef.current, { opacity: 0, xPercent: reduceMotion ? 0 : -32 });
+      gsap.set(cabinShadeRef.current, { opacity: 0 });
       if (logoRef.current) gsap.set(logoRef.current, { opacity: 0, y: 16 });
 
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
@@ -253,6 +263,79 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         tl.to(glowRef.current, { opacity: 0.04, duration: 0.8, ease: 'power1.inOut' }, frameAt(31));
       }
 
+      // Sombra realista da moldura da janela ao atravessar o vidro para a cabine:
+      // a moldura fecha à volta, a luz lateral atravessa o vidro e a sombra se projeta no interior.
+      tl.to(windowShadowRef.current, {
+        opacity: 0.94,
+        scale: reduceMotion ? 1.02 : 0.9,
+        duration: FRAME_STEP * (reduceMotion ? 2.4 : 3.4),
+        ease: 'power2.in',
+      }, frameAt(19));
+      tl.to(windowRimRef.current, {
+        opacity: 0.7,
+        scale: reduceMotion ? 1 : 0.94,
+        duration: FRAME_STEP * 1.8,
+        ease: 'power1.out',
+      }, frameAt(21.8));
+      tl.to(windowRimRef.current, {
+        opacity: 0,
+        scale: reduceMotion ? 1 : 0.78,
+        duration: FRAME_STEP * 2.2,
+        ease: 'power1.in',
+      }, frameAt(23.6));
+      tl.to(windowShadowRef.current, {
+        opacity: 0,
+        scale: reduceMotion ? 1.1 : 1.68,
+        duration: FRAME_STEP * 2.8,
+        ease: 'power2.out',
+      }, frameAt(23.2));
+
+      if (!reduceMotion) {
+        // Feixe de luz e sombra projetada varrendo a cabine ao cruzar a janela.
+        tl.to(windowBeamRef.current, {
+          opacity: 0.62,
+          xPercent: 0,
+          duration: FRAME_STEP * 2.6,
+          ease: 'power1.out',
+        }, frameAt(21.5));
+        tl.to(windowBeamRef.current, {
+          opacity: 0,
+          xPercent: -38,
+          duration: FRAME_STEP * 3.2,
+          ease: 'power1.in',
+        }, frameAt(24.1));
+        tl.to(windowCastRef.current, {
+          opacity: 0.52,
+          xPercent: 0,
+          duration: FRAME_STEP * 2.2,
+          ease: 'power1.in',
+        }, frameAt(22.4));
+        tl.to(windowCastRef.current, {
+          opacity: 0,
+          xPercent: 34,
+          duration: FRAME_STEP * 3.0,
+          ease: 'power2.out',
+        }, frameAt(24.6));
+      } else {
+        // Movimento reduzido: luz e sombra suaves, sem varredura ampla.
+        tl.to(windowBeamRef.current, { opacity: 0.34, duration: FRAME_STEP * 2 }, frameAt(22));
+        tl.to(windowBeamRef.current, { opacity: 0, duration: FRAME_STEP * 2 }, frameAt(25));
+        tl.to(windowCastRef.current, { opacity: 0.3, duration: FRAME_STEP * 2 }, frameAt(22));
+        tl.to(windowCastRef.current, { opacity: 0, duration: FRAME_STEP * 2 }, frameAt(25));
+      }
+
+      // Exposição do interior: mais sombria ao entrar, estabilizando na cabine iluminada.
+      tl.to(cabinShadeRef.current, {
+        opacity: 0.38,
+        duration: FRAME_STEP * 2.6,
+        ease: 'power1.inOut',
+      }, frameAt(24.4));
+      tl.to(cabinShadeRef.current, {
+        opacity: 0.1,
+        duration: FRAME_STEP * 5.0,
+        ease: 'power1.inOut',
+      }, frameAt(47));
+
       updateCues(0);
 
       tl.to(frames[frames.length - 1], { opacity: 1, duration: 0.12 }, stageLength - 0.08);
@@ -290,6 +373,11 @@ export default function HeroVideo({ progressRef, scenesRef }) {
           </div>
         ))}
         <div ref={glowRef} className="hero-entry-glow" />
+        <div ref={windowShadowRef} className="hero-window-shadow" />
+        <div ref={windowRimRef} className="hero-window-rim" />
+        <div ref={windowBeamRef} className="hero-window-beam" />
+        <div ref={windowCastRef} className="hero-window-cast" />
+        <div ref={cabinShadeRef} className="hero-cabin-shade" />
         <div className="hero-vignette hero-vignette-3d" />
         <div className="hero-overlay-bottom hero-overlay-bottom-3d" />
       </div>

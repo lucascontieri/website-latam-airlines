@@ -364,10 +364,18 @@ function App() {
                 }}
               >
                 <div className="flying-banner-sky" aria-hidden="true">
-                  <span className="flying-sky-haze flying-sky-haze-a" />
-                  <span className="flying-sky-haze flying-sky-haze-b" />
-                  <span className="flying-cloud-layer flying-cloud-layer-back" />
-                  <span className="flying-cloud-layer flying-cloud-layer-mid" />
+                  <video
+                    className="flying-banner-film"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    poster="/images/hero/latam-777-3d-poster.jpg"
+                  >
+                    <source src="/videos/latam-777-3d.mp4" type="video/mp4" />
+                  </video>
+                  <span className="flying-banner-shade" />
                 </div>
                 <div className="flying-banner-copy">
                   <p className="section-label section-label-light">Aeronave em destaque</p>
@@ -385,15 +393,6 @@ function App() {
                     <a className="btn-primary" href="#cabines"><span>Conhecer a cabine</span><span className="btn-arrow" aria-hidden="true">→</span></a>
                     <a className="btn-outline" href="#reservar"><span>Reservar voo</span></a>
                   </div>
-                </div>
-                <div className="flying-plane-stage" aria-hidden="true">
-                  <img src="/images/hero/777-3d-clean.png" alt="" className="flying-plane-3d" loading="lazy" />
-                  <span className="flying-plane-shadow" />
-                </div>
-                <div className="flying-banner-clouds" aria-hidden="true">
-                  <span className="flying-cloud-puff flying-cloud-puff-a" />
-                  <span className="flying-cloud-puff flying-cloud-puff-b" />
-                  <span className="flying-cloud-puff flying-cloud-puff-c" />
                 </div>
                 <span className="flying-card-badge">Boeing 777-300ER · LATAM Airlines</span>
               </div>
