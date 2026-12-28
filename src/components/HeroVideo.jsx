@@ -7,24 +7,24 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Hero "entrar na aeronave" (estilo aviao-abacus):
  * sequencia de scroll entrando no aviao:
- * 1) vista lateral / aproximacao
- * 2) bico / nariz da aeronave
+ * 1) vista lateral / aproximacao (primeiro plano)
+ * 2) bico / nariz da aeronave (entrando)
  * 3) vidro do bico / entrada do cockpit
  * 4) frente dos pilotos
  * 5) cabine do piloto (cockpit)
  * 6) proxima parte da aeronave (cabine interna)
  */
 const HERO_FRAMES = [
-  { src: '/images/hero/sequence-front-wide.jpg', className: 'hero-seq-side', label: 'Vista frontal do Boeing 777-300ER' },
-  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-ramp', label: 'Bico e nariz da aeronave' },
-  { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-flight', label: 'Vidro do bico - entrada do cockpit' },
-  { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-altitude', label: 'Frente para os pilotos' },
-  { src: '/images/hero/hero-cockpit.jpg', className: 'hero-seq-cabin', label: 'Cabine do piloto (cockpit)' },
-  { src: '/images/hero/hero-cabin.jpg', className: 'hero-seq-cockpit', label: 'Proxima parte da aeronave - cabine interna' },
+  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', label: 'Vista lateral do Boeing 777-300ER' },
+  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', label: 'Bico e nariz da aeronave' },
+  { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', label: 'Vidro do bico - entrada do cockpit' },
+  { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-cockpit-crew', label: 'Frente para os pilotos' },
+  { src: '/images/hero/hero-cockpit.jpg', className: 'hero-seq-cockpit', label: 'Cabine do piloto (cockpit)' },
+  { src: '/images/hero/hero-cabin.jpg', className: 'hero-seq-cabin', label: 'Proxima parte da aeronave - cabine interna' },
 ];
 
-const FRAME_STEP = 0.95;
-const FIRST_FRAME_AT = 0.18;
+const FRAME_STEP = 1.0;
+const FIRST_FRAME_AT = 0.22;
 const frameAt = (index) => FIRST_FRAME_AT + index * FRAME_STEP;
 
 export default function HeroVideo({ progressRef, scenesRef }) {
@@ -53,7 +53,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
     const ctx = gsap.context(() => {
       gsap.set(frames, {
         opacity: 0,
-        scale: reduceMotion ? 1 : 1.1,
+        scale: reduceMotion ? 1 : 1.08,
         xPercent: 0,
         yPercent: 0,
         transformOrigin: '50% 50%',
@@ -67,14 +67,14 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         const narrowScreen = window.matchMedia('(max-width: 700px)').matches;
         return reduceMotion
           ? Math.max(window.innerHeight * (narrowScreen ? 4.2 : 4.8), 3200)
-          : Math.max(window.innerHeight * (narrowScreen ? 5.0 : 6.0), 3800);
+          : Math.max(window.innerHeight * (narrowScreen ? 5.2 : 6.2), 4000);
       };
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
           end: () => `+=${getPinLength()}`,
-          scrub: reduceMotion ? true : 0.75,
+          scrub: reduceMotion ? true : 0.8,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -85,8 +85,8 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       if (contentRef.current) {
         tl.to(contentRef.current, {
           opacity: 0,
-          y: reduceMotion ? 0 : -80,
-          scale: reduceMotion ? 1 : 0.97,
+          y: reduceMotion ? 0 : -90,
+          scale: reduceMotion ? 1 : 0.96,
           duration: reduceMotion ? 0.2 : 0.5,
           ease: 'power1.inOut',
         }, 0);
@@ -103,9 +103,15 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         }, 0.3);
       }
 
-      // "ser puxado para frente" - zoom suave no primeiro plano
+      // "ser puxado para frente" - zoom progressivo na primeira cena
       if (!reduceMotion) {
-        tl.to(frames[0], { scale: 1.04, xPercent: -1, duration: FRAME_STEP, ease: 'none' }, 0);
+        tl.to(frames[0], {
+          scale: 1.35,
+          xPercent: 0,
+          yPercent: -2,
+          duration: FRAME_STEP * 1.6,
+          ease: 'power2.inOut',
+        }, 0);
       }
 
       HERO_FRAMES.forEach((frame, index) => {
@@ -113,17 +119,19 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         const at = frameAt(index);
         const previous = frames[index - 1];
         const current = frames[index];
-        const fadeDuration = reduceMotion ? 0.12 : 0.3;
+        const fadeDuration = reduceMotion ? 0.14 : 0.35;
 
         tl.to(previous, { opacity: 0, duration: fadeDuration, ease: 'none' }, at);
         tl.to(current, { opacity: 1, duration: fadeDuration, ease: 'none' }, at);
 
         if (!reduceMotion) {
-          const pan = index % 2 === 0 ? -1.2 : 1.2;
+          // movimento de camera entrando na aeronave: aproximacao, depois estabiliza
+          const moveIn = index <= 3 ? 1.04 : 1.0;
+          const pan = index % 2 === 0 ? -1 : 1;
           tl.to(current, {
-            scale: 1.02,
+            scale: moveIn,
             xPercent: pan,
-            yPercent: index % 3 === 0 ? -0.5 : 0.5,
+            yPercent: index % 3 === 0 ? -0.8 : 0.6,
             duration: FRAME_STEP,
             ease: 'none',
           }, at);
@@ -131,8 +139,8 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       });
 
       if (!reduceMotion) {
-        tl.to(glowRef.current, { opacity: 0.25, duration: 0.35, ease: 'power1.inOut' }, frameAt(2));
-        tl.to(glowRef.current, { opacity: 0.06, duration: 0.5, ease: 'power1.inOut' }, frameAt(4));
+        tl.to(glowRef.current, { opacity: 0.3, duration: 0.35, ease: 'power1.inOut' }, frameAt(2));
+        tl.to(glowRef.current, { opacity: 0.08, duration: 0.55, ease: 'power1.inOut' }, frameAt(4));
       }
 
       const cueFrames = [1, 3, 5];
@@ -143,16 +151,16 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         tl.to(cue, {
           opacity: 1,
           y: 0,
-          duration: reduceMotion ? 0.1 : 0.3,
+          duration: reduceMotion ? 0.1 : 0.32,
           ease: 'power2.out',
         }, cueStart);
         if (cueIndex < cueFrames.length - 1) {
           tl.to(cue, {
             opacity: 0,
-            y: reduceMotion ? 0 : -24,
-            duration: reduceMotion ? 0.1 : 0.25,
+            y: reduceMotion ? 0 : -26,
+            duration: reduceMotion ? 0.1 : 0.28,
             ease: 'power2.in',
-          }, cueStart + FRAME_STEP * 1.5);
+          }, cueStart + FRAME_STEP * 1.6);
         }
       });
 
