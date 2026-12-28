@@ -3223,3 +3223,41 @@ html, body, #root, .app { max-width: 100%; }
   .marquee-track { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   .marquee-logo-3d, .video-facade-img { animation: none !important; transition: none !important; }
 }
+
+/* Gradual nose approach: stay on the nose/windows before crossing into the cockpit. */
+.hero-seq-nose-close-01 .hero-seq-photo,
+.hero-seq-nose-close-02 .hero-seq-photo,
+.hero-seq-nose-close-03 .hero-seq-photo,
+.hero-seq-nose-close-04 .hero-seq-photo,
+.hero-seq-cockpit-glass .hero-seq-photo { object-position: center 46%; }
+
+/* Side-profile 777 over drifting clouds inside the 3D card. */
+.video-facade-side { object-position: center 46%; }
+.flying-drift-cloud {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0) 78%);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: cloudDriftSide 10s ease-in-out infinite alternate;
+}
+.flying-drift-a { width: 240px; height: 58px; left: -30px; bottom: 44px; }
+.flying-drift-b { width: 180px; height: 44px; right: 6%; bottom: 88px; animation-duration: 8s; animation-direction: alternate-reverse; }
+.flying-drift-c { width: 320px; height: 70px; left: 30%; bottom: -18px; opacity: 0.85; animation-duration: 12s; }
+@keyframes cloudDriftSide {
+  from { transform: translateX(-22px); }
+  to { transform: translateX(48px); }
+}
+.flying-card-scene { perspective: 1100px; }
+.video-facade:hover .video-facade-side,
+.video-facade:focus-visible .video-facade-side { transform: scale(1.055) translateZ(26px); }
+@media (max-width: 640px) {
+  .flying-drift-a { width: 170px; height: 42px; bottom: 34px; }
+  .flying-drift-b { width: 130px; height: 34px; bottom: 66px; }
+  .flying-drift-c { width: 220px; height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flying-drift-cloud { animation: none !important; }
+}

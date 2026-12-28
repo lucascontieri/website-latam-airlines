@@ -382,11 +382,14 @@ function App() {
                     aria-label="Assistir ao vídeo do Boeing 777-300ER da LATAM Airlines"
                   >
                     <img
-                      src="/images/hero/hero-front.jpg"
+                      src="/images/hero/777-over-clouds.jpg"
                       alt=""
-                      className="video-facade-img"
+                      className="video-facade-img video-facade-side"
                       loading="lazy"
                     />
+                    <span className="flying-drift-cloud flying-drift-a" aria-hidden="true" />
+                    <span className="flying-drift-cloud flying-drift-b" aria-hidden="true" />
+                    <span className="flying-drift-cloud flying-drift-c" aria-hidden="true" />
                     <span className="video-play" aria-hidden="true"><span /></span>
                     <span className="video-facade-label">Assistir ao vídeo</span>
                   </button>
@@ -397,8 +400,8 @@ function App() {
                 <p className="section-label">Aeronave em destaque</p>
                 <h2 className="section-title">Boeing 777-300ER.<br /><em>Voando mais longe.</em></h2>
                 <p className="section-desc">
-                  A aeronave widebody de longo curso da LATAM, projetada para cruzar continentes
-                  com conforto, silêncio e segurança — do embarque à chegada ao destino.
+                  A aeronave widebody de longo curso da LATAM, de lado sobre as nuvens no card ao lado,
+                  projetada para cruzar continentes com conforto, silêncio e segurança — do embarque à chegada ao destino.
                 </p>
                 <ul className="flying-card-specs">
                   <li>Longo curso</li>

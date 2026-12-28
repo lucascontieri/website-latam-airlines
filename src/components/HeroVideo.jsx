@@ -17,7 +17,12 @@ const HERO_FRAMES = [
   { src: '/images/hero/sequence-boarding.jpg', className: 'hero-seq-boarding', origin: '34% 50%', label: 'Passageiros embarcando no Boeing 777' },
   { src: '/images/hero/sequence-nose-approach-01.jpg', className: 'hero-seq-nose-approach-01', origin: '22% 48%', label: 'Aproximação do bico da aeronave' },
   { src: '/images/hero/sequence-nose-approach-02.jpg', className: 'hero-seq-nose-approach-02', origin: '18% 48%', label: 'Bico do Boeing 777-300ER de frente' },
-  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '56% 46%', label: 'Nariz do Boeing 777-300ER de frente' },
+  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '60% 46%', label: 'Nariz do Boeing 777-300ER de frente' },
+  { src: '/images/hero/sequence-nose-close-01.jpg', className: 'hero-seq-nose-close-01', origin: '62% 44%', label: 'Aproximação do bico e dos motores' },
+  { src: '/images/hero/sequence-nose-close-02.jpg', className: 'hero-seq-nose-close-02', origin: '64% 44%', label: 'Bico da aeronave mais próximo' },
+  { src: '/images/hero/sequence-nose-close-03.jpg', className: 'hero-seq-nose-close-03', origin: '66% 44%', label: 'Nariz e janelas do cockpit de perto' },
+  { src: '/images/hero/sequence-nose-close-04.jpg', className: 'hero-seq-nose-close-04', origin: '64% 42%', label: 'Vidros do cockpit preenchendo a imagem' },
+  { src: '/images/hero/sequence-cockpit-glass.jpg', className: 'hero-seq-cockpit-glass', origin: '50% 42%', label: 'Atravessando o vidro do cockpit' },
   { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', origin: '50% 48%', label: 'Vidro do bico e entrada do cockpit' },
   { src: '/images/hero/sequence-cockpit-door.jpg', className: 'hero-seq-cockpit-door', origin: '50% 50%', label: 'Porta e assento auxiliar do cockpit' },
   { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-cockpit-crew', origin: '50% 48%', label: 'Frente para os pilotos' },
@@ -69,7 +74,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
     const dots = progressRef?.current
       ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot'))
       : [];
-    const cueFrames = [5, 7, 10, 12, 30];
+    const cueFrames = [10, 12, 15, 17, 35];
     const setActiveFrame = (progress) => {
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const rawIndex = Math.floor((progress * stageLength - FIRST_FRAME_AT) / FRAME_STEP);
@@ -120,8 +125,8 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const getPinLength = () => {
         const narrowScreen = window.matchMedia('(max-width: 700px)').matches;
-        const factor = reduceMotion ? (narrowScreen ? 6.2 : 7.2) : (narrowScreen ? 7.6 : 8.8);
-        return Math.max(window.innerHeight * factor, narrowScreen ? 6200 : 6800);
+        const factor = reduceMotion ? (narrowScreen ? 7.0 : 8.2) : (narrowScreen ? 8.8 : 10.2);
+        return Math.max(window.innerHeight * factor, narrowScreen ? 7000 : 7600);
       };
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -227,9 +232,9 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       });
 
       if (!reduceMotion) {
-        tl.to(glowRef.current, { opacity: 0.3, duration: 0.35, ease: 'power1.inOut' }, frameAt(5));
-        tl.to(glowRef.current, { opacity: 0.16, duration: 0.4, ease: 'power1.inOut' }, frameAt(8));
-        tl.to(glowRef.current, { opacity: 0.04, duration: 0.6, ease: 'power1.inOut' }, frameAt(12));
+        tl.to(glowRef.current, { opacity: 0.3, duration: 0.35, ease: 'power1.inOut' }, frameAt(9));
+        tl.to(glowRef.current, { opacity: 0.16, duration: 0.4, ease: 'power1.inOut' }, frameAt(12));
+        tl.to(glowRef.current, { opacity: 0.04, duration: 0.6, ease: 'power1.inOut' }, frameAt(17));
       }
 
       updateCues(0);
