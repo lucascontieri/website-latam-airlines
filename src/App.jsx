@@ -220,7 +220,7 @@ function App() {
       <header className={`nav-wrap ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`} ref={navRef}>
         <nav className="nav container" aria-label="Principal">
           <a className="brand" href="#inicio" aria-label="LATAM Airlines - início">
-            <img src="/images/latam-logo.png" alt="LATAM Airlines" className="brand-logo" />
+            <img src="/images/brand/latam-logo-official.png" alt="LATAM Airlines" className="brand-logo" />
           </a>
 
           <button
@@ -271,6 +271,22 @@ function App() {
           ))}
         </div>
       </div>
+
+      <section className="section flying-777" aria-label="Boeing 777-300ER em voo">
+        <div className="container flying-777-inner">
+          <FadeContent duration={800} y={30}><p className="section-label">Frota moderna</p></FadeContent>
+          <FadeContent duration={900} y={30} delay={100}>
+            <h2 className="section-title">Boeing 777-300ER.<br /><em>Em voo.</em></h2>
+          </FadeContent>
+          <FadeContent duration={900} y={30} delay={200}>
+            <p className="section-desc">A aeronave widebody de longo curso da LATAM, projetada para cruzar continentes com conforto, silenciosidade e seguranca.</p>
+          </FadeContent>
+          <div className="flying-777-stage" aria-hidden="true">
+            <div className="flying-777-plane" style={{ '--plane-image': 'url("/images/hero/sequence-flight.jpg")' }}></div>
+            <div className="flying-777-clouds" />
+          </div>
+        </div>
+      </section>
 
       <section className="section about" id="experiencia">
         <div className="container about-grid">
