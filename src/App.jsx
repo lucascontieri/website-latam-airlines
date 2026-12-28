@@ -220,7 +220,11 @@ function App() {
       <header className={`nav-wrap ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`} ref={navRef}>
         <nav className="nav container" aria-label="Principal">
           <a className="brand" href="#inicio" aria-label="LATAM Airlines - início">
-            <img src="/images/brand/latam-logo-official.png" alt="LATAM Airlines" className="brand-logo" />
+            <img
+              src={scrolled || menuOpen ? '/images/brand/latam-logo-airlines.png' : '/images/brand/latam-logo-airlines-white.png'}
+              alt="LATAM Airlines"
+              className="brand-logo"
+            />
           </a>
 
           <button
@@ -272,19 +276,57 @@ function App() {
         </div>
       </div>
 
-      <section className="section flying-777" aria-label="Boeing 777-300ER em voo">
-        <div className="container flying-777-inner">
-          <FadeContent duration={800} y={30}><p className="section-label">Frota moderna</p></FadeContent>
-          <FadeContent duration={900} y={30} delay={100}>
-            <h2 className="section-title">Boeing 777-300ER.<br /><em>Em voo.</em></h2>
+      <section className="section flying-777" id="boeing-777" aria-label="Boeing 777-300ER em voo">
+        <div className="container">
+          <FadeContent duration={900} y={36}>
+            <article
+              className="flying-card"
+              onMouseMove={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                event.currentTarget.style.setProperty('--tilt-x', `${y * -7}deg`);
+                event.currentTarget.style.setProperty('--tilt-y', `${x * 10}deg`);
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.setProperty('--tilt-x', '0deg');
+                event.currentTarget.style.setProperty('--tilt-y', '0deg');
+              }}
+            >
+              <div className="flying-card-scene">
+                <div className="flying-card-sky" aria-hidden="true">
+                  <span className="flying-cloud flying-cloud-one" />
+                  <span className="flying-cloud flying-cloud-two" />
+                  <span className="flying-cloud flying-cloud-three" />
+                </div>
+                <img
+                  src="/images/hero/sequence-flight.jpg"
+                  alt="Boeing 777-300ER da LATAM Airlines em voo"
+                  className="flying-card-plane"
+                  loading="lazy"
+                />
+                <div className="flying-card-shadow" aria-hidden="true" />
+                <span className="flying-card-badge">Boeing 777-300ER</span>
+              </div>
+              <div className="flying-card-body">
+                <p className="section-label">Aeronave em destaque</p>
+                <h2 className="section-title">Boeing 777-300ER.<br /><em>Voando mais longe.</em></h2>
+                <p className="section-desc">
+                  A aeronave widebody de longo curso da LATAM, projetada para cruzar continentes
+                  com conforto, silêncio e segurança — do embarque à chegada ao destino.
+                </p>
+                <ul className="flying-card-specs">
+                  <li>Longo curso</li>
+                  <li>Cabine ampla</li>
+                  <li>América do Sul e o mundo</li>
+                </ul>
+                <div className="flying-card-actions">
+                  <a className="btn-primary" href="#cabines"><span>Conhecer a cabine</span><span className="btn-arrow" aria-hidden="true">→</span></a>
+                  <a className="btn-outline flying-btn-outline" href="#reservar"><span>Reservar voo</span></a>
+                </div>
+              </div>
+            </article>
           </FadeContent>
-          <FadeContent duration={900} y={30} delay={200}>
-            <p className="section-desc">A aeronave widebody de longo curso da LATAM, projetada para cruzar continentes com conforto, silenciosidade e seguranca.</p>
-          </FadeContent>
-          <div className="flying-777-stage" aria-hidden="true">
-            <div className="flying-777-plane" style={{ '--plane-image': 'url("/images/hero/sequence-flight.jpg")' }}></div>
-            <div className="flying-777-clouds" />
-          </div>
         </div>
       </section>
 
@@ -537,7 +579,7 @@ function App() {
         <div className="container footer-top">
           <div className="footer-brand-block">
             <div className="footer-brand-mark">
-              <img src="/images/latam-logo.png" alt="LATAM Airlines" className="footer-logo" />
+              <img src="/images/brand/latam-logo-airlines-white.png" alt="LATAM Airlines" className="footer-logo" />
             </div>
             <p className="footer-tagline">Conectando a América do Sul ao mundo, todos os dias.</p>
           </div>

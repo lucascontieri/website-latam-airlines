@@ -5,26 +5,43 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Hero "entrar na aeronave" (estilo aviao-abacus):
- * sequencia de scroll entrando no aviao:
- * 1) vista lateral / aproximacao (primeiro plano)
- * 2) bico / nariz da aeronave (entrando)
- * 3) vidro do bico / entrada do cockpit
- * 4) frente dos pilotos
- * 5) cabine do piloto (cockpit)
- * 6) proxima parte da aeronave (cabine interna)
+ * Hero "entrar na aeronave" (referência aviao-abacus):
+ * sequência longa de fotos com scroll fixo e avanço contínuo para frente:
+ * lateral -> aproximação -> bico/nariz -> vidro do cockpit -> pilotos ->
+ * cabine do piloto -> cabine de passageiros -> detalhes do voo.
  */
 const HERO_FRAMES = [
-  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', label: 'Vista lateral do Boeing 777-300ER' },
-  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', label: 'Bico e nariz da aeronave' },
-  { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', label: 'Vidro do bico - entrada do cockpit' },
-  { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-cockpit-crew', label: 'Frente para os pilotos' },
-  { src: '/images/hero/hero-cockpit.jpg', className: 'hero-seq-cockpit', label: 'Cabine do piloto (cockpit)' },
-  { src: '/images/hero/hero-cabin.jpg', className: 'hero-seq-cabin', label: 'Proxima parte da aeronave - cabine interna' },
+  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', origin: '34% 54%', label: 'Vista lateral do Boeing 777-300ER' },
+  { src: '/images/hero/sequence-ramp.jpg', className: 'hero-seq-ramp', origin: '48% 52%', label: 'Boeing 777-300ER no pátio' },
+  { src: '/images/hero/sequence-flight.jpg', className: 'hero-seq-flight', origin: '42% 42%', label: 'Boeing 777-300ER em voo' },
+  { src: '/images/hero/sequence-altitude.jpg', className: 'hero-seq-altitude', origin: '34% 42%', label: 'Aeronave vista de baixo' },
+  { src: '/images/hero/sequence-front-wide.jpg', className: 'hero-seq-front-wide', origin: '58% 48%', label: 'Aproximação frontal da aeronave' },
+  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '58% 46%', label: 'Bico e nariz do Boeing 777-300ER' },
+  { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', origin: '50% 48%', label: 'Vidro do bico e entrada do cockpit' },
+  { src: '/images/hero/sequence-cockpit-door.jpg', className: 'hero-seq-cockpit-door', origin: '50% 50%', label: 'Porta e assento auxiliar do cockpit' },
+  { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-cockpit-crew', origin: '50% 48%', label: 'Frente para os pilotos' },
+  { src: '/images/hero/hero-cockpit.jpg', className: 'hero-seq-cockpit', origin: '50% 46%', label: 'Cabine do piloto do Boeing 777' },
+  { src: '/images/hero/hero-cabin.jpg', className: 'hero-seq-cabin', origin: '50% 52%', label: 'Interior da cabine LATAM' },
+  { src: '/images/hero/sequence-business-aisle.jpg', className: 'hero-seq-business-aisle', origin: '50% 50%', label: 'Corredor da cabine Business' },
+  { src: '/images/hero/sequence-business-seats.jpg', className: 'hero-seq-business-seats', origin: '50% 52%', label: 'Assentos da cabine Business' },
+  { src: '/images/hero/sequence-business-bed-01.jpg', className: 'hero-seq-business-bed-01', origin: '50% 52%', label: 'Assento Business em posição cama' },
+  { src: '/images/hero/sequence-business-bed-02.jpg', className: 'hero-seq-business-bed-02', origin: '50% 52%', label: 'Conforto em voo de longo curso' },
+  { src: '/images/hero/sequence-seat-8a.jpg', className: 'hero-seq-seat-8a', origin: '50% 50%', label: 'Assento junto à janela' },
+  { src: '/images/hero/sequence-window-seat.jpg', className: 'hero-seq-window-seat', origin: '50% 52%', label: 'Poltrona e janela da cabine' },
+  { src: '/images/hero/sequence-inflight-screen.jpg', className: 'hero-seq-inflight', origin: '50% 48%', label: 'Entretenimento a bordo' },
+  { src: '/images/hero/sequence-screen-close.jpg', className: 'hero-seq-screen-close', origin: '50% 48%', label: 'Tela do sistema de vídeo' },
+  { src: '/images/hero/sequence-business-lifestyle.jpg', className: 'hero-seq-business-lifestyle', origin: '50% 50%', label: 'Experiência Business LATAM' },
+  { src: '/images/hero/sequence-galley.jpg', className: 'hero-seq-galley', origin: '50% 50%', label: 'Galley do Boeing 777' },
+  { src: '/images/hero/sequence-cabin-economy-01.jpg', className: 'hero-seq-economy', origin: '50% 48%', label: 'Cabine de passageiros LATAM' },
+  { src: '/images/hero/sequence-cabin-economy-02.jpg', className: 'hero-seq-economy-aisle', origin: '50% 52%', label: 'Corredor da cabine de passageiros' },
+  { src: '/images/hero/sequence-cabin-night.jpg', className: 'hero-seq-cabin-night', origin: '50% 50%', label: 'Cabine Business em voo' },
+  { src: '/images/hero/sequence-wing-01.jpg', className: 'hero-seq-wing-01', origin: '50% 50%', label: 'Asa e motor do Boeing 777 em voo' },
+  { src: '/images/hero/sequence-wing-02.jpg', className: 'hero-seq-wing-02', origin: '50% 50%', label: 'Vista da asa durante o voo' },
+  { src: '/images/hero/sequence-wing-03.jpg', className: 'hero-seq-wing-03', origin: '50% 50%', label: 'Motor e horizonte a bordo' },
 ];
 
-const FRAME_STEP = 1.0;
-const FIRST_FRAME_AT = 0.22;
+const FRAME_STEP = 0.62;
+const FIRST_FRAME_AT = 0.25;
 const frameAt = (index) => FIRST_FRAME_AT + index * FRAME_STEP;
 
 export default function HeroVideo({ progressRef, scenesRef }) {
@@ -42,34 +59,63 @@ export default function HeroVideo({ progressRef, scenesRef }) {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const frames = imageRefs.current.filter(Boolean);
+    const cues = scenesRef?.current || [];
     const dots = progressRef?.current
       ? Array.from(progressRef.current.querySelectorAll('.hero-progress-dot'))
       : [];
+    const cueFrames = [5, 6, 9, 12, 24];
     const setActiveFrame = (progress) => {
-      const index = Math.min(HERO_FRAMES.length - 1, Math.floor(progress * HERO_FRAMES.length));
+      const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
+      const rawIndex = Math.floor((progress * stageLength - FIRST_FRAME_AT) / FRAME_STEP);
+      const index = Math.max(0, Math.min(HERO_FRAMES.length - 1, rawIndex));
       dots.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === index));
+    };
+    const updateCues = (progress) => {
+      const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
+      const time = progress * stageLength;
+      cueFrames.forEach((frameIndex, cueIndex) => {
+        const cue = cues[cueIndex];
+        if (!cue) return;
+        const start = frameAt(frameIndex);
+        const end = cueIndex < cueFrames.length - 1 ? frameAt(cueFrames[cueIndex + 1]) : stageLength;
+        let opacity = 0;
+        if (time >= start && time <= end) {
+          const fadeIn = Math.min(1, (time - start) / 0.35);
+          const fadeOut = cueIndex < cueFrames.length - 1
+            ? Math.min(1, Math.max(0, (end - time) / 0.35))
+            : 1;
+          opacity = Math.min(fadeIn, fadeOut);
+        }
+        gsap.set(cue, {
+          opacity,
+          y: reduceMotion ? 0 : (1 - opacity) * 24,
+        });
+      });
     };
 
     const ctx = gsap.context(() => {
-      gsap.set(frames, {
-        opacity: 0,
-        scale: reduceMotion ? 1 : 1.08,
-        xPercent: 0,
-        yPercent: 0,
-        transformOrigin: '50% 50%',
+      frames.forEach((frameEl, index) => {
+        gsap.set(frameEl, {
+          opacity: 0,
+          scale: reduceMotion ? 1 : 1.16,
+          xPercent: 0,
+          yPercent: 0,
+          transformOrigin: HERO_FRAMES[index]?.origin || '50% 50%',
+          filter: reduceMotion ? 'none' : 'blur(6px) brightness(0.88)',
+        });
       });
-      gsap.set(frames[0], { opacity: 1 });
+      gsap.set(frames[0], { opacity: 1, scale: reduceMotion ? 1 : 1.12, filter: 'blur(0px) brightness(1)' });
       gsap.set(glowRef.current, { opacity: 0 });
       if (logoRef.current) gsap.set(logoRef.current, { opacity: 0, y: 16 });
 
       const stageLength = FIRST_FRAME_AT + HERO_FRAMES.length * FRAME_STEP;
       const getPinLength = () => {
         const narrowScreen = window.matchMedia('(max-width: 700px)').matches;
-        return reduceMotion
-          ? Math.max(window.innerHeight * (narrowScreen ? 4.2 : 4.8), 3200)
-          : Math.max(window.innerHeight * (narrowScreen ? 5.2 : 6.2), 4000);
+        const factor = reduceMotion ? (narrowScreen ? 5.4 : 6.2) : (narrowScreen ? 6.4 : 7.4);
+        return Math.max(window.innerHeight * factor, narrowScreen ? 5200 : 5600);
       };
       const tl = gsap.timeline({
+        defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
@@ -78,7 +124,10 @@ export default function HeroVideo({ progressRef, scenesRef }) {
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => setActiveFrame(self.progress),
+          onUpdate: (self) => {
+            setActiveFrame(self.progress);
+            updateCues(self.progress);
+          },
         },
       });
 
@@ -87,31 +136,32 @@ export default function HeroVideo({ progressRef, scenesRef }) {
           opacity: 0,
           y: reduceMotion ? 0 : -90,
           scale: reduceMotion ? 1 : 0.96,
-          duration: reduceMotion ? 0.2 : 0.5,
+          duration: reduceMotion ? 0.18 : 0.42,
           ease: 'power1.inOut',
         }, 0);
       }
-      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.12 }, 0);
-      if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.12 }, 0);
-      if (progressRef?.current) tl.to(progressRef.current, { opacity: 1, duration: 0.2 }, 0.4);
+      if (hintRef.current) tl.to(hintRef.current, { opacity: 0, duration: 0.1 }, 0);
+      if (sideRef.current) tl.to(sideRef.current, { opacity: 0, duration: 0.1 }, 0);
+      if (progressRef?.current) tl.to(progressRef.current, { opacity: 1, duration: 0.18 }, 0.35);
       if (logoRef.current) {
         tl.to(logoRef.current, {
           opacity: 1,
           y: 0,
-          duration: reduceMotion ? 0.2 : 0.4,
+          duration: reduceMotion ? 0.18 : 0.36,
           ease: 'power2.out',
-        }, 0.3);
+        }, 0.25);
       }
 
-      // "ser puxado para frente" - zoom progressivo na primeira cena
+      // “Ser puxado para frente”: a primeira foto avança rumo ao bico da aeronave.
       if (!reduceMotion) {
         tl.to(frames[0], {
-          scale: 1.35,
-          xPercent: 0,
+          scale: 1.5,
+          xPercent: -3,
           yPercent: -2,
-          duration: FRAME_STEP * 1.6,
-          ease: 'power2.inOut',
-        }, 0);
+          filter: 'blur(2px) brightness(0.94)',
+          duration: FRAME_STEP,
+          ease: 'power2.in',
+        }, 0.05);
       }
 
       HERO_FRAMES.forEach((frame, index) => {
@@ -119,52 +169,61 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         const at = frameAt(index);
         const previous = frames[index - 1];
         const current = frames[index];
-        const fadeDuration = reduceMotion ? 0.14 : 0.35;
+        const direction = index % 2 === 0 ? -1 : 1;
 
-        tl.to(previous, { opacity: 0, duration: fadeDuration, ease: 'none' }, at);
-        tl.to(current, { opacity: 1, duration: fadeDuration, ease: 'none' }, at);
-
-        if (!reduceMotion) {
-          // movimento de camera entrando na aeronave: aproximacao, depois estabiliza
-          const moveIn = index <= 3 ? 1.04 : 1.0;
-          const pan = index % 2 === 0 ? -1 : 1;
-          tl.to(current, {
-            scale: moveIn,
-            xPercent: pan,
-            yPercent: index % 3 === 0 ? -0.8 : 0.6,
-            duration: FRAME_STEP,
-            ease: 'none',
-          }, at);
+        if (reduceMotion) {
+          tl.to(previous, { opacity: 0, duration: 0.14 }, at);
+          tl.fromTo(current, { opacity: 0 }, { opacity: 1, duration: 0.14, immediateRender: false }, at);
+          return;
         }
+
+        // A foto atual nasce menor e mais distante, entra em foco e avança.
+        tl.fromTo(current, {
+          opacity: 0,
+          scale: 1.14,
+          xPercent: direction * 1.4,
+          yPercent: 0.8,
+          filter: 'blur(8px) brightness(0.84)',
+        }, {
+          opacity: 1,
+          scale: 1.3,
+          xPercent: 0,
+          yPercent: 0,
+          filter: 'blur(0px) brightness(1)',
+          duration: FRAME_STEP * 0.58,
+          ease: 'power2.out',
+          immediateRender: false,
+        }, at);
+
+        // E continua avançando até a próxima transição ("atravessar" a foto).
+        tl.to(current, {
+          scale: 1.52,
+          xPercent: direction * -2,
+          yPercent: -1.5,
+          filter: 'blur(2px) brightness(0.96)',
+          duration: FRAME_STEP * 0.55,
+          ease: 'power2.in',
+        }, at + FRAME_STEP * 0.5);
+
+        // A foto anterior amplia e sai de foco, reforçando a sensação de avanço.
+        tl.to(previous, {
+          opacity: 0,
+          scale: '+=0.14',
+          filter: 'blur(9px) brightness(0.78)',
+          duration: FRAME_STEP * 0.42,
+          ease: 'power1.in',
+        }, at - 0.04);
       });
 
       if (!reduceMotion) {
-        tl.to(glowRef.current, { opacity: 0.3, duration: 0.35, ease: 'power1.inOut' }, frameAt(2));
-        tl.to(glowRef.current, { opacity: 0.08, duration: 0.55, ease: 'power1.inOut' }, frameAt(4));
+        tl.to(glowRef.current, { opacity: 0.3, duration: 0.35, ease: 'power1.inOut' }, frameAt(5));
+        tl.to(glowRef.current, { opacity: 0.16, duration: 0.4, ease: 'power1.inOut' }, frameAt(8));
+        tl.to(glowRef.current, { opacity: 0.04, duration: 0.6, ease: 'power1.inOut' }, frameAt(12));
       }
 
-      const cueFrames = [1, 3, 5];
-      cueFrames.forEach((frameIndex, cueIndex) => {
-        const cue = scenesRef?.current?.[cueIndex];
-        if (!cue) return;
-        const cueStart = frameAt(frameIndex) + 0.04;
-        tl.to(cue, {
-          opacity: 1,
-          y: 0,
-          duration: reduceMotion ? 0.1 : 0.32,
-          ease: 'power2.out',
-        }, cueStart);
-        if (cueIndex < cueFrames.length - 1) {
-          tl.to(cue, {
-            opacity: 0,
-            y: reduceMotion ? 0 : -26,
-            duration: reduceMotion ? 0.1 : 0.28,
-            ease: 'power2.in',
-          }, cueStart + FRAME_STEP * 1.6);
-        }
-      });
+      updateCues(0);
 
-      tl.to(frames[frames.length - 1], { opacity: 1, duration: 0.15 }, stageLength - 0.1);
+      tl.to(frames[frames.length - 1], { opacity: 1, duration: 0.12 }, stageLength - 0.08);
       requestAnimationFrame(() => ScrollTrigger.refresh());
       window.setTimeout(() => ScrollTrigger.refresh(), 200);
       window.setTimeout(() => ScrollTrigger.refresh(), 700);
@@ -204,7 +263,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       </div>
 
       <div className="hero-brand-float" ref={logoRef} aria-hidden="true">
-        <img src="/images/brand/latam-logo-official.png" alt="LATAM Airlines" />
+        <img src="/images/brand/latam-logo-airlines-white.png" alt="LATAM Airlines" />
       </div>
 
       <div className="hero-inner container" ref={contentRef}>
@@ -254,29 +313,41 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         <div className="hero-scene" ref={(element) => { scenesRef.current[0] = element; }}>
           <p className="hero-scene-kicker">01 — O bico</p>
           <h2 className="hero-scene-title">Entrando na aeronave</h2>
-          <p className="hero-scene-desc">A aproximacao começa pelo nariz do Boeing 777-300ER.</p>
+          <p className="hero-scene-desc">A aproximação começa pelo nariz do Boeing 777-300ER.</p>
         </div>
         <div className="hero-scene" ref={(element) => { scenesRef.current[1] = element; }}>
           <p className="hero-scene-kicker">02 — Vidro do cockpit</p>
-          <h2 className="hero-scene-title">Visao do piloto</h2>
-          <p className="hero-scene-desc">Do vidro do bico ate o comando de voo.</p>
+          <h2 className="hero-scene-title">De frente para os pilotos</h2>
+          <p className="hero-scene-desc">Do vidro do bico até a porta da cabine de pilotagem.</p>
         </div>
         <div className="hero-scene" ref={(element) => { scenesRef.current[2] = element; }}>
-          <p className="hero-scene-kicker">03 — A bordo</p>
-          <h2 className="hero-scene-title">Sua cabine. Seu voo.</h2>
-          <p className="hero-scene-desc">Sinta a experiencia de voar com a LATAM.</p>
+          <p className="hero-scene-kicker">03 — Cabine do piloto</p>
+          <h2 className="hero-scene-title">Tecnologia e precisão</h2>
+          <p className="hero-scene-desc">No comando do Boeing 777-300ER, segurança em cada detalhe.</p>
+        </div>
+        <div className="hero-scene" ref={(element) => { scenesRef.current[3] = element; }}>
+          <p className="hero-scene-kicker">04 — A bordo</p>
+          <h2 className="hero-scene-title">Seu espaço. Seu conforto.</h2>
+          <p className="hero-scene-desc">Da cabine do piloto para a próxima parte da aeronave.</p>
+        </div>
+        <div className="hero-scene" ref={(element) => { scenesRef.current[4] = element; }}>
+          <p className="hero-scene-kicker">05 — Em voo</p>
+          <h2 className="hero-scene-title">Sinta o mundo mais perto</h2>
+          <p className="hero-scene-desc">Sinta a experiência de voar com a LATAM para onde você quiser ir.</p>
         </div>
       </div>
 
-      <div className="hero-progress" ref={progressRef} aria-hidden="true">
-        {HERO_FRAMES.map((frame, index) => (
-          <span className="hero-progress-dot" key={frame.src} title={`Cena ${index + 1}`} />
-        ))}
-      </div>
+      <div className="hero-bottom-ui">
+        <div className="hero-progress" ref={progressRef} aria-hidden="true">
+          {HERO_FRAMES.map((frame, index) => (
+            <span className="hero-progress-dot" key={frame.src} title={`Cena ${index + 1}`} />
+          ))}
+        </div>
 
-      <div className="hero-scroll-hint" ref={hintRef} aria-hidden="true">
-        <span className="hero-scroll-text">Role para embarcar</span>
-        <span className="hero-scroll-line"><span className="hero-scroll-line-fill" /></span>
+        <div className="hero-scroll-hint" ref={hintRef} aria-hidden="true">
+          <span className="hero-scroll-text">Role para embarcar</span>
+          <span className="hero-scroll-line"><span className="hero-scroll-line-fill" /></span>
+        </div>
       </div>
 
       <div className="hero-side" ref={sideRef} aria-hidden="true">
