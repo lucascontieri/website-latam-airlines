@@ -175,6 +175,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [fleetSlide, setFleetSlide] = useState(0);
   const [fleetPaused, setFleetPaused] = useState(false);
+  const [videoStarted, setVideoStarted] = useState(false);
   const scenesRef = useRef([]);
   const progressRef = useRef(null);
   const navRef = useRef(null);
@@ -362,19 +363,34 @@ function App() {
                 event.currentTarget.style.setProperty('--tilt-y', '0deg');
               }}
             >
-              <div className="flying-card-scene">
-                <div className="flying-card-sky" aria-hidden="true">
-                  <span className="flying-cloud flying-cloud-one" />
-                  <span className="flying-cloud flying-cloud-two" />
-                  <span className="flying-cloud flying-cloud-three" />
-                </div>
-                <img
-                  src="/images/hero/sequence-flight.jpg"
-                  alt="Boeing 777-300ER da LATAM Airlines em voo"
-                  className="flying-card-plane"
-                  loading="lazy"
-                />
-                <div className="flying-card-shadow" aria-hidden="true" />
+              <div className="flying-card-scene flying-video-scene">
+                {videoStarted ? (
+                  <iframe
+                    className="flying-video-frame"
+                    src="https://www.youtube-nocookie.com/embed/6zr6ZzvlgTc?autoplay=1&rel=0&modestbranding=1"
+                    title="Vídeo do Boeing 777-300ER da LATAM Airlines"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    className="video-facade"
+                    onClick={() => setVideoStarted(true)}
+                    aria-label="Assistir ao vídeo do Boeing 777-300ER da LATAM Airlines"
+                  >
+                    <img
+                      src="/images/hero/hero-front.jpg"
+                      alt=""
+                      className="video-facade-img"
+                      loading="lazy"
+                    />
+                    <span className="video-play" aria-hidden="true"><span /></span>
+                    <span className="video-facade-label">Assistir ao vídeo</span>
+                  </button>
+                )}
                 <span className="flying-card-badge">Boeing 777-300ER</span>
               </div>
               <div className="flying-card-body">
@@ -533,7 +549,7 @@ function App() {
         <div className="container legacy-grid">
           <FadeContent className="legacy-media" duration={1000} y={40}>
             <div className="legacy-image-wrap">
-              <img src="/images/hero/hero-cockpit.jpg" alt="Cabine de comando de aeronave com instrumentos de voo" className="legacy-image parallax-img" loading="lazy" />
+              <img src="/images/rolim-amaro.jpg" alt="Comandante Rolim Adolfo Amaro segurando uma miniatura de aeronave da TAM" className="legacy-image parallax-img" loading="lazy" />
               <div className="legacy-image-badge">
                 <span>Comandante</span>
                 <strong>Rolim Adolfo Amaro</strong>
@@ -676,14 +692,18 @@ function App() {
           <FadeContent duration={1000} y={40}>
             <article className="pope-card">
               <div className="pope-media">
-                <img src="/images/hero/sequence-ramp.jpg" alt="Boeing 777-300ER da LATAM Airlines no pátio do aeroporto" className="parallax-img" loading="lazy" />
+                <img src="/images/papa-leao-xiv.jpg" alt="Papa Leão XIV sentado em uma aeronave da LATAM Airlines durante visita ao Peru" className="pope-img parallax-img" loading="lazy" />
                 <span className="pope-badge">Momento histórico</span>
               </div>
               <div className="pope-body">
                 <p className="section-label">Homenagem</p>
                 <h2 className="section-title">Visita do Papa<br /><em>Leão XIV.</em></h2>
-                <p className="section-desc">Um registro de respeito, fé e proximidade: a LATAM Airlines se une a um momento especial, recebendo com honra a visita do Papa Leão XIV e celebrando a esperança que aproxima pessoas e nações.</p>
-                <a className="btn-primary" href="https://latam.com/" target="_blank" rel="noopener noreferrer"><span>Conheça a LATAM</span><span className="btn-arrow" aria-hidden="true">→</span></a>
+                <p className="section-desc">Nos últimos dias, a LATAM teve a imensa honra de fazer parte da visita do Papa Leão XIV ao Peru, sendo responsável pelos voos realizados durante sua passagem pelo país. Do planejamento à experiência a bordo, cada etapa contou com a dedicação e o compromisso do nosso time.</p>
+                <div className="pope-actions">
+                  <a className="btn-primary" href="https://www.instagram.com/reel/DgGeUMIEcqw/" target="_blank" rel="noopener noreferrer"><span>Assistir ao vídeo</span><span className="btn-arrow" aria-hidden="true">→</span></a>
+                  <a className="btn-outline flying-btn-outline" href="https://latam.com/" target="_blank" rel="noopener noreferrer"><span>Conheça a LATAM</span></a>
+                </div>
+                <p className="pope-credit">Vídeo: @latambrasil no Instagram</p>
               </div>
             </article>
           </FadeContent>

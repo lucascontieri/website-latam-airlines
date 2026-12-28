@@ -11,13 +11,13 @@ gsap.registerPlugin(ScrollTrigger);
  * cabine do piloto -> cabine de passageiros -> detalhes do voo.
  */
 const HERO_FRAMES = [
-  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', origin: '34% 54%', label: 'Vista lateral do Boeing 777-300ER' },
-  { src: '/images/hero/sequence-ramp.jpg', className: 'hero-seq-ramp', origin: '48% 52%', label: 'Boeing 777-300ER no pátio' },
-  { src: '/images/hero/sequence-boarding.jpg', className: 'hero-seq-boarding', origin: '50% 52%', label: 'Passageiros embarcando no Boeing 777' },
-  { src: '/images/hero/sequence-flight.jpg', className: 'hero-seq-flight', origin: '42% 42%', label: 'Boeing 777-300ER em voo' },
-  { src: '/images/hero/sequence-altitude.jpg', className: 'hero-seq-altitude', origin: '34% 42%', label: 'Aeronave vista de baixo' },
-  { src: '/images/hero/sequence-front-wide.jpg', className: 'hero-seq-front-wide', origin: '58% 48%', label: 'Aproximação frontal da aeronave' },
-  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '58% 46%', label: 'Bico e nariz do Boeing 777-300ER' },
+  { src: '/images/hero/hero-side.jpg', className: 'hero-seq-side', origin: '30% 54%', label: 'Vista lateral do Boeing 777-300ER' },
+  { src: '/images/hero/sequence-flight.jpg', className: 'hero-seq-flight', origin: '36% 40%', label: 'Boeing 777-300ER em voo, mesmo lado' },
+  { src: '/images/hero/sequence-altitude.jpg', className: 'hero-seq-altitude', origin: '32% 42%', label: 'Aeronave vista de baixo, mesmo lado' },
+  { src: '/images/hero/sequence-boarding.jpg', className: 'hero-seq-boarding', origin: '34% 50%', label: 'Passageiros embarcando no Boeing 777' },
+  { src: '/images/hero/sequence-nose-approach-01.jpg', className: 'hero-seq-nose-approach-01', origin: '22% 48%', label: 'Aproximação do bico da aeronave' },
+  { src: '/images/hero/sequence-nose-approach-02.jpg', className: 'hero-seq-nose-approach-02', origin: '18% 48%', label: 'Bico do Boeing 777-300ER de frente' },
+  { src: '/images/hero/hero-front.jpg', className: 'hero-seq-front', origin: '56% 46%', label: 'Nariz do Boeing 777-300ER de frente' },
   { src: '/images/hero/sequence-cockpit-entry.jpg', className: 'hero-seq-cockpit-entry', origin: '50% 48%', label: 'Vidro do bico e entrada do cockpit' },
   { src: '/images/hero/sequence-cockpit-door.jpg', className: 'hero-seq-cockpit-door', origin: '50% 50%', label: 'Porta e assento auxiliar do cockpit' },
   { src: '/images/hero/sequence-cockpit-crew.jpg', className: 'hero-seq-cockpit-crew', origin: '50% 48%', label: 'Frente para os pilotos' },
@@ -164,7 +164,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
       // “Ser puxado para frente”: a primeira foto avança rumo ao bico da aeronave.
       if (!reduceMotion) {
         tl.to(frames[0], {
-          scale: 1.82,
+          scale: 2.02,
           xPercent: -4,
           yPercent: -2,
           filter: 'blur(3px) brightness(0.92)',
@@ -206,7 +206,7 @@ export default function HeroVideo({ progressRef, scenesRef }) {
 
         // E continua avançando até a próxima transição ("atravessar" a foto).
         tl.to(current, {
-          scale: 1.86,
+          scale: 2.05,
           xPercent: direction * -3,
           yPercent: -2,
           filter: 'blur(3px) brightness(0.94)',
@@ -217,7 +217,9 @@ export default function HeroVideo({ progressRef, scenesRef }) {
         // A foto anterior amplia e sai de foco, reforçando a sensação de avanço.
         tl.to(previous, {
           opacity: 0,
-          scale: '+=0.24',
+          scale: '+=0.36',
+          xPercent: '-=3',
+          yPercent: '-=2',
           filter: 'blur(10px) brightness(0.74)',
           duration: FRAME_STEP * 0.5,
           ease: 'power1.in',
